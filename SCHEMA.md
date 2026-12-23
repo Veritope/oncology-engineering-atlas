@@ -1,0 +1,101 @@
+# Oncology Engineering Atlas — Shared Static Textbook Contract
+
+This repository deploys directly to GitHub Pages (`https://veritope.github.io/oncology-engineering-atlas/`) as pure static HTML / CSS / ES Modules + locally bundled verified RCSB PDB structures (`structures/*.pdb`). Zero build step required.
+
+## Directory & Disjoint Ownership Map
+- `SCHEMA.md`, `.nojekyll` — Coordinator (locked)
+- `structures/*.pdb` + `js/data/structures.js` — **`pdb-curator`**
+- `js/data/drivers_1_to_8.js` — **`drivers-batch-1`** (`tp53`, `kras`, `apc`, `ctnnb1`, `pik3ca`, `egfr`, `myc`, `braf`)
+- `js/data/drivers_9_to_17.js` — **`drivers-batch-2`** (`rb1`, `pten`, `brca1_2`, `fgfr3`, `erbb2`, `alk_ros1_ret`, `smad4`, `cdkn2a_mtap`, `stk11`)
+- `js/data/drivers_18_to_25.js` — **`drivers-batch-3`** (`keap1_nfe2l2`, `esr1`, `ar`, `bcr_abl`, `nf2_yap_tead`, `kit_pdgfra`, `idh1_2`, `ntrk`)
+- `index.html`, `css/textbook.css`, `js/app.js`, `js/viewer3d.js`, `js/data/foundations.js`, `js/data/all_drivers.js`, `js/animations/*.js` — **`foundations-and-ui`**
+- Read-only scientific & visual verification — **`fact-auditor`** (Carbon)
+
+## Canonical Enums
+
+### 1. Canonical Driver IDs (`1..25`)
+1. `tp53` | 2. `kras` | 3. `apc` | 4. `ctnnb1` | 5. `pik3ca` | 6. `egfr` | 7. `myc` | 8. `braf`
+9. `rb1` | 10. `pten` | 11. `brca1_2` | 12. `fgfr3` | 13. `erbb2` | 14. `alk_ros1_ret` | 15. `smad4` | 16. `cdkn2a_mtap` | 17. `stk11`
+18. `keap1_nfe2l2` | 19. `esr1` | 20. `ar` | 21. `bcr_abl` | 22. `nf2_yap_tead` | 23. `kit_pdgfra` | 24. `idh1_2` | 25. `ntrk`
+
+### 2. Canonical `organId` Values (for Interactive Organ Prevalence Map)
+`brain`, `head_neck`, `thyroid`, `lung`, `breast`, `esophagus`, `liver`, `stomach`, `pancreas`, `kidney`, `colon`, `bladder`, `prostate`, `ovary`, `uterus`, `skin`, `blood_marrow`, `bone_soft_tissue`
+
+### 3. Canonical `roleType` Values
+`"gas_pedal"` | `"brake"` | `"neo_enzyme"` | `"brake_to_gas"`
+
+### 4. Canonical `trickId` Values (The 9 Darwinian Immune-Escape Tricks)
+1. `PD-L1 Brake Display`
+2. `Treg Bodyguard Recruitment`
+3. `MHC-I / B2M Deletion`
+4. `Extra Checkpoint Brakes (CTLA-4, LAG-3, TIGIT, TIM-3)`
+5. `Antigen Loss & Lineage Plasticity`
+6. `Physical TGF-β Collagen Walls`
+7. `Suppressive Myeloid Cells (SPP1+ TAMs / MDSCs)`
+8. `Metabolic Poisoning (Glucose Starvation, Lactic Acid & Adenosine)`
+9. `"Don't Eat Me" (CD47) & IFN-γ Deafness (JAK1/2 Loss)`
+
+### 5. Canonical `status` Values in `biotechBattlefield[]`
+`"FDA Approved"` | `"Active Clinical"` | `"Failed / Halted"` | `"Preclinical / Early"`
+
+### 6. Canonical Structure Keys (Owned by `pdb-curator` in `js/data/structures.js`)
+Every driver references one `defaultStructureKey` and optional `additionalStructureKeys[]` from this exact agreed registry:
+- `tp53`: `tp53_y220c` (default), `tp53_dna` (additional)
+- `kras`: `kras_g12c_sotorasib` (default), `kras_gdp`, `kras_cypa_glue` (additionals)
+- `apc`: `apc_betacat` (default)
+- `ctnnb1`: `ctnnb1_tcf` (default)
+- `pik3ca`: `pik3ca_alpelisib` (default)
+- `egfr`: `egfr_osimertinib` (default)
+- `myc`: `myc_max` (default)
+- `braf`: `braf_vemurafenib` (default)
+- `rb1`: `rb1_e2f` (default)
+- `pten`: `pten_active` (default)
+- `brca1_2`: `parp1_olaparib` (default), `brca1_brct` (additional)
+- `fgfr3`: `fgfr3_kinase` (default)
+- `erbb2`: `her2_trastuzumab` (default)
+- `alk_ros1_ret`: `alk_lorlatinib` (default)
+- `smad4`: `smad4_trimer` (default)
+- `cdkn2a_mtap`: `prmt5_mta_inhibitor` (default)
+- `stk11`: `stk11_complex` (default)
+- `keap1_nfe2l2`: `keap1_nrf2` (default)
+- `esr1`: `esr1_serd` (default)
+- `ar`: `ar_lbd` (default)
+- `bcr_abl`: `bcr_abl_imatinib` (default)
+- `nf2_yap_tead`: `tead_yap` (default)
+- `kit_pdgfra`: `kit_imatinib` (default)
+- `idh1_2`: `idh1_ivosidenib` (default)
+- `ntrk`: `ntrk1_larotrectinib` (default)
+
+## Module Export Contracts
+
+### `js/data/structures.js`
+```js
+export const STRUCTURES = {
+  "<key>": {
+    key: "<key>",
+    pdbId: "6OIM",
+    file: "structures/<key>.pdb",
+    title: "...",
+    method: "X-RAY DIFFRACTION",
+    resolutionA: 1.65,
+    driverId: "kras",
+    chains: [{ id: "A", label: "KRAS G12C", color: "#1D4ED8" }],
+    ligand: { resn: "MOV", chain: "A", label: "Sotorasib (AMG 510)", color: "#0F766E" }, // or null
+    cofactor: { resn: "GDP", chain: "A", label: "GDP", color: "#B45309" }, // or null
+    mutationSites: [{ chain: "A", resi: 12, label: "Cys12 (G12C Hook)", color: "#B91C1C" }], // [] if WT
+    pocketResidues: [12, 60, 68, 72, 95, 96, 99], // verified integers present in chains[0]
+    visualTakeaway: "...",
+    rcsbUrl: "https://www.rcsb.org/structure/6OIM"
+  }
+};
+```
+
+### `js/data/drivers_1_to_8.js`, `drivers_9_to_17.js`, `drivers_18_to_25.js`
+Export `export const DRIVERS_1_TO_8 = [ ... ];` (and `DRIVERS_9_TO_17`, `DRIVERS_18_TO_25`).
+Each driver object MUST include ALL fields:
+`id`, `rank`, `symbol`, `proteinName`, `roleType`, `roleLabel`, `subcellularLocation`, `molecularWeightKda`, `oligomerState`, `physicalSizeNm`, `druggabilityRating`, `oneLineHook`, `overview`, `normalLifecycle` (`{ summary, steps: [{ title, actor, detail }] }`), `mutantLifecycle` (`{ hotspotMutations: [{ variant, class, freqNote, effect }], summary, steps: [{ title, actor, detail }] }`), `structuralChallenge` (`{ shapeAnalogy, pocketDetails, defaultStructureKey, additionalStructureKeys }`), `cancers` (`[{ organId, cancerName, prevalencePct, note }]`), `pathwaysThreeDegrees` (`{ firstDegree: [{ id, label, relation, direction, detail }], secondDegree: [{ id, label, parentIds, direction, detail }], thirdDegree: [{ id, label, parentIds, direction, therapeuticHook, detail }] }`), `immuneEscapeTricks` (`[{ trickId, strength, mechanism }]`), `biotechBattlefield` (`[{ modality, drugName, company, era, status, mechanism, clinicalOutcome, whySucceededOrFailed, sideEffects, refs }]`), `animationArchetype`, `keyReferences` (`[{ citation, id }]`).
+
+## Zero-Hallucination & Privacy Policy
+1. **ZERO fabricated PDB IDs, residue numbers, ligand codes, PMIDs, NCT numbers, or trial results.** Every PDB structure MUST be downloaded live from `files.rcsb.org` and inspected with Python to confirm chain IDs, ligand `resn`, resolution, and residue numbers exist in the file. Every clinical trial / drug status / side effect MUST be verified against live EuropePMC / PubMed / ClinicalTrials.gov v2 / FDA or `Veritope/veritope/company/wiki/oncology-drug-engineering-playbook.md`.
+2. **NO private or employer information.** Public educational scientific textbook only.
+3. **Honest scientific framing:** Distinguish clearly between FDA-approved therapies, active clinical trials, and failed/halted programs (with exact reasons why).
