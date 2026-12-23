@@ -1,9 +1,9 @@
-// Part I, Chapter 6: Clinical Pharmacology, Therapeutic Windows & Darwinian Resistance
+// Part I, Chapter 8: Clinical Pharmacology, Therapeutic Windows & Darwinian Resistance
 // Public educational scientific monograph — every PMID, NCT, and clinical fact verified live.
 
 export const CH_PHARMACOLOGY_RESISTANCE = {
   id: 'pharmacology-resistance',
-  number: 6,
+  number: 8,
   title: 'Clinical Pharmacology, Therapeutic Windows & Darwinian Resistance',
   subtitle:
     'Why potent biochemical binders fail in patients unless unbound exposure clears the efficacy floor without breaching normal-organ recovery clocks—and how Darwinian clonal selection, combination economics, and Project Optimus trial design determine durable cures.',

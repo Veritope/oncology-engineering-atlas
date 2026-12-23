@@ -1,4 +1,4 @@
-// Part I: Foundations Monograph Content (Chapters 1–3 & 7; Chapters 4–6 in js/data/ch_*.js)
+// Part I: Foundations Monograph Content (Chapters 1–3 & 9; Chapters 4–8 in js/data/ch_*.js)
 // Public educational scientific monograph — zero private or internal details.
 
 export const FOUNDATION_CHAPTERS = [
@@ -32,8 +32,8 @@ export const FOUNDATION_CHAPTERS = [
   {
     id: 'physics-walls',
     slug: 'physics-walls',
-    number: 7,
-    num: 'Ch. 7',
+    number: 9,
+    num: 'Ch. 9',
     shortTitle: '4 Physics Walls & Clinical Reality',
     title: 'The 4 Physics Walls That Decide Clinical Trials (1992–2026)',
     lead: 'Generating a tight binder on a screen does not make a medicine. Over three decades of oncology trials, programs have succeeded or failed along four quantitative physical boundaries: PK exposure, target hygiene, protease masking math, and true combination synergy.',

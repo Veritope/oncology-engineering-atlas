@@ -1,9 +1,9 @@
-// Part I, Chapter 5: Next-Generation Engineering — Armored CAR-T, Masked TCEs, RNA/LNP, Viruses, Degraders & Alpha-Therapy
+// Part I, Chapter 6: Next-Generation Engineering — Armored CAR-T, Masked TCEs, RNA/LNP, Viruses, Degraders & Alpha-Therapy
 // Public educational scientific monograph — every PMID, NCT, and clinical outcome verified live via EuropePMC & ClinicalTrials.gov v2.
 
 export const CH_NEXTGEN_MODALITIES = {
   id: 'nextgen-modalities',
-  number: 5,
+  number: 6,
   title: 'Next-Generation Engineering: Armored CAR-T, Masked TCEs, RNA/LNP, Viruses, Degraders & Alpha-Therapy',
   subtitle:
     'First-generation cell therapies, T-cell engagers, ADCs, and radioligands proved that engineered modalities can eradicate refractory cancer—yet hit hard walls in solid tumors: exhaustion, healthy-organ toxicity, endosomal trapping, payload cross-resistance, and biodistribution trade-offs. This chapter dissects the next wave of molecular machines built to break each barrier.',

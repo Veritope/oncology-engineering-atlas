@@ -1,10 +1,10 @@
-// Chapter 4: How Drugs Are Actually Engineered: Pills, Helicons, Synthetic Biology & AI Design
+// Chapter 5: How Drugs Are Actually Engineered: Pills, Helicons, Synthetic Biology & AI Design
 // Public educational scientific monograph — zero private or internal details.
 // All PMIDs, DOIs, and NCT identifiers verified live via EuropePMC and ClinicalTrials.gov v2.
 
 export const CH_DRUG_ENGINEERING = {
   id: 'drug-engineering',
-  number: 4,
+  number: 5,
   title: 'How Drugs Are Actually Engineered: Pills, Helicons, Synthetic Biology & AI Design',
   subtitle:
     'Turning a biochemical hypothesis into a clinical medicine requires solving brutal physical-chemistry bottlenecks: crossing lipid bilayers without lysing them, surviving stomach acid and liver first-pass metabolism, placing synthetic polymers with single-atom precision, and pairing generative AI with unforgiving wet-lab assays.',

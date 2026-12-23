@@ -9,18 +9,26 @@ import {
   INDUSTRY_BATTLEFIELD,
   WAVE2_LESSONS,
 } from './data/foundations.js';
+import { CH_DISCOVERY_ANTIBODIES } from './data/ch_discovery_antibodies.js';
 import { CH_DRUG_ENGINEERING } from './data/ch_drug_engineering.js';
 import { CH_NEXTGEN_MODALITIES } from './data/ch_nextgen_modalities.js';
+import { CH_TRANSLATION_CMC } from './data/ch_translation_cmc.js';
 import { CH_PHARMACOLOGY_RESISTANCE } from './data/ch_pharmacology_resistance.js';
 import { mountCellCycleSimulator, mountSyntheticLethalityWidget } from './animations/cell_cycle.js';
 import { mountImmuneTmeSimulator } from './animations/immune_tme.js';
 import { mountScaleExplorer, mountModalitiesStudio, mountPkPhysicsWidget } from './animations/scale_modalities.js';
+import {
+  mountHitDiscoveryLab,
+  mountAntibodyDiscoveryLab,
+  mountFcBispecificLab,
+} from './animations/discovery_antibodies.js';
 import { mountHeliconLab, mountOralAdmeLab, mountSynBioLab } from './animations/drug_engineering.js';
 import {
   mountCarTWorkbench,
   mountTceEngineeringLab,
   mountFrontierModalitiesStudio,
 } from './animations/nextgen_modalities.js';
+import { mountTranslationalGauntletLab, mountCmcManufacturingLab } from './animations/translation_cmc.js';
 import {
   mountPkPdWindowSim,
   mountResistanceEvolutionSim,
@@ -90,41 +98,84 @@ function roleLabelShort(roleType) {
   return roleType || 'Driver';
 }
 
-// Unified 7-chapter Part I Foundations sequence
+// Unified 9-chapter Part I Foundations sequence
 const ALL_FOUNDATIONS = [
   FOUNDATION_CHAPTERS.find((c) => c.slug === 'cell-cycle'),
   FOUNDATION_CHAPTERS.find((c) => c.slug === 'immune-escape'),
   FOUNDATION_CHAPTERS.find((c) => c.slug === 'scale-modalities'),
   {
-    id: CH_DRUG_ENGINEERING?.id || 'drug-engineering',
-    slug: 'drug-engineering',
+    id: CH_DISCOVERY_ANTIBODIES?.id || 'discovery-antibodies',
+    slug: 'discovery-antibodies',
     number: 4,
     num: 'Ch. 4',
+    shortTitle: 'Hit Discovery & Antibody Eng.',
+    title:
+      CH_DISCOVERY_ANTIBODIES?.title ||
+      'Hit Discovery & Antibody Engineering: DELs, Fragments, Chemoproteomics, Display, Bispecifics & Fc Tuning',
+    lead:
+      CH_DISCOVERY_ANTIBODIES?.subtitle ||
+      CH_DISCOVERY_ANTIBODIES?.lead ||
+      'How small-molecule hits emerge from DNA-encoded libraries, fragment linking, covalent chemoproteomics, and ultra-large docking—and how antibodies are discovered, matured, paired into bispecifics, and Fc/FcRn-tuned.',
+    readingTime: CH_DISCOVERY_ANTIBODIES?.readingTime || '18 min',
+    data: CH_DISCOVERY_ANTIBODIES,
+  },
+  {
+    id: CH_DRUG_ENGINEERING?.id || 'drug-engineering',
+    slug: 'drug-engineering',
+    number: 5,
+    num: 'Ch. 5',
     shortTitle: 'How Drugs Are Engineered',
     title: CH_DRUG_ENGINEERING?.title || 'How Drugs Are Actually Engineered: Pills, Helicons, Synthetic Biology & AI Design',
-    lead: CH_DRUG_ENGINEERING?.subtitle || CH_DRUG_ENGINEERING?.lead || 'How oral pills survive first-pass metabolism, how hydrocarbon-stapled helicons are screened across trillions of sequences, how expanded-code synthetic biology hardwires conjugates, and how AI diffusion designs binders from scratch.',
+    lead:
+      CH_DRUG_ENGINEERING?.subtitle ||
+      CH_DRUG_ENGINEERING?.lead ||
+      'How oral pills survive first-pass metabolism, how hydrocarbon-stapled helicons are screened across trillions of sequences, how expanded-code synthetic biology hardwires conjugates, and how AI diffusion designs binders from scratch.',
     readingTime: CH_DRUG_ENGINEERING?.readingTime || '18 min',
     data: CH_DRUG_ENGINEERING,
   },
   {
     id: CH_NEXTGEN_MODALITIES?.id || 'nextgen-modalities',
     slug: 'nextgen-modalities',
-    number: 5,
-    num: 'Ch. 5',
+    number: 6,
+    num: 'Ch. 6',
     shortTitle: 'Next-Gen Engineering',
-    title: CH_NEXTGEN_MODALITIES?.title || 'Next-Generation Engineering: Armored CAR-T, Masked TCEs, RNA/LNP, Viruses, Degraders & Alpha-Therapy',
-    lead: CH_NEXTGEN_MODALITIES?.subtitle || CH_NEXTGEN_MODALITIES?.lead || 'Armored and logic-gated CAR-T circuits, masked and Signal-2 T-cell engagers, soluble pMHC ImmTACs, extracellular LYTAC degraders, SORT lipid nanoparticles, oncolytic viruses, dual-payload ADCs, epigenetic reprogrammers, and targeted alpha-therapy.',
+    title:
+      CH_NEXTGEN_MODALITIES?.title ||
+      'Next-Generation Engineering: Armored CAR-T, Masked TCEs, RNA/LNP, Viruses, Degraders & Alpha-Therapy',
+    lead:
+      CH_NEXTGEN_MODALITIES?.subtitle ||
+      CH_NEXTGEN_MODALITIES?.lead ||
+      'Armored and logic-gated CAR-T circuits, masked and Signal-2 T-cell engagers, soluble pMHC ImmTACs, extracellular LYTAC degraders, SORT lipid nanoparticles, oncolytic viruses, dual-payload ADCs, epigenetic reprogrammers, and targeted alpha-therapy.',
     readingTime: CH_NEXTGEN_MODALITIES?.readingTime || '20 min',
     data: CH_NEXTGEN_MODALITIES,
   },
   {
+    id: CH_TRANSLATION_CMC?.id || 'translation-cmc',
+    slug: 'translation-cmc',
+    number: 7,
+    num: 'Ch. 7',
+    shortTitle: 'Translation & Biomanufacturing',
+    title:
+      CH_TRANSLATION_CMC?.title ||
+      'Preclinical Translation & Biomanufacturing (CMC): Why Mouse Models Lie & How Therapies Are Built at Scale',
+    lead:
+      CH_TRANSLATION_CMC?.subtitle ||
+      CH_TRANSLATION_CMC?.lead ||
+      'Why ~95% of oncology candidates fail between mouse efficacy and human Phase 3—from organoids, PDX, and MABEL first-in-human safety to CHO bioreactors, autologous CAR-T factories, mRNA-LNP microfluidics, and Ac-225 radioisotope logistics.',
+    readingTime: CH_TRANSLATION_CMC?.readingTime || '16 min',
+    data: CH_TRANSLATION_CMC,
+  },
+  {
     id: CH_PHARMACOLOGY_RESISTANCE?.id || 'pharmacology-resistance',
     slug: 'pharmacology-resistance',
-    number: 6,
-    num: 'Ch. 6',
+    number: 8,
+    num: 'Ch. 8',
     shortTitle: 'Pharmacology & Resistance',
     title: CH_PHARMACOLOGY_RESISTANCE?.title || 'Clinical Pharmacology, Therapeutic Windows & Darwinian Resistance',
-    lead: CH_PHARMACOLOGY_RESISTANCE?.subtitle || CH_PHARMACOLOGY_RESISTANCE?.lead || 'Quantitative PK/PD exposure corridors and pulsed dosing, Darwinian clonal evolution under targeted and combination pressure, ctDNA-guided adaptation, and modern Phase 1–3 oncology trial architecture under FDA Project Optimus.',
+    lead:
+      CH_PHARMACOLOGY_RESISTANCE?.subtitle ||
+      CH_PHARMACOLOGY_RESISTANCE?.lead ||
+      'Quantitative PK/PD exposure corridors and pulsed dosing, Darwinian clonal evolution under targeted and combination pressure, ctDNA-guided adaptation, and modern Phase 1–3 oncology trial architecture under FDA Project Optimus.',
     readingTime: CH_PHARMACOLOGY_RESISTANCE?.readingTime || '16 min',
     data: CH_PHARMACOLOGY_RESISTANCE,
   },
@@ -138,7 +189,7 @@ function foundationSearchBlob(c) {
       parts.push(typeof kt === 'string' ? kt : `${kt.title || ''} ${kt.text || ''}`);
     }
     for (const s of c.data.sections ?? []) {
-      parts.push(s.id, s.heading, s.title, s.subtitle, s.lead);
+      parts.push(s.id, s.shortTitle, s.heading, s.title, s.subtitle, s.lead, s.collapsible?.summary);
     }
   }
   return parts.filter(Boolean).join(' ').toLowerCase();
@@ -147,7 +198,7 @@ function foundationSearchBlob(c) {
 // Unified ordered driver list (merges loaded rich driver objects with canonical 1..25 stubs)
 const ORDERED_DRIVERS = CANONICAL_DRIVER_STUBS.map((stub) => DRIVERS_BY_ID[stub.id] || stub);
 
-// Linear textbook pagination sequence (33 routes: #home + 7 Foundations + 25 Drivers)
+// Linear textbook pagination sequence (35 routes: #home + 9 Foundations + 25 Drivers)
 const PAGE_SEQUENCE = [
   { hash: '#home', title: 'Atlas Overview & Directory' },
   ...ALL_FOUNDATIONS.map((c) => ({ hash: `#foundations/${c.slug}`, title: `${c.num}: ${c.shortTitle}` })),
@@ -305,7 +356,7 @@ function renderHome() {
       <p class="chapter-kicker">INTERACTIVE MOLECULAR ONCOLOGY &amp; DRUG-ENGINEERING MONOGRAPH · 2026 EDITION</p>
       <h1 class="chapter-title">Oncology Engineering Atlas</h1>
       <p class="chapter-lead">
-        A visual, first-principles textbook connecting cell-cycle checkpoints, all 9 Darwinian immune-escape mechanisms, physical scale, medicinal chemistry &amp; synthetic biology, next-generation engineered modalities, clinical pharmacology &amp; resistance, verified 3D RCSB protein structures, and the 25 master driver genes behind human cancer.
+        A visual, first-principles textbook connecting cell-cycle checkpoints, all 9 Darwinian immune-escape mechanisms, physical scale, hit discovery &amp; antibody/Fc engineering, oral/helicon/synthetic-biology formulation, next-generation modalities, preclinical translation &amp; biomanufacturing (CMC), clinical pharmacology &amp; resistance, verified 3D RCSB protein structures, and the 25 master driver genes behind human cancer.
       </p>
       <div class="meta-strip">
         <div class="meta-cell"><span class="meta-label">Part I · Foundations</span><span class="meta-value">${ALL_FOUNDATIONS.length} Interactive Chapters</span></div>
@@ -879,12 +930,59 @@ function renderRichFoundationChapter(chMeta, chapterData, interactiveSpecs) {
     });
   });
 
-  // Mount every interactive simulator plate cleanly
+  // Mount every interactive simulator plate cleanly & keep FIGURE X.Y prefixes aligned to chapter number
   const specMap = new Map(interactiveSpecs.map((s) => [s.key, s]));
   pageContentEl.querySelectorAll('[data-mount-key]').forEach((slotEl) => {
     const spec = specMap.get(slotEl.dataset.mountKey);
     if (spec) mountInteractivePlate(slotEl, spec);
   });
+
+  syncChapterFigureNumbers(pageContentEl, chNum);
+}
+
+function syncChapterFigureNumbers(rootEl, chNum) {
+  if (!rootEl || !chNum) return;
+  const apply = () => {
+    rootEl.querySelectorAll('.figure-label').forEach((lbl) => {
+      const cur = lbl.textContent || '';
+      const next = cur.replace(/^(\s*FIGURE\s+)\d+(\.\d+)/i, `$1${chNum}$2`);
+      if (next !== cur) lbl.textContent = next;
+    });
+  };
+  apply();
+  const obs = new MutationObserver(apply);
+  obs.observe(rootEl, { childList: true, subtree: true });
+  activeCleanups.push({ destroy: () => obs.disconnect() });
+}
+
+function renderFoundationDiscoveryAntibodies() {
+  const chMeta = ALL_FOUNDATIONS.find((c) => c.slug === 'discovery-antibodies');
+  renderRichFoundationChapter(chMeta, CH_DISCOVERY_ANTIBODIES, [
+    {
+      key: 'hit-discovery-lab',
+      aliases: ['hit-discovery', 'hit_discovery', 'mounthitdiscoverylab', 'del', 'fbdd', 'abpp'],
+      figureLabel: 'FIGURE 4.1 · SMALL-MOLECULE HIT DISCOVERY ENGINES',
+      title: 'DNA-Encoded Libraries, Fragment Linking, isoTOP-ABPP & Ultra-Large Docking',
+      badge: '4-Engine Discovery Lab',
+      mount: mountHitDiscoveryLab,
+    },
+    {
+      key: 'antibody-discovery-lab',
+      aliases: ['antibody-discovery', 'antibody_discovery', 'mountantibodydiscoverylab', 'vhh', 'developability', 'display'],
+      figureLabel: 'FIGURE 4.2 · ANTIBODY DISCOVERY & DEVELOPABILITY WORKBENCH',
+      title: 'Transgenic Mice, Phage/Yeast FACS, Camelid VHH & 5-Axis Developability Gauntlet',
+      badge: 'Biologic Discovery Lab',
+      mount: mountAntibodyDiscoveryLab,
+    },
+    {
+      key: 'fc-bispecific-lab',
+      aliases: ['fc-bispecific', 'fc_bispecific', 'mountfcbispecificlab', 'kih', 'crossmab', 'duobody', 'fcrn', 'sweeping'],
+      figureLabel: 'FIGURE 4.3 · BISPECIFIC ASSEMBLY & Fc / FcRn ENGINEERING STUDIO',
+      title: 'Chain-Pairing (KiH/CrossMab/DuoBody), Fc Effector Tuning & pH-Dependent Sweeping',
+      badge: 'Bispecific & Fc Studio',
+      mount: mountFcBispecificLab,
+    },
+  ]);
 }
 
 function renderFoundationDrugEngineering() {
@@ -893,7 +991,7 @@ function renderFoundationDrugEngineering() {
     {
       key: 'oral-adme-lab',
       aliases: ['oral_adme', 'oral-adme', 'mountoraladmelab', 'adme', 'pill', 'oral'],
-      figureLabel: 'FIGURE 4.1 · ORAL DELIVERY, FIRST-PASS METABOLISM & ROUTE PHYSICS',
+      figureLabel: 'FIGURE 5.1 · ORAL DELIVERY, FIRST-PASS METABOLISM & ROUTE PHYSICS',
       title: 'Oral Pill Journey, Route-of-Administration & ADME Simulator',
       badge: 'Interactive ADME Lab',
       mount: mountOralAdmeLab,
@@ -901,7 +999,7 @@ function renderFoundationDrugEngineering() {
     {
       key: 'helicon-lab',
       aliases: ['helicon', 'helicon_lab', 'mountheliconlab', 'stapled', 'peptide', 'rapid'],
-      figureLabel: 'FIGURE 4.2 · HELICON STAPLING & MULTI-PARAMETER SAR LAB',
+      figureLabel: 'FIGURE 5.2 · HELICON STAPLING & MULTI-PARAMETER SAR LAB',
       title: 'Hydrocarbon Stapling, Display Screening & Cytosolic Escape Optimization',
       badge: '5-Axis SAR Lab',
       mount: mountHeliconLab,
@@ -909,7 +1007,7 @@ function renderFoundationDrugEngineering() {
     {
       key: 'synbio-lab',
       aliases: ['synbio', 'synbio_lab', 'mountsynbiolab', 'pegylation', 'adc-conjugation', 'ai-design', 'nnaa'],
-      figureLabel: 'FIGURE 4.3 · SYNTHETIC BIOLOGY, SITE-SPECIFIC CONJUGATION & AI DESIGN',
+      figureLabel: 'FIGURE 5.3 · SYNTHETIC BIOLOGY, SITE-SPECIFIC CONJUGATION & AI DESIGN',
       title: 'Expanded Genetic Code (dNaM–dTPT3), Homogeneous ADCs & RFdiffusion',
       badge: '4-Mode Bioengineering Lab',
       mount: mountSynBioLab,
@@ -923,7 +1021,7 @@ function renderFoundationNextGenModalities() {
     {
       key: 'cart-workbench',
       aliases: ['cart', 'car-t', 'car_t', 'cart_workbench', 'mountcartworkbench', 'armored-cart', 'tmod'],
-      figureLabel: 'FIGURE 5.1 · ARMORED & LOGIC-GATED CAR-T WORKBENCH',
+      figureLabel: 'FIGURE 6.1 · ARMORED & LOGIC-GATED CAR-T WORKBENCH',
       title: '2nd-Gen vs. Armored TRUCK, SynNotch AND-Gate, Tmod NOT-Gate & In Vivo CAR-T',
       badge: 'Cell-Engineering Lab',
       mount: mountCarTWorkbench,
@@ -931,7 +1029,7 @@ function renderFoundationNextGenModalities() {
     {
       key: 'tce-lab',
       aliases: ['tce', 'tce_lab', 'tce-engineering', 'mounttceengineeringlab', 'immtac', 'tractr'],
-      figureLabel: 'FIGURE 5.2 · T-CELL ENGAGER & ImmTAC ARCHITECTURE LAB',
+      figureLabel: 'FIGURE 6.2 · T-CELL ENGAGER & ImmTAC ARCHITECTURE LAB',
       title: 'Classic BiTE vs. Protease-Masked TRACTr, CD28 Signal-2 & Soluble pMHC ImmTAC',
       badge: 'Bispecific & pMHC Lab',
       mount: mountTceEngineeringLab,
@@ -939,10 +1037,32 @@ function renderFoundationNextGenModalities() {
     {
       key: 'frontier-studio',
       aliases: ['frontier', 'frontier_studio', 'frontier-modalities', 'mountfrontiermodalitiesstudio', 'lytac', 'lnp', 'virus', 'radiopharma'],
-      figureLabel: 'FIGURE 5.3 · FRONTIER MODALITIES ANIMATION STUDIO',
+      figureLabel: 'FIGURE 6.3 · FRONTIER MODALITIES ANIMATION STUDIO',
       title: 'LYTACs, SORT LNPs, Oncolytic Viruses, Dual-Payload ADCs, Epigenetics & α-Therapy',
       badge: '6-Modality Studio',
       mount: mountFrontierModalitiesStudio,
+    },
+  ]);
+}
+
+function renderFoundationTranslationCmc() {
+  const chMeta = ALL_FOUNDATIONS.find((c) => c.slug === 'translation-cmc');
+  renderRichFoundationChapter(chMeta, CH_TRANSLATION_CMC, [
+    {
+      key: 'translational-gauntlet-lab',
+      aliases: ['translational-gauntlet', 'translational_gauntlet', 'mounttranslationalgauntletlab', 'mouse', 'mabel', 'pdx', 'pdo'],
+      figureLabel: 'FIGURE 7.1 · INTERACTIVE PRECLINICAL TRANSLATION SIMULATOR',
+      title: 'Why Mouse Models Lie: 6-Stage Preclinical Gauntlet vs. Human Phase 1/2 Reality',
+      badge: 'Translational Gauntlet',
+      mount: mountTranslationalGauntletLab,
+    },
+    {
+      key: 'cmc-manufacturing-lab',
+      aliases: ['cmc-manufacturing', 'cmc_manufacturing', 'mountcmcmanufacturinglab', 'cmc', 'cho', 'factory', 'supply-chain'],
+      figureLabel: 'FIGURE 7.2 · INTERACTIVE BIOMANUFACTURING, CMC & SUPPLY-CHAIN STUDIO',
+      title: 'API/ASD, CHO Bioreactors, CAR-T Factories, mRNA-LNP Microfluidics & Ac-225 Decay',
+      badge: '5-Factory CMC Studio',
+      mount: mountCmcManufacturingLab,
     },
   ]);
 }
@@ -953,7 +1073,7 @@ function renderFoundationPharmacologyResistance() {
     {
       key: 'pkpd-window-sim',
       aliases: ['pkpd', 'pk-pd', 'pk_pd', 'pkpd_sim', 'mountpkpdwindowsim', 'window', 'pulsed'],
-      figureLabel: 'FIGURE 6.1 · THERAPEUTIC WINDOW, PK/PD & PULSED-DOSING SIMULATOR',
+      figureLabel: 'FIGURE 8.1 · THERAPEUTIC WINDOW, PK/PD & PULSED-DOSING SIMULATOR',
       title: '28-Day Unbound Exposure, Tumor Burden & Friberg Marrow / GI Crypt Dynamics',
       badge: 'Live ODE Simulator',
       mount: mountPkPdWindowSim,
@@ -961,7 +1081,7 @@ function renderFoundationPharmacologyResistance() {
     {
       key: 'resistance-sim',
       aliases: ['resistance', 'resistance_sim', 'clonal', 'mountresistanceevolutionsim', 'evolution', 'ctdna'],
-      figureLabel: 'FIGURE 6.2 · DARWINIAN CLONAL RESISTANCE & COMBINATION SIMULATOR',
+      figureLabel: 'FIGURE 8.2 · DARWINIAN CLONAL RESISTANCE & COMBINATION SIMULATOR',
       title: 'Pre-Existing Resistant Clones, Orthogonal Combos & ctDNA-Guided Switching',
       badge: '18-Month Evolution Lab',
       mount: mountResistanceEvolutionSim,
@@ -969,7 +1089,7 @@ function renderFoundationPharmacologyResistance() {
     {
       key: 'trial-architecture',
       aliases: ['trials', 'trial', 'trial_architecture', 'mounttrialarchitectureguide', 'optimus', 'kaplan-meier'],
-      figureLabel: 'FIGURE 6.3 · CLINICAL TRIAL PHASES, PROJECT OPTIMUS & HAZARD RATIO GUIDE',
+      figureLabel: 'FIGURE 8.3 · CLINICAL TRIAL PHASES, PROJECT OPTIMUS & HAZARD RATIO GUIDE',
       title: 'Preclinical IND → Phase 1–3 Architecture & Interactive Kaplan-Meier Visualizer',
       badge: 'Trial Design Guide',
       mount: mountTrialArchitectureGuide,
@@ -1062,18 +1182,7 @@ function renderFoundationPhysicsWalls() {
 
   const pkMountEl = document.getElementById('mount-pk-physics');
   activeCleanups.push(mountPkPhysicsWidget(pkMountEl));
-
-  // Keep Chapter 7 figure numbering consistent without modifying scale_modalities.js
-  const syncCh7FigureLabel = () => {
-    const lbl = pkMountEl?.querySelector('.figure-label');
-    if (lbl && lbl.textContent.includes('FIGURE 4.1')) {
-      lbl.textContent = lbl.textContent.replace('FIGURE 4.1', 'FIGURE 7.1');
-    }
-  };
-  syncCh7FigureLabel();
-  const pkObserver = new MutationObserver(syncCh7FigureLabel);
-  if (pkMountEl) pkObserver.observe(pkMountEl, { childList: true, subtree: true });
-  activeCleanups.push({ destroy: () => pkObserver.disconnect() });
+  syncChapterFigureNumbers(pkMountEl, ch.number);
 
   pageContentEl.querySelectorAll('[data-bf-filter]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1320,10 +1429,14 @@ function route() {
     renderFoundationImmuneEscape();
   } else if (activeHash === '#foundations/scale-modalities') {
     renderFoundationScaleModalities();
+  } else if (activeHash === '#foundations/discovery-antibodies') {
+    renderFoundationDiscoveryAntibodies();
   } else if (activeHash === '#foundations/drug-engineering') {
     renderFoundationDrugEngineering();
   } else if (activeHash === '#foundations/nextgen-modalities') {
     renderFoundationNextGenModalities();
+  } else if (activeHash === '#foundations/translation-cmc') {
+    renderFoundationTranslationCmc();
   } else if (activeHash === '#foundations/pharmacology-resistance') {
     renderFoundationPharmacologyResistance();
   } else if (activeHash === '#foundations/physics-walls') {
