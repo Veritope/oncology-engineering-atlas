@@ -25,6 +25,8 @@ const COUNTERS = [
 export function mountImmuneTmeSimulator(container) {
   const activeTricks = new Set([1]);
   const activeCounters = new Set();
+  let manualOverride = false;
+  let lastScrollTrickId = null;
   let rafId = null;
   let lastTs = performance.now();
   let killEvents = [];
@@ -85,7 +87,10 @@ export function mountImmuneTmeSimulator(container) {
           <div class="figure-label">FIGURE 2.1 · LIVE TME BATTLEFIELD SIMULATION</div>
           <div class="figure-title">Toggle Any of the 9 Immune-Escape Tricks &amp; Deploy Counter-Modalities</div>
         </div>
-        <button type="button" class="ctrl-btn" data-tme-reset>Reset Battlefield</button>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="tme-sync-pill mono" data-tme="sync-badge" hidden>Synced to scroll</span>
+          <button type="button" class="ctrl-btn" data-tme-reset>Reset Battlefield</button>
+        </div>
       </div>
 
       <div class="tme-control-groups">
@@ -143,16 +148,41 @@ export function mountImmuneTmeSimulator(container) {
   const phEl = container.querySelector('[data-tme="ph"]');
   const bottleEl = container.querySelector('[data-tme="bottleneck"]');
   const narrativeEl = container.querySelector('[data-tme="narrative"]');
+  const syncBadgeEl = container.querySelector('[data-tme="sync-badge"]');
+
+  function updateSyncBadge(modeText, isManual = false) {
+    if (!syncBadgeEl) return;
+    syncBadgeEl.hidden = false;
+    syncBadgeEl.textContent = modeText;
+    syncBadgeEl.classList.toggle('is-manual', isManual);
+  }
+
+  function syncControlButtons() {
+    container.querySelectorAll('[data-tme-trick]').forEach((b) =>
+      b.classList.toggle('active-mut', activeTricks.has(Number(b.dataset.tmeTrick)))
+    );
+    container.querySelectorAll('[data-tme-counter]').forEach((b) =>
+      b.classList.toggle('active-rx', activeCounters.has(b.dataset.tmeCounter))
+    );
+  }
 
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.parentElement.getBoundingClientRect();
-    const cssW = Math.max(320, Math.round(rect.width));
+    if (rect.width < 20) return;
+    const cssW = Math.max(300, Math.round(rect.width));
     const cssH = Math.round(cssW * (SIM_H / SIM_W));
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
     canvas.style.height = `${cssH}px`;
-    canvas.width = cssW * dpr;
-    canvas.height = cssH * dpr;
-    ctx.setTransform((cssW * dpr) / SIM_W, 0, 0, (cssH * dpr) / SIM_H, 0, 0);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+      ctx.setTransform(targetW / SIM_W, 0, 0, targetH / SIM_H, 0, 0);
+      if (typeof drawFrame === 'function') drawFrame(performance.now(), 0);
+    } else {
+      ctx.setTransform(targetW / SIM_W, 0, 0, targetH / SIM_H, 0, 0);
+    }
   }
 
   resizeCanvas();
@@ -207,47 +237,67 @@ export function mountImmuneTmeSimulator(container) {
     narrativeEl.innerHTML = `<strong>Live readout:</strong> ${notes.join(' ')}`;
   }
 
+  function focusTrickFromScroll(trickId) {
+    const tid = Number(trickId) || 0;
+    if (manualOverride && tid === lastScrollTrickId) return;
+    if (tid === lastScrollTrickId && !manualOverride) return;
+    lastScrollTrickId = tid;
+    manualOverride = false;
+
+    activeTricks.clear();
+    activeCounters.clear();
+    if (tid >= 1 && tid <= 9) {
+      activeTricks.add(tid);
+      updateSyncBadge(`Synced · Trick ${tid}`, false);
+    } else {
+      activeTricks.add(1);
+      updateSyncBadge('Synced to scroll', false);
+    }
+    syncControlButtons();
+    updateNarrative();
+  }
+
   container.querySelectorAll('[data-tme-trick]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      manualOverride = true;
       const id = Number(btn.dataset.tmeTrick);
       if (activeTricks.has(id)) activeTricks.delete(id);
       else activeTricks.add(id);
       btn.classList.toggle('active-mut', activeTricks.has(id));
+      updateSyncBadge('Manual control', true);
       updateNarrative();
     });
   });
 
   container.querySelectorAll('[data-tme-counter]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      manualOverride = true;
       const id = btn.dataset.tmeCounter;
       if (activeCounters.has(id)) activeCounters.delete(id);
       else activeCounters.add(id);
       btn.classList.toggle('active-rx', activeCounters.has(id));
+      updateSyncBadge('Manual control', true);
       updateNarrative();
     });
   });
 
   container.querySelector('[data-tme-reset]')?.addEventListener('click', () => {
+    manualOverride = true;
     activeTricks.clear();
     activeTricks.add(1);
     activeCounters.clear();
-    container.querySelectorAll('[data-tme-trick]').forEach((b) =>
-      b.classList.toggle('active-mut', Number(b.dataset.tmeTrick) === 1)
-    );
-    container.querySelectorAll('[data-tme-counter]').forEach((b) => b.classList.remove('active-rx'));
+    syncControlButtons();
     tumors.forEach((t) => {
       t.hp = 1;
       t.respawn = 0;
     });
+    updateSyncBadge('Manual control', true);
     updateNarrative();
   });
 
   updateNarrative();
 
-  function tick(ts) {
-    const dt = Math.min(0.05, (ts - lastTs) / 1000);
-    lastTs = ts;
-
+  function drawFrame(ts, dt) {
     const pd1Blocked = activeCounters.has('pd1') || activeCounters.has('vegf');
     const wallActive = activeTricks.has(6) && !activeCounters.has('tgfb');
     const tregActive = activeTricks.has(2) && !activeCounters.has('ccr8');
@@ -574,13 +624,21 @@ export function mountImmuneTmeSimulator(container) {
     killsEl.textContent = rate >= 6 ? 'High (Clearing)' : rate >= 2 ? 'Moderate' : 'Suppressed (0)';
     killsEl.style.color = rate >= 6 ? '#0F766E' : rate >= 2 ? '#1D4ED8' : '#B91C1C';
     infilEl.textContent = `${infiltrating} / ${tcells.length}`;
+  }
 
+  function tick(ts) {
+    const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+    lastTs = ts;
+    drawFrame(ts, dt);
     rafId = requestAnimationFrame(tick);
   }
 
+  drawFrame(performance.now(), 0);
   rafId = requestAnimationFrame(tick);
 
   return {
+    focusTrickFromScroll,
+    resize: resizeCanvas,
     destroy() {
       if (rafId) cancelAnimationFrame(rafId);
       ro.disconnect();

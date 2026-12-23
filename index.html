@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oncology Engineering Atlas — Interactive Molecular Oncology &amp; Drug-Engineering Monograph</title>
-  <meta name="description" content="An interactive visual textbook of cancer biology, 3D structural biology, 9 Darwinian immune-escape mechanisms, hit discovery &amp; antibody/Fc engineering, drug engineering (pills, helicons, synthetic biology, AI design), next-generation modalities, preclinical translation &amp; biomanufacturing (CMC), clinical pharmacology &amp; resistance, and the 25 master human cancer drivers." />
+  <meta name="description" content="An interactive scrollytelling visual textbook of cancer biology, 3D structural biology, 9 Darwinian immune-escape mechanisms, hit discovery &amp; antibody/Fc engineering, drug engineering (pills, helicons, synthetic biology, AI design), next-generation modalities, preclinical translation &amp; biomanufacturing (CMC), clinical pharmacology &amp; resistance, and the 25 master human cancer drivers." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
@@ -12,20 +12,9 @@
 </head>
 <body>
   <div class="atlas-shell" id="atlas-shell">
-    <!-- Mobile Top Bar -->
-    <header class="mobile-header" id="mobile-header">
-      <button type="button" class="icon-btn" id="sidebar-toggle" aria-label="Toggle table of contents" aria-expanded="false">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-        </svg>
-      </button>
-      <a href="#home" class="mobile-brand">Oncology Engineering Atlas</a>
-      <span class="mobile-edition mono">2026 Ed.</span>
-    </header>
-
     <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
 
-    <!-- Sticky Editorial Textbook Sidebar -->
+    <!-- Sticky Editorial Textbook Sidebar (Collapsible on Desktop & Slide-Over on Mobile) -->
     <aside class="sidebar" id="sidebar" aria-label="Textbook navigation">
       <div class="sidebar-head">
         <a href="#home" class="brand-link" id="brand-home-link">
@@ -52,14 +41,48 @@
 
       <div class="sidebar-foot">
         <div class="kbd-hints mono">
-          <span><kbd>←</kbd><kbd>→</kbd> Chapter</span>
-          <span><kbd>/</kbd> Search</span>
+          <span><kbd>←</kbd><kbd>→</kbd> Page</span>
+          <span><kbd>[</kbd> Nav</span>
+          <span><kbd>/</kbd> Find</span>
         </div>
       </div>
     </aside>
 
-    <!-- Main Monograph Reading Column -->
+    <!-- Main Monograph Stage -->
     <main class="main-stage" id="main-stage" tabindex="-1">
+      <!-- Unified Sticky Reading Topbar (Desktop & Mobile) -->
+      <header class="reading-topbar" id="reading-topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="topbar-toggle-btn"
+            id="sidebar-collapse-btn"
+            aria-label="Toggle table of contents"
+            aria-expanded="true"
+            title="Toggle Contents ( [ )"
+          >
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+            </svg>
+            <span class="topbar-toggle-label" data-sidebar-btn-label>Hide Contents</span>
+          </button>
+        </div>
+
+        <div class="topbar-center">
+          <a href="#home" class="topbar-home-dot mono" title="Atlas Overview">§</a>
+          <span class="topbar-breadcrumb" id="topbar-breadcrumb">Oncology Engineering Atlas</span>
+        </div>
+
+        <div class="topbar-right">
+          <span class="level-switcher-label mono">Depth</span>
+          <div class="level-switcher" id="level-switcher" role="radiogroup" aria-label="Reading depth level">
+            <button type="button" class="level-btn" data-level="eli5" role="radio" aria-checked="false" title="Explain Like I'm 5 — vivid everyday analogies">ELI5</button>
+            <button type="button" class="level-btn active" data-level="hs" role="radio" aria-checked="true" title="High School / AP Biology — engaging narrative">High School</button>
+            <button type="button" class="level-btn" data-level="phd" role="radio" aria-checked="false" title="PhD / Specialist — full primary monograph &amp; citations">PhD</button>
+          </div>
+        </div>
+      </header>
+
       <div class="reading-container" id="page-content">
         <div class="loading-plate">
           <p class="mono">Loading Oncology Engineering Atlas…</p>

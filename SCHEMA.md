@@ -3,7 +3,11 @@
 This repository deploys directly to GitHub Pages (`https://veritope.github.io/oncology-engineering-atlas/`) as pure static HTML / CSS / ES Modules + locally bundled verified RCSB PDB structures (`structures/*.pdb`). Zero build step required.
 
 ## Directory & Disjoint Ownership Map
-- `SCHEMA.md`, `README.md`, `index.html`, `css/textbook.css`, `js/app.js`, `js/data/foundations.js` (Ch. 1–3 & Ch. 9 numbering) — **`ui-integrator`** (v2/v3) / **`foundations-and-ui`** (v1)
+- `SCHEMA.md`, `README.md`, `index.html`, `css/textbook.css`, `js/app.js`, `js/viewer3d.js`, `js/animations/immune_tme.js`, `js/animations/visual_extras.js` — **`scrolly-ui-architect`** (v4 scrollytelling split layout, collapsible sidebar, 3-level reading depth engine, extra visual plates)
+- `js/data/levels_foundations.js` — **`narratives-foundations`** (`ELI5` & `High School` scrollytelling narratives for all 9 Foundations chapters)
+- `js/data/levels_drivers_1_to_12.js` — **`narratives-drivers-a`** (`ELI5` & `High School` scrollytelling narratives for Drivers 1–12)
+- `js/data/levels_drivers_13_to_25.js` — **`narratives-drivers-b`** (`ELI5` & `High School` scrollytelling narratives for Drivers 13–25)
+- `js/data/foundations.js` (Ch. 1–3 & Ch. 9 PhD data) — **`ui-integrator`** (v2/v3) / **`foundations-and-ui`** (v1)
 - `structures/*.pdb` + `js/data/structures.js` — **`pdb-curator`**
 - `js/data/drivers_1_to_8.js` — **`drivers-batch-1`** (`tp53`, `kras`, `apc`, `ctnnb1`, `pik3ca`, `egfr`, `myc`, `braf`)
 - `js/data/drivers_9_to_17.js` — **`drivers-batch-2`** (`rb1`, `pten`, `brca1_2`, `fgfr3`, `erbb2`, `alk_ros1_ret`, `smad4`, `cdkn2a_mtap`, `stk11`)
@@ -13,8 +17,8 @@ This repository deploys directly to GitHub Pages (`https://veritope.github.io/on
 - `js/data/ch_nextgen_modalities.js` + `js/animations/nextgen_modalities.js` — **`nextgen-modalities`** (Ch. 6)
 - `js/data/ch_translation_cmc.js` + `js/animations/translation_cmc.js` — **`translation-cmc-author`** (Ch. 7)
 - `js/data/ch_pharmacology_resistance.js` + `js/animations/pharmacology_resistance.js` — **`pharm-resistance-author`** (Ch. 8)
-- `js/viewer3d.js`, `js/data/all_drivers.js`, `js/animations/{cell_cycle,immune_tme,scale_modalities,driver_mechanisms,pathway_network,organ_map}.js` — **`foundations-and-ui`** (v1)
-- Read-only scientific & visual verification — **`fact-auditor`** / **`fact-auditor-2`** (Carbon)
+- `js/data/all_drivers.js`, `js/animations/{cell_cycle,scale_modalities,driver_mechanisms,pathway_network,organ_map}.js` — **`foundations-and-ui`** (v1)
+- Read-only scientific & visual verification — **`ux-fact-auditor`** / **`fact-auditor`** / **`fact-auditor-2`** (Carbon)
 
 ## Part I · Foundations Curriculum (9 Chapters, 35 Total Atlas Routes)
 1. **Ch. 1 (`#foundations/cell-cycle`)** — Cell Cycle, Checkpoints & Cancer Genetics (`foundations.js`, `cell_cycle.js`)

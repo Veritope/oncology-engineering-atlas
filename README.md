@@ -26,6 +26,11 @@ Every driver chapter includes:
 - **3-Degrees-of-Separation Causal Pathway & Therapeutic Hook Network Explorer**
 - Linked immune-escape mechanisms, filterable biotech & clinical trial battlefield, and verified primary references (`PMID`, `NCT`, `DOI`)
 
+## Reading Experience (v4 Scrollytelling Monograph)
+- **Split-Screen Scrollytelling on Desktop:** Narrative beats scroll on the left while the paired interactive simulator, 3Dmol.js WebGL crystal structure, or modality outcome matrix remains pinned in a sticky right-hand stage—gracefully collapsing into inline single-column figures on mobile.
+- **3-Level Reading Depth (`ELI5` | `High School` | `PhD`):** Switch reading depth anytime from the sticky top bar without resetting the live animation or losing your place (default: `High School`, with collapsible PhD reference drawers and full primary monograph mode).
+- **Collapsible Table of Contents:** Minimize the left sidebar on desktop (`[` shortcut or top-bar toggle) to expand the scrollytelling stage across the full viewport width.
+
 ## Local Preview
 
 Because the atlas uses native ES Modules and `fetch()` for local `.pdb` files, serve the directory with any static HTTP server:
@@ -37,6 +42,7 @@ python3 -m http.server 8080
 Then open `http://localhost:8080/` in a browser.
 
 ## Keyboard Shortcuts
+- `[` — Collapse / expand table of contents sidebar
 - `/` — Focus sidebar search (filter by gene, cancer type, drug, or chapter)
 - `←` / `→` — Previous / Next chapter
 - `Esc` — Clear search focus / close mobile drawer

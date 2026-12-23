@@ -78,6 +78,9 @@ export function mountStructureViewer(container, driver) {
   let highlightDrug = true;
   let currentPdbText = null;
   let currentMeta = null;
+  let pendingCreate = false;
+  let needsZoomOnResize = false;
+  let pending3Dmol = null;
 
   const sc = driver?.structuralChallenge ?? {};
   const keys = [];
@@ -328,23 +331,40 @@ export function mountStructureViewer(container, driver) {
       currentPdbText = await resp.text();
       if (destroyed) return;
 
-      if (!viewer) {
-        canvasEl.innerHTML = '';
-        viewer = $3Dmol.createViewer(canvasEl, {
-          backgroundColor: '#FFFFFF',
-          antialias: true,
-        });
-      } else {
-        viewer.clear();
+      function initOrRefreshViewer($3DmolLib) {
+        if (destroyed || !currentPdbText || !canvasEl) return false;
+        const rect = canvasEl.getBoundingClientRect();
+        if (rect.width < 20 || rect.height < 20) {
+          pendingCreate = true;
+          needsZoomOnResize = true;
+          pending3Dmol = $3DmolLib;
+          return false;
+        }
+        pendingCreate = false;
+        if (!viewer) {
+          canvasEl.innerHTML = '';
+          viewer = $3DmolLib.createViewer(canvasEl, {
+            backgroundColor: '#FFFFFF',
+            antialias: true,
+          });
+        } else {
+          viewer.clear();
+        }
+        viewer.addModel(currentPdbText, 'pdb');
+        applyStyles();
+        viewer.resize();
+        viewer.zoomTo();
+        viewer.zoom(1.08);
+        viewer.render();
+        needsZoomOnResize = false;
+        if (spinning) viewer.spin('y', 0.45);
+        setStatus('', false);
+        return true;
       }
 
-      viewer.addModel(currentPdbText, 'pdb');
-      applyStyles();
-      viewer.zoomTo();
-      viewer.zoom(1.08);
-      viewer.render();
-      if (spinning) viewer.spin('y', 0.45);
-      setStatus('', false);
+      if (!initOrRefreshViewer($3Dmol)) {
+        pending3Dmol = $3Dmol;
+      }
     } catch (err) {
       if (destroyed) return;
       setStatus(
@@ -353,6 +373,57 @@ export function mountStructureViewer(container, driver) {
       );
     }
   }
+
+  function resize() {
+    if (destroyed || !canvasEl) return;
+    const rect = canvasEl.getBoundingClientRect();
+    if (rect.width < 20 || rect.height < 20) return;
+
+    const $3DmolLib = pending3Dmol || window.$3Dmol;
+    if (pendingCreate && currentPdbText && $3DmolLib) {
+      try {
+        pendingCreate = false;
+        if (!viewer) {
+          canvasEl.innerHTML = '';
+          viewer = $3DmolLib.createViewer(canvasEl, {
+            backgroundColor: '#FFFFFF',
+            antialias: true,
+          });
+        } else {
+          viewer.clear();
+        }
+        viewer.addModel(currentPdbText, 'pdb');
+        applyStyles();
+        viewer.resize();
+        viewer.zoomTo();
+        viewer.zoom(1.08);
+        viewer.render();
+        needsZoomOnResize = false;
+        if (spinning) viewer.spin('y', 0.45);
+        setStatus('', false);
+      } catch (_e) {
+        // ignore transient resize error
+      }
+      return;
+    }
+
+    if (viewer) {
+      try {
+        viewer.resize();
+        if (needsZoomOnResize) {
+          viewer.zoomTo();
+          viewer.zoom(1.08);
+          needsZoomOnResize = false;
+        }
+        viewer.render();
+      } catch (_e) {
+        // ignore
+      }
+    }
+  }
+
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => resize()) : null;
+  if (ro && canvasEl) ro.observe(canvasEl);
 
   // Wire controls
   container.querySelectorAll('[data-v3d-mode]').forEach((btn) => {
@@ -416,8 +487,10 @@ export function mountStructureViewer(container, driver) {
   });
 
   return {
+    resize,
     destroy() {
       destroyed = true;
+      ro?.disconnect();
       try {
         if (viewer) {
           viewer.spin(false);
