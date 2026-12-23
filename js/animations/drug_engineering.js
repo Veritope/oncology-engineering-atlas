@@ -1410,7 +1410,7 @@ const SYNBIO_MODES = [
   {
     id: 'random_peg',
     label: '1. Random PEG (NKTR-214)',
-    badge: 'Wave-1 Hydrolysis Failure',
+    badge: 'Random PEG Hydrolysis Failure',
     tone: 'mut',
     caption:
       '<strong>Random chemical PEGylation (NKTR-214 / bempegaldesleukin):</strong> Releasable PEG esters attached stochastically across lysines hydrolyze continuously in blood at pH 7.4—dripping picomolar active IL-2 onto ultra-high-affinity CD25+ Tregs and lung endothelium (failed Phase 3 PIVOT IO-001: 27.7% vs. 36.0% ORR for nivolumab alone).',
@@ -1429,7 +1429,7 @@ const SYNBIO_MODES = [
     badge: 'THIOMAB · GGFG vs SMCC · Dual',
     tone: 'rx',
     caption:
-      '<strong>Precision ADC conjugation &amp; linker math:</strong> Stochastic DAR 0–8 mixtures suffer fast liver clearance of hydrophobic DAR 8 species and target competition from DAR 0 naked mAbs. Site-specific THIOMAB engineering yields uniform DAR 4, hydrophilic GGFG linkers enable uniform DAR 8 with membrane-permeable bystander killing (T-DXd vs. non-cleavable SMCC T-DM1), and Wave-2 dual-payload ADCs (KH815) hit clonal resistance upfront.',
+      '<strong>Precision ADC conjugation &amp; linker math:</strong> Stochastic DAR 0–8 mixtures suffer fast liver clearance of hydrophobic DAR 8 species and target competition from DAR 0 naked mAbs. Site-specific THIOMAB engineering yields uniform DAR 4, hydrophilic GGFG linkers enable uniform DAR 8 with membrane-permeable bystander killing (T-DXd vs. non-cleavable SMCC T-DM1), and Next-Gen dual-payload ADCs (KH815) hit clonal resistance upfront.',
   },
   {
     id: 'ai_denovo',
@@ -1507,7 +1507,7 @@ export function mountSynBioLab(container) {
         <button type="button" class="ctrl-btn ${adcSub === 'random' ? 'active-mut' : ''}" data-adc="random">Stochastic DAR 0–8 (Liver Sink)</button>
         <button type="button" class="ctrl-btn ${adcSub === 'thiomab' ? 'active-rx' : ''}" data-adc="thiomab">THIOMAB Site-Specific (DAR 4)</button>
         <button type="button" class="ctrl-btn ${adcSub === 'bystander' ? 'active-wt' : ''}" data-adc="bystander">GGFG Bystander vs. SMCC</button>
-        <button type="button" class="ctrl-btn ${adcSub === 'dual' ? 'active-rx' : ''}" data-adc="dual">Wave-2 Dual-Payload (KH815)</button>
+        <button type="button" class="ctrl-btn ${adcSub === 'dual' ? 'active-rx' : ''}" data-adc="dual">Dual-Payload ADC (KH815)</button>
       `;
       subbarEl.querySelectorAll('[data-adc]').forEach((b) =>
         b.addEventListener('click', () => {
@@ -1706,7 +1706,7 @@ export function mountSynBioLab(container) {
         304
       );
 
-      // Right Half (x: 444..784): Honest Clinical Ceiling of Non-α IL-2 + Wave-2 Pivot!
+      // Right Half (x: 444..784): Honest Clinical Ceiling of Non-α IL-2 + Cis/Masked/αβ Pivot
       drawRoundedBox(ctx, 444, 20, 340, 310, 8, '#FFFDF7', '#FDE68A', 1.6);
       ctx.fillStyle = '#92400E';
       ctx.font = '700 9.5px "JetBrains Mono", monospace';
@@ -1732,11 +1732,11 @@ export function mountSynBioLab(container) {
       ctx.fillText('Antigen-experienced intratumoral CD8+ killers express', 470, 161);
       ctx.fillText('CD25—deleting α stripped their strongest expansion cue.', 470, 175);
 
-      // Wave-2 Solutions Box
+      // Next-Gen Cis/Masked/αβ IL-2 Solutions Box
       drawRoundedBox(ctx, 458, 198, 312, 118, 6, '#F0FDFA', '#99F6E4', 1.6);
       ctx.fillStyle = '#0F766E';
       ctx.font = '700 9.5px "JetBrains Mono", monospace';
-      ctx.fillText('WAVE-2B SOLUTIONS (2025–2026)', 470, 218);
+      ctx.fillText('CIS / MASKED / αβ IL-2 DESIGNS (2025–2026)', 470, 218);
       ctx.fillStyle = '#18181B';
       ctx.font = '600 9px "Inter", sans-serif';
       ctx.fillText('• Cis-Targeted: PD-1×IL-2v (RG6279) & CD8β (AB248)', 470, 240);
@@ -1872,12 +1872,12 @@ export function mountSynBioLab(container) {
           ctx.fillText(r.bystander ? 'Cracks heterogeneous tumors' : 'Zero bystander diffusion', 568, r.y + 106);
         });
       } else {
-        // Wave-2 Dual-Payload ADC (KH815-class)
+        // Next-Gen Dual-Payload ADC (KH815-class)
         drawRoundedBox(ctx, 18, 22, 764, 304, 8, '#FAF9F6', '#E4E4E7');
         ctx.fillStyle = '#0F766E';
         ctx.font = '700 10px "JetBrains Mono", monospace';
         ctx.textAlign = 'left';
-        ctx.fillText('WAVE-2 DUAL-PAYLOAD ADC (KH815-CLASS · DEFEATING TOP1i CROSS-RESISTANCE)', 34, 46);
+        ctx.fillText('DUAL-PAYLOAD ADC (KH815-CLASS · DEFEATING TOP1i CROSS-RESISTANCE)', 34, 46);
 
         // Single antibody carrying two distinct color payloads (Teal TOP1i + Indigo RNA Pol II)
         ctx.strokeStyle = '#1D4ED8';

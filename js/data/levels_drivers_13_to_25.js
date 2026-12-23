@@ -11,18 +11,18 @@ export const DRIVER_LEVELS_13_TO_25 = {
   // =========================================================================
   erbb2: {
     narrativeBridgeIn:
-      'In Driver #12 (FGFR3), we saw how precision chemistry untangled closely related kinase cousins inside bladder tumors. Now we climb onto the outer roof of the cell to meet ERBB2 (HER2)—a towering surface antenna that became oncology’s 25-year showcase for antibodies, brain-crossing pills, and guided-missile drug delivery.',
+      'In Driver #12 (FGFR3), we saw how precision chemistry untangled closely related kinase cousins inside bladder tumors. Now we climb onto the outer membrane to meet ERBB2 (HER2)—one of four ERBB surface receptors among dozens on a human cell, which became oncology’s 25-year showcase for antibodies, brain-crossing pills, and guided-missile drug delivery.',
     narrativeBridgeOut:
-      'HER2 proved that a surface receptor can be attacked from outside with antibodies and guided missiles—but what happens when a broken chromosome snaps a receptor in half and welds its motor permanently ON deep inside the cell? Meet Driver #14: the ALK, ROS1, and RET fusion kinases.',
+      'HER2 proved that an amplified surface receptor can be attacked from outside with antibodies and guided missiles—but what happens when a broken chromosome snaps a receptor in half and welds its kinase motor permanently ON deep inside the cell? Meet Driver #14: the ALK, ROS1, and RET fusion kinases.',
     eli5: {
-      hook: 'HER2 is a giant rooftop megaphone stuck permanently open, turning a cell into a nonstop growth factory—and giving scientists a bright red bullseye for guided-missile medicines.',
+      hook: 'Among dozens of surface growth receptors on a human cell, HER2 is the one ERBB family member stuck permanently open to pair with its siblings—turning amplified tumors into nonstop growth factories while giving scientists a bright surface bullseye for antibodies and guided-missile medicines.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'Most growth antennas on the outside of your cells stay folded up like closed umbrellas until a passing chemical message taps them open. **HER2** (encoded by the `ERBB2` gene) is the lone rebel in its family: it has no chemical message of its own because its grabbing arm is **permanently unfolded and ready to hug a neighbor**. Normally, it acts as a helpful **gas-pedal amplifier** that partners with sibling antennas to help tissues repair themselves and keep adult heart muscle cells tough under stress.',
-            'Problems explode when a cancer cell photocopies the `ERBB2` gene over and over until its roof is packed with **up to 2 million HER2 antennas**—50 to 100 times more than normal. That rooftop traffic jam drives roughly **15–20% of breast cancers** and **15–20% of stomach cancers**, plus aggressive uterine and bladder tumors. Meanwhile, in a smaller slice of lung cancers (**2–4%**), HER2 isn’t overcrowded—instead, a tiny internal jam locks its motor permanently ON.'
+            'A human cell runs roughly **10,000 different proteins** across parallel growth circuits (`MAPK`, `PI3K/AKT`, `WNT`, and hormone pathways), with **~58 surface receptor tyrosine kinases (RTKs)** listening for outside cues. **HER2** (encoded by the `ERBB2` gene) is **1 of 4 siblings in the `ERBB` receptor family** (`HER1/EGFR`, `HER2`, `HER3`, and `HER4`). While most surface receptors stay folded closed until a specific outside messenger opens them, HER2 has **no direct outside chemical signal of its own**—its grabbing arm stays **permanently unfolded** so it acts as the preferred pairing partner for its `ERBB` siblings, helping tissues repair themselves and keeping adult heart muscle cells resilient under stress.',
+            'Problems explode when a cancer cell photocopies the `ERBB2` gene over and over until its membrane is packed with **up to 2 million HER2 receptors**—50 to 100 times more than normal. That surface traffic jam drives roughly **15–20% of breast cancers** and **15–20% of stomach cancers**, plus aggressive uterine and bladder tumors. Meanwhile, in a smaller slice of lung cancers (**2–4%**), HER2 isn’t overcrowded—instead, a tiny internal jam locks its kinase motor permanently ON.'
           ]
         },
         {
@@ -30,16 +30,16 @@ export const DRIVER_LEVELS_13_TO_25 = {
           syncMode: 'wt_to_mut',
           title: 'Healthy Lifecycle vs. What Breaks When Mutated',
           paragraphs: [
-            'In a healthy cell, a few well-spaced HER2 antennas wait patiently on the outer membrane. When a neighbor antenna like **HER3** catches a growth signal, HER2 pairs up with it, flips on internal survival switches, and then slowly cycles away once the repair job finishes.',
-            'In HER2-amplified cancer, the roof is so crowded that HER2 antennas bump into each other and into HER3 nonstop with **zero outside signal required**. Inside the cell, two huge growth highways—`PI3K/AKT` (which tells the cell never to die) and `MAPK` (which tells it to divide fast)—stay floored day and night. Even worse, over half of all breast cancers carry just a light dusting of HER2 (**HER2-low**): not enough to drive growth on its own, which made early HER2-blocking antibodies bounce right off.'
+            'In a healthy cell, a few well-spaced HER2 receptors wait patiently on the outer membrane. When a sibling receptor like **HER3** catches a growth signal, HER2 pairs up with it, flips on internal survival switches, and then slowly cycles away once the repair job finishes.',
+            'In HER2-amplified cancer, the membrane is so crowded that HER2 receptors bump into each other and into HER3 nonstop with **zero outside signal required**. Inside the cell, two huge growth highways—`PI3K/AKT` (which tells the cell never to die) and `MAPK` (which tells it to divide fast)—stay floored day and night. Even worse, over half of all breast cancers carry just a light dusting of HER2 (**HER2-low**): not enough to drive growth on its own, which made early HER2-blocking antibodies bounce right off.'
           ]
         },
         {
           visualId: 'structure-3d',
           title: 'Up Close in 3D: Why Its Shape Makes It Easy or Hard to Drug',
           paragraphs: [
-            'Rotate the live 3D structure (`1N8Z`) on the right and look at how the antibody **trastuzumab (Herceptin)** clamps onto three sticking-out loops near the base of HER2’s outer tower. Because HER2 sticks straight out into the bloodstream like a tall radio antenna, giant antibody drugs can grab it easily from the outside—and a partner antibody (**pertuzumab**) clamps higher up on HER2’s hugging arm so it cannot pair with HER3.',
-            'The catch is **location and size**. Giant antibodies are too huge to squeeze across the blood–brain barrier, leaving cancer cells hiding in the brain safe unless a tiny pill (**tucatinib**) slips inside to block HER2’s internal engine room. And if a tumor is a patchwork quilt—some cells covered in HER2 antennas and neighbors almost bare—ordinary antibodies leave the bare neighbors behind.'
+            'Rotate the live 3D structure (`1N8Z`) on the right and look at how the antibody **trastuzumab (Herceptin)** clamps onto three sticking-out loops near the base of HER2’s outer tower. Because HER2 sticks straight out into the bloodstream like a tall receptor tower, giant antibody drugs can grab it easily from the outside—and a partner antibody (**pertuzumab**) clamps higher up on HER2’s hugging arm so it cannot pair with HER3.',
+            'The catch is **location and size**. Giant antibodies are too huge to squeeze across the blood–brain barrier, leaving cancer cells hiding in the brain safe unless a tiny pill (**tucatinib**) slips inside to block HER2’s internal engine room. And if a tumor is a patchwork quilt—some cells covered in HER2 receptors and neighbors almost bare—ordinary antibodies leave the bare neighbors behind.'
           ]
         },
         {
@@ -54,21 +54,21 @@ export const DRIVER_LEVELS_13_TO_25 = {
           visualId: 'battlefield',
           title: 'The 20-Year Biotech Race, Immune Evasion & Side Effects',
           paragraphs: [
-            'HER2 is a hall-of-fame 25-year engineering saga. First came **Herceptin** plus **Perjeta**, turning one of the deadliest breast cancers into an >85–90% cure rate in early disease and flagging tumor cells for immune attack. When cancer hid in the brain, tiny HER2-selective **tucatinib (Tukysa)** crossed the blood–brain barrier cleanly without causing the harsh skin rash of older dual pills like **lapatinib**.',
-            'Next came guided-missile ADCs: first-generation **Kadcyla (`T-DM1`)** locked its warhead inside one cell and flopped in patchy stomach tumors, whereas **Enhertu (`T-DXd`)** added a wall-crossing bystander warhead and revolutionized **HER2-low** and **HER2-ultralow** breast cancer, stomach cancer, and HER2-mutant lung cancer. Today, tumors fight back by dropping their HER2 antennas or evolving pumps that spit out Enhertu’s single warhead—so Wave-2 engineers are building **dual-payload ADCs** (like `KH815`) that pack two totally different warheads onto one missile so cancer cells cannot dodge both.'
+            'HER2 is a hall-of-fame 25-year engineering saga. First came **Herceptin** plus **Perjeta**, turning one of the deadliest breast cancers into an >85–90% cure rate in early disease and flagging tumor cells for immune attack. When cancer hid in the brain, chemists learned that early dual pills like **lapatinib** triggered harsh skin rash by hitting cousin `EGFR`—so they engineered HER2-selective **tucatinib (Tukysa)** to cross the blood–brain barrier cleanly.',
+            'Next came guided-missile ADCs: clinicians first tried non-cleavable **Kadcyla (`T-DM1`)**, which locked its warhead inside one cell and stumbled in patchy stomach tumors; learning from that single-cell bottleneck, teams engineered **Enhertu (`T-DXd`)** with a wall-crossing bystander warhead that revolutionized **HER2-low** and **HER2-ultralow** breast cancer, stomach cancer, and HER2-mutant lung cancer. Today, tumors fight back by dropping their HER2 receptors or evolving pumps that spit out Enhertu’s single warhead—prompting engineers to build **next-generation dual-payload ADCs** (like `KH815`) that pack two completely different warheads onto one antibody so cancer cells cannot dodge both.'
           ]
         }
       ]
     },
     hs: {
-      hook: 'HER2 is an orphan receptor tyrosine kinase whose permanently extended dimerization arm powers relentless PI3K/MAPK growth—and serves as the 25-year proving ground from naked antibodies to CNS pills and bystander ADCs.',
+      hook: 'HER2 is 1 of 4 ERBB receptor tyrosine kinases—an orphan dimerization partner whose permanently extended arm powers relentless PI3K/MAPK growth and anchored oncology’s 25-year evolution from naked antibodies to CNS pills and bystander ADCs.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'Within the four-member ERBB receptor family (`EGFR`, `HER2`, `HER3`, `HER4`), **HER2** (encoded by `ERBB2`) is the unique **orphan receptor**: it binds no known soluble growth factor because its extracellular Domain II dimerization arm is permanently locked in an open, ready-to-pair conformation. In healthy tissue, HER2 functions as the preferred signaling amplifier for ligand-bound sibling receptors—including a vital neuregulin-1 (`NRG1`)–`HER2:HER4` survival axis that protects adult cardiac muscle cells from stress.',
-            'Cancer hijacks this **gas pedal** in two distinct ways. Most famously, amplification of chromosome `17q12` packs up to **2 million HER2 receptors** onto the membrane—50 to 100× normal density—in **~15–20% of breast cancers**, **~15–20% of gastric/GEJ cancers**, **~15% of uterine serous carcinomas**, **~12% of urothelial cancers**, and **~3–5% of RAS-wildtype colorectal cancers**. Separately, **~2–4% of non-smoker lung adenocarcinomas** harbor intracellular kinase **exon 20 insertions (`YVMA`)**, while bladder and endocrine-resistant breast cancers acquire point mutations such as `S310F` and `L755S`.'
+            'A human cell coordinates roughly **~10,000 proteins** across parallel signaling circuits (`MAPK`, `PI3K/AKT`, `WNT`, and hormone-receptor pathways) fed by **~58 surface receptor tyrosine kinases (RTKs)**. Within the four-member **`ERBB` RTK family (`HER1/EGFR`, `HER2`, `HER3`, `HER4`)**, **HER2** (encoded by `ERBB2`) is the unique **orphan receptor**: it binds no direct soluble growth factor because its extracellular Domain II dimerization arm stays permanently extended in a ready-to-pair conformation. In healthy tissue, HER2 acts as the preferred dimerization partner and signaling amplifier for ligand-bound sibling receptors—including a vital neuregulin-1 (`NRG1`)–`HER2:HER4` survival axis that protects adult cardiac muscle cells under stress.',
+            'Cancer hijacks this **signaling partner** in two distinct ways. Most famously, amplification of chromosome `17q12` packs up to **2 million HER2 receptors** onto the membrane—50 to 100× normal density—in **~15–20% of breast cancers**, **~15–20% of gastric/GEJ cancers**, **~15% of uterine serous carcinomas**, **~12% of urothelial cancers**, and **~3–5% of RAS-wildtype colorectal cancers**. Separately, **~2–4% of non-smoker lung adenocarcinomas** harbor intracellular kinase **exon 20 insertions (`YVMA`)**, while bladder and endocrine-resistant breast cancers acquire point mutations such as `S310F` and `L755S`.'
           ]
         },
         {
@@ -93,7 +93,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'The Domino Effect: 3 Degrees of Separation & Hidden Weak Spots',
           paragraphs: [
             'First-degree `HER2:HER3` activation feeds `PI3Kα/AKT` survival (explaining why co-occurring `PIK3CA` mutations or `PTEN` loss blunt trastuzumab) and `GRB2/SHC → MAPK` proliferation, while physiological `NRG1–HER2/HER4` blockade in cardiomyocytes causes reversible **left-ventricular ejection fraction (LVEF) heart dysfunction** (~2–4%, worsened by anthracyclines).',
-            'Second- and third-degree engineering reframed HER2 from a signaling target into a **universal surface delivery zip-code**. Unlike 1st-gen **T-DM1**, whose non-cleavable linker trapped a charged `DM1` warhead inside a single cell, **trastuzumab deruxtecan (`T-DXd` / Enhertu)** packs **8 molecules** of a protease-cleavable, membrane-permeable topoisomerase I (`TOP1`) inhibitor (`DXd`) per antibody. Once cleaved inside lysosomes, lipophilic `DXd` diffuses across membranes to kill adjacent `HER2-low` cells (**bystander effect**)—though off-target `FcγR` uptake by lung alveolar macrophages triggers **interstitial lung disease (ILD)** in **~10–15%** of patients (**~1–2% fatal**), demanding vigilant chest CT monitoring and immediate steroids.'
+            'Second- and third-degree engineering reframed HER2 from a signaling target into a **universal surface delivery zip-code**. Unlike first-generation **T-DM1**, whose non-cleavable linker trapped a charged `DM1` warhead inside a single cell, **trastuzumab deruxtecan (`T-DXd` / Enhertu)** packs **8 molecules** of a protease-cleavable, membrane-permeable topoisomerase I (`TOP1`) inhibitor (`DXd`) per antibody. Once cleaved inside lysosomes, lipophilic `DXd` diffuses across membranes to kill adjacent `HER2-low` cells (**bystander effect**)—though off-target `FcγR` uptake by lung alveolar macrophages triggers **interstitial lung disease (ILD)** in **~10–15%** of patients (**~1–2% fatal**), demanding vigilant chest CT monitoring and immediate steroids.'
           ]
         },
         {
@@ -101,7 +101,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'The 20-Year Biotech Race, Immune Evasion & Side Effects',
           paragraphs: [
             'Every major modality leap in solid-tumor oncology debuted on HER2. Dual antibodies **trastuzumab + pertuzumab** extended metastatic median overall survival to **57.1 months** (`CLEOPATRA`) and cure >85–90% of early HER2+ breast cancer. When brain metastases emerged, **tucatinib + trastuzumab + capecitabine** (`HER2CLIMB`) improved OS (`21.9 vs 17.4 months`) and doubled intracranial PFS with manageable diarrhea and liver enzyme monitoring.',
-            'Then **Enhertu (`T-DXd`)** reshaped clinical practice: crushing `T-DM1` (`DESTINY-Breast03`, PFS `HR 0.28`), conquering **HER2-low** (`DESTINY-Breast04`, mOS `23.4 vs 16.8 mo`) and **HER2-ultralow** breast cancer (`DESTINY-Breast06`), hitting **~49% ORR** in `HER2`-mutant NSCLC (`DESTINY-Lung02`), and earning tumor-agnostic `IHC 3+` approval. Tumors evade these weapons through spatial HER2 loss, `p95HER2` shedding, adaptive `PD-L1` / `CD47` upregulation, and **pan-TOP1i payload resistance** (`SLFN11` loss, `TOP1` mutations, `ABCG2` efflux)—driving Wave-2 **dual-payload ADCs** (`KH815`, combining `TOP1` and `RNA Pol II` warheads) and Fc-tuned designs to outrun cross-resistance and ILD.'
+            'Clinicians first learned from non-cleavable **T-DM1** that patchy HER2 tumors escape single-cell payloads; engineers answered with bystander-active **Enhertu (`T-DXd`)**—crushing `T-DM1` (`DESTINY-Breast03`, PFS `HR 0.28`), conquering **HER2-low** (`DESTINY-Breast04`, mOS `23.4 vs 16.8 mo`) and **HER2-ultralow** breast cancer (`DESTINY-Breast06`), hitting **~49% ORR** in `HER2`-mutant NSCLC (`DESTINY-Lung02`), and earning tumor-agnostic `IHC 3+` approval. As tumors now adapt via spatial HER2 loss, `p95HER2` shedding, adaptive `PD-L1` / `CD47` upregulation, and **pan-TOP1i payload resistance** (`SLFN11` loss, `TOP1` mutations, `ABCG2` efflux), teams are building **next-generation dual-payload ADCs** (`KH815`, combining `TOP1` and `RNA Pol II` warheads) and Fc-tuned designs to outrun cross-resistance and ILD.'
           ]
         }
       ]
@@ -113,18 +113,18 @@ export const DRIVER_LEVELS_13_TO_25 = {
   // =========================================================================
   alk_ros1_ret: {
     narrativeBridgeIn:
-      'HER2 showed how an overexpressed surface receptor can be hunted from outside the cell. Now we step inside the cytoplasm to see what happens when a broken chromosome welds a quiet receptor kinase onto an always-on partner—launching one of precision oncology’s fastest four-generation pill arms races.',
+      'HER2 showed how an overexpressed surface receptor can be hunted from outside the cell. Now we step inside the cytoplasm to see what happens when a broken chromosome welds one of three normally quiet receptor kinases onto an always-on partner—launching one of precision oncology’s fastest multi-generation pill arms races.',
     narrativeBridgeOut:
-      'ALK, ROS1, and RET prove how dramatically targeted pills can shrink tumors addicted to a single stuck gas pedal. Next, Driver #15 (SMAD4) flips the script completely: what happens when a missing brake turns a growth-stopping signal into a rock-hard collagen wall around pancreatic cancer?',
+      'ALK, ROS1, and RET prove how dramatically targeted pills can shrink tumors addicted to a single fused kinase engine. Next, Driver #15 (SMAD4) flips the script completely: what happens when deleting a key TGF-β signaling partner turns a normal growth-restraint signal into a rock-hard collagen wall around pancreatic cancer?',
     eli5: {
-      hook: 'A broken chromosome accidentally glues a sleeping engine onto an always-on power cord—making the cancer completely hooked on one motor that four generations of smarter pills have chased all the way into the brain.',
+      hook: 'A broken chromosome accidentally glues one of three normally sleeping surface receptors onto an always-on power cord—making the tumor intensely dependent on that fused motor while generations of smarter pills chase it all the way into the brain.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'Normally, **ALK**, **ROS1**, and **RET** are specialized growth switches used mostly while a baby’s nervous system and kidneys are forming; in healthy adult lungs, they stay quiet and switched off. They only turn into cancer **gas pedals** when a DNA accident snaps a chromosome and stitches two unrelated genes together into a Frankenstein **fusion protein** (such as `EML4–ALK`, `CD74–ROS1`, or `KIF5B–RET`).',
-            'Together, these three fusions drive **~7–9% of lung adenocarcinomas**—strikingly often in **younger people who have never smoked**—as well as **10–20% of papillary thyroid cancers** and over half of rare **medullary thyroid cancers** (from `RET` point mutations) and **anaplastic large-cell lymphomas** (`NPM–ALK`). Because these tumors rarely have piles of smoking mutations, their survival depends almost 100% on that single glued-together engine.'
+            'Human cells carry roughly **~58 different surface receptor tyrosine kinases (RTKs)** that feed parallel growth networks like `EGFR`, `MET`, `MAPK`, and `PI3K/AKT`. **`ALK`**, **`ROS1`**, and **`RET`** are **3 distinct RTKs** from that broader superfamily whose normal roles are tightly restricted to developing neural, endocrine, renal, and lung-bud tissues—while healthy adult lung cells keep them quiet and rely on those other parallel RTK circuits instead. They become cancer drivers when a DNA accident snaps a chromosome and stitches one of their kinase motors onto an unrelated housekeeping gene to form a permanently active **fusion protein** (`EML4–ALK`, `CD74–ROS1`, or `KIF5B–RET`).',
+            'Together, these three fusions drive **~7–9% of lung adenocarcinomas**—strikingly often in **younger people who have never smoked**—as well as **10–20% of papillary thyroid cancers** and over half of rare **medullary thyroid cancers** (from `RET` point mutations) and **anaplastic large-cell lymphomas** (`NPM–ALK`). Because these tumors rarely have piles of smoking mutations, their survival depends heavily on that single glued-together engine.'
           ]
         },
         {
@@ -132,7 +132,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           syncMode: 'wt_to_mut',
           title: 'Healthy Lifecycle vs. What Breaks When Mutated',
           paragraphs: [
-            'In healthy development, full-length `ALK`, `ROS1`, and `RET` sit on the cell’s outer wall and only pair up briefly when a specific outside signal taps them, then politely turn back off.',
+            'In healthy development, full-length `ALK`, `ROS1`, and `RET` sit on the outer plasma membrane and only pair up briefly when a specific outside signal taps them, then politely turn back off.',
             'The chromosomal fusion chops off the outer safety sensor and replaces it with a sticky **coiled-coil zipper** from an everyday housekeeping protein. That zipper permanently snaps two engines together inside the cell so they spark nonstop, fueling fast growth and sending tumor cells to **hide inside the brain** in 30–50% of patients. When doctors block the engine with a pill, the tumor fights back by bolting a giant bulky bump—called a **solvent-front mutation** (`G1202R` in ALK, `G2032R` in ROS1, `G810R` in RET)—right across the doorway to knock the pill out.'
           ]
         },
@@ -141,7 +141,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'Up Close in 3D: Why Its Shape Makes It Easy or Hard to Drug',
           paragraphs: [
             'Look closely at the 3D crystal structure (`5A9U`) on the right: `ALK` has a deep, cozy fuel pocket that is very easy for small pills to plug. Early straight-shaped pills stuck slightly out of the doorway—so when the tumor bolted on the bulky **Gly1202 → Arg1202** bumper, those pills could no longer fit, and brain security pumps (`P-gp`) kicked first-generation pills right back out of the brain.',
-            'Chemists solved both traps by bending the pill into a **tiny, rigid ring (a macrocycle)** called **lorlatinib** that slips right past the brain border and tucks cleanly behind the `G1202R` bumper. There was just one hitch: `ALK` and `ROS1` look almost like twins to a normal brain-maintenance switch called **TRKB**, so brain-crossing drugs that accidentally bump `TRKB` can fog mood, speech, memory, and cholesterol. Brand-new **4th-generation macrocycles** are precision-carved to dodge `TRKB` completely!'
+            'Chemists solved both traps by bending the pill into a **tiny, rigid ring (a macrocycle)** called **lorlatinib** that slips right past the brain border and tucks cleanly behind the `G1202R` bumper. There was just one hitch: `ALK` and `ROS1` look almost like twins to a normal brain-maintenance receptor called **TRKB**, so brain-crossing drugs that accidentally bump `TRKB` can fog mood, speech, memory, and cholesterol. Learning from that side effect, chemists carved **next-generation `TRK`-sparing macrocycles** to dodge `TRKB` completely!'
           ]
         },
         {
@@ -149,27 +149,27 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'The Domino Effect: 3 Degrees of Separation & Hidden Weak Spots',
           paragraphs: [
             'Once glued ON, these fusion engines fire three parallel survival cables (`MAPK`, `PI3K/AKT`, and `STAT3`) that tell the cell to divide and ignore self-destruct orders. Because the tumor is so addicted to this one wire, cutting it shrinks tumors dramatically—even deep inside the brain.',
-            'Yet look at the 3rd-degree dominoes: `STAT3` hangs fake `PD-L1` "do not attack" signs on the tumor even though non-smoker fusion tumors have almost no mutant tags for T-cells to recognize—meaning **immunotherapy alone almost never works** here and can even irritate the liver if given right before targeted pills! And when 3rd- and 4th-generation pills shut down every single mutation inside `ALK`, `ROS1`, or `RET`, some sneaky tumors try opening a detour engine called **MET**, which liquid biopsies catch so doctors can pair a second pill.'
+            'Yet look at the 3rd-degree dominoes: `STAT3` hangs fake `PD-L1` "do not attack" signs on the tumor even though non-smoker fusion tumors have almost no mutant tags for T-cells to recognize—meaning **immunotherapy alone almost never works** here and can even irritate the liver if given right before targeted pills! And when third- and fourth-generation pills shut down every single mutation inside `ALK`, `ROS1`, or `RET`, some sneaky tumors try opening a parallel detour receptor called **MET**, which liquid biopsies catch so doctors can pair a second pill.'
           ]
         },
         {
           visualId: 'battlefield',
           title: 'The 20-Year Biotech Race, Immune Evasion & Side Effects',
           paragraphs: [
-            'The fusion-kinase race is one of medicine’s greatest triumphs. First-generation **crizotinib** proved the concept in 2011 (causing quirky light-trail vision effects) before **alectinib** tripled control time to nearly 3 years and protected the brain. Then 3rd-gen macrocycle **lorlatinib** shattered every lung-cancer record in the 5-year `CROWN` study—**60% of patients still had zero tumor growth after 5 full years**, and **92% stayed free of brain relapse**—though patients often need cholesterol pills and careful dose tuning for mood, speech, or weight changes.',
-            'For `RET` fusions and thyroid tumors, selective **selpercatinib** and **pralsetinib** replaced harsh multi-target pills with 64–84% response rates. And in 2026, Wave-4 **TRK-sparing macrocycles** arrived: **zidesamtinib (`NVL-520`)** won FDA approval in July 2026 for `ROS1+` lung cancer (crushing `G2032R` without `TRK` dizziness!), while **neladalkib (`NVL-655`)** is tackling lorlatinib-resistant double `ALK` mutations with a far cleaner brain-safety profile.'
+            'The fusion-kinase race is a textbook example of iterative engineering. Clinicians first tried **crizotinib** in 2011 (proving tumor shrinkage, but revealing poor brain entry and quirky light-trail vision effects); learning from those relapses, chemists designed brain-crossing **alectinib**, which tripled control time to nearly 3 years. When tumors escaped via `G1202R` bumps, researchers engineered compact macrocycle **lorlatinib**, shattering every lung-cancer record in the 5-year `CROWN` study—**60% of patients still had zero tumor growth after 5 full years**, and **92% stayed free of brain relapse**—though patients often need cholesterol pills and careful dose tuning for mood, speech, or weight changes.',
+            'For `RET` fusions and thyroid tumors, researchers moved past toxic multi-target pills to engineer `RET`-selective **selpercatinib** and **pralsetinib** (64–84% response rates). And after learning that `lorlatinib`’s brain-side effects traced back to hitting cousin `TRKB`, chemists created **next-generation `TRK`-sparing macrocycles**: **zidesamtinib (`NVL-520`)** won FDA approval in July 2026 for `ROS1+` lung cancer (crushing `G2032R` without `TRK` dizziness!), while **neladalkib (`NVL-655`)** is tackling lorlatinib-resistant double `ALK` mutations with a far cleaner brain-safety profile.'
           ]
         }
       ]
     },
     hs: {
-      hook: 'Chromosomal translocations weld silent ALK, ROS1, and RET kinases into constitutively dimerized cytoplasmic engines—igniting a four-generation TKI arms race conquering brain metastases, solvent-front mutants, and off-target TRKB neurotoxicity.',
+      hook: 'Chromosomal translocations weld 3 normally tissue-restricted receptor tyrosine kinases (ALK, ROS1, RET) into constitutively dimerized cytoplasmic engines—igniting an iterative TKI arms race conquering brain metastases, solvent-front mutants, and off-target TRKB neurotoxicity.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            '**ALK**, **ROS1**, and **RET** are closely related receptor tyrosine kinases that play specialized roles in embryonic neural crest, enteric, and renal development but remain transcriptionally quiet or strictly ligand-gated in healthy adult lungs. Chromosomal inversions or translocations turn them into potent **oncogenic gas pedals** by splicing their intact intracellular kinase domains onto abundantly expressed partners carrying coiled-coil dimerization motifs (`EML4–ALK`, `CD74–ROS1`, `KIF5B–RET`).',
+            '**`ALK`**, **`ROS1`**, and **`RET`** are **3 distinct receptor tyrosine kinases (RTKs)** among the **~58 human surface RTKs**. Normally their expression is tightly restricted to developing neural crest, endocrine, renal, and lung-bud tissues, while healthy adult lung epithelium relies on parallel RTK and intracellular growth circuits (`EGFR`, `MET`, `MAPK`, `PI3K/AKT`). Chromosomal inversions or translocations hijack these quiet kinases by splicing their intact intracellular domains onto abundantly expressed partners carrying coiled-coil dimerization motifs (`EML4–ALK`, `CD74–ROS1`, `KIF5B–RET`).',
             'Together they drive **~7–9% of lung adenocarcinomas** (`ALK ~4–5%`, `ROS1 ~1–2%`, `RET ~1–2%`), strongly enriched in younger never-smokers. Beyond lung cancer, `RET` fusions drive **10–20% of papillary thyroid carcinomas**, activating `RET` point mutations (`M918T`, `C634R`) drive **>50% of sporadic** and **~98% of hereditary MEN2 medullary thyroid cancers**, `NPM–ALK` defines **~55% of systemic anaplastic large-cell lymphoma**, and `ALK` point mutations (`F1174L`, `R1275Q`) occur in **~8–10% of high-risk neuroblastoma**.'
           ]
         },
@@ -179,7 +179,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'Healthy Lifecycle vs. What Breaks When Mutated',
           paragraphs: [
             'In normal physiology, extracellular ligands (`ALKAL1/2` for ALK; `GDNF` family + `GFRα` co-receptors for RET) briefly bridge two transmembrane monomers to trigger regulated `SHC/GRB2/PLCγ` signaling before rapid receptor internalization turns the signal off.',
-            'Oncogenic fusion strips away extracellular control and forces permanent cytoplasmic oligomerization. Because never-smoker fusion tumors carry very few tobacco co-mutations, cells are profoundly **oncogene-addicted**—yet show fierce **CNS tropism** (**30–50% lifetime brain metastases**). Under selective pressure from 1st- and 2nd-generation TKIs, tumors repeatedly evolve **solvent-front Gly→Arg mutations** (`ALK G1202R`, `ROS1 G2032R`, `RET G810R`) that sterically slap linear inhibitors out of the ATP pocket, and after sequential `alectinib → lorlatinib` can acquire **compound double mutations** (such as `G1202R + L1196M`).'
+            'Oncogenic fusion strips away extracellular control and forces permanent cytoplasmic oligomerization. Because never-smoker fusion tumors carry very few tobacco co-mutations, cells are profoundly **oncogene-addicted**—yet show fierce **CNS tropism** (**30–50% lifetime brain metastases**). Under selective pressure from early linear TKIs, tumors repeatedly evolve **solvent-front Gly→Arg mutations** (`ALK G1202R`, `ROS1 G2032R`, `RET G810R`) that sterically slap inhibitors out of the ATP pocket, and after sequential `alectinib → lorlatinib` can acquire **compound double mutations** (such as `G1202R + L1196M`).'
           ]
         },
         {
@@ -187,7 +187,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'Up Close in 3D: Why Its Shape Makes It Easy or Hard to Drug',
           paragraphs: [
             'Examine the 3D crystal structure (`5A9U`) on the right showing **ALK C1156Y bound to macrocyclic lorlatinib**, with the `Leu1196` gatekeeper and `Gly1202` solvent-front rim highlighted. Early linear TKIs (`crizotinib`) protruded into the solvent channel (clashing with `G1202R`) and were actively pumped out of the brain by blood–brain barrier `P-glycoprotein` efflux.',
-            'Cyclizing the scaffold into a compact, rigid **macrocycle** (`lorlatinib`) simultaneously defeated `P-gp` efflux and tucked cleanly inside `G1202R`. Yet structural biology revealed a subtle paralog trap: `ALK` and `ROS1` share high active-site homology with the brain neurotrophin receptor **TRKB (`NTRK2`)**. Crossing the BBB while cross-inhibiting `TRKB` triggers distinctive neurocognitive, mood, speech, and weight-gain side effects—driving Wave-4 macrocycles sculpted for **>50–100× selectivity over TRKB**.'
+            'Cyclizing the scaffold into a compact, rigid **macrocycle** (`lorlatinib`) simultaneously defeated `P-gp` efflux and tucked cleanly inside `G1202R`. Yet structural biology revealed a subtle paralog trap: `ALK` and `ROS1` share high active-site homology with the brain neurotrophin receptor **TRKB (`NTRK2`)**. Crossing the BBB while cross-inhibiting `TRKB` triggers distinctive neurocognitive, mood, speech, and weight-gain side effects—prompting chemists to sculpt **fourth-generation `TRK`-sparing macrocycles** with **>50–100× selectivity over `TRKB`**.'
           ]
         },
         {
@@ -195,15 +195,15 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'The Domino Effect: 3 Degrees of Separation & Hidden Weak Spots',
           paragraphs: [
             'Cytoplasmic fusion dimers directly ignite `SHC/GRB2/SOS1 → RAS–MAPK`, `PI3K–AKT`, and `JAK/STAT3`. Crucially, constitutive `STAT3` upregulates `PD-L1` on the cell surface **even with zero T-cell infiltration**—and because never-smoker fusion tumors carry ultra-low mutational burden, single-agent anti-PD-1 (`Keytruda`) yields **<5–10% ORR** while priming severe hepatotoxicity if TKIs follow immediately.',
-            'At the third degree of separation, suppressing on-target resistance so completely shifts evolutionary escape toward off-target **MET amplification (~15–20%)**, `MAPK` reactivation, or rare neuroendocrine (`SCLC`) transformation—actionable via liquid-biopsy-guided `ALK/ROS1/RET + MET` TKI combinations (`capmatinib`/`tepotinib`). Meanwhile, 4th-generation TRK-sparing macrocycles directly sever the link between brain penetration and `TRKB` CNS toxicity.'
+            'At the third degree of separation, suppressing on-target resistance so completely shifts evolutionary escape toward off-target **MET amplification (~15–20%)**, `MAPK` reactivation, or rare neuroendocrine (`SCLC`) transformation—actionable via liquid-biopsy-guided `ALK/ROS1/RET + MET` TKI combinations (`capmatinib`/`tepotinib`). Meanwhile, fourth-generation `TRK`-sparing macrocycles directly sever the link between brain penetration and `TRKB` CNS toxicity.'
           ]
         },
         {
           visualId: 'battlefield',
           title: 'The 20-Year Biotech Race, Immune Evasion & Side Effects',
           paragraphs: [
-            'Precision fusion therapy progressed through four textbook generations. First-gen **crizotinib** (`PROFILE 1014`, mPFS `10.9 mo`, visual light trails, ~50% brain relapse) gave way to 2nd-gen brain-penetrant **alectinib** (`ALEX`, mPFS `34.8 mo`, clean tolerability, vulnerable to `G1202R`). Third-gen macrocycle **lorlatinib** then rewrote lung-cancer history in the 5-year `CROWN` readout: **median PFS still not reached (>60 months!)**, `HR 0.19`, **60% progression-free at 5 years**, and **92% free of intracranial progression**—traded against **>70% hypercholesterolemia/hypertriglyceridemia** (managed with statins/fibrates), edema, weight gain, and **~35–42% CNS cognitive/mood/speech effects**.',
-            'In `RET`-altered tumors, selective **selpercatinib** (`LIBRETTO-001/431`, **64–84% ORR**, tumor-agnostic approval; hypertension, LFTs, QTc, chylous effusions) and **pralsetinib** replaced toxic multi-kinase inhibitors (`vandetanib`/`cabozantinib`). Now Wave-4 **TRK-sparing macrocycles** are solving the final walls: **zidesamtinib (`Jideytro` / `NVL-520`)** earned first approval in **July 2026** (`ARROS-1`) for `ROS1+` NSCLC—conquering `G2032R` and brain metastases while sparing TRK dizziness/ataxia—and **neladalkib (`NVL-655`, `ALKOVE-1`)** targets lorlatinib-resistant compound double `ALK` mutants with far lower neurocognitive and lipid burden.'
+            'Precision fusion therapy advanced through four clear discovery loops. Clinicians first tested **crizotinib** (`PROFILE 1014`, mPFS `10.9 mo`, visual light trails, ~50% brain relapse), revealing BBB efflux as the major bottleneck; chemists answered with CNS-penetrant **alectinib** (`ALEX`, mPFS `34.8 mo`, clean tolerability, vulnerable to `G1202R`). To overcome `G1202R` and brain relapse simultaneously, teams built macrocyclic **lorlatinib**, rewriting lung-cancer history in the 5-year `CROWN` readout: **median PFS still not reached (>60 months!)**, `HR 0.19`, **60% progression-free at 5 years**, and **92% free of intracranial progression**—traded against **>70% hypercholesterolemia/hypertriglyceridemia** (managed with statins/fibrates), edema, weight gain, and **~35–42% CNS cognitive/mood/speech effects**.',
+            'In `RET`-altered tumors, researchers replaced toxic multi-kinase inhibitors (`vandetanib`/`cabozantinib`) with `RET`-selective **selpercatinib** (`LIBRETTO-001/431`, **64–84% ORR**, tumor-agnostic approval; hypertension, LFTs, QTc, chylous effusions) and **pralsetinib**. Learning from `lorlatinib`’s `TRKB` neurotoxicity and compound-mutant escape, teams then engineered **fourth-generation `TRK`-sparing macrocycles**: **zidesamtinib (`Jideytro` / `NVL-520`)** earned first approval in **July 2026** (`ARROS-1`) for `ROS1+` NSCLC—conquering `G2032R` and brain metastases while sparing TRK dizziness/ataxia—and **neladalkib (`NVL-655`, `ALKOVE-1`)** targets lorlatinib-resistant compound double `ALK` mutants with far lower neurocognitive and lipid burden.'
           ]
         }
       ]
@@ -215,17 +215,17 @@ export const DRIVER_LEVELS_13_TO_25 = {
   // =========================================================================
   smad4: {
     narrativeBridgeIn:
-      'Fusion kinases like ALK and RET are easy-to-spot stuck gas pedals with deep drug pockets. Driver #15 (SMAD4) swings to the opposite extreme of cancer engineering: a missing tumor-suppressor brake in pancreatic and colorectal cancer that flips a natural stop signal into a fortress-building weapon.',
+      'Fusion kinases like ALK and RET are hyperactive engines with deep drug pockets. Driver #15 (SMAD4) swings to the opposite extreme of cancer engineering: losing a key TGF-β tumor-suppressor partner in pancreatic and colorectal cancer flips a natural stop signal into a fortress-building weapon.',
     narrativeBridgeOut:
-      'SMAD4 introduced a clever trick called collateral lethality—exploiting an innocent neighbor gene (ME2) accidentally deleted beside a broken brake. Driver #16 (CDKN2A + MTAP) takes that exact genomic-neighbor trick and turns it into one of 2024–2026’s biggest clinical breakthroughs.',
+      'SMAD4 introduced a clever trick called collateral lethality—exploiting an innocent neighbor gene (ME2) accidentally deleted beside a broken suppressor. Driver #16 (CDKN2A + MTAP) takes that exact genomic-neighbor trick and turns it into one of 2024–2026’s biggest clinical breakthroughs.',
     eli5: {
-      hook: 'Deleting SMAD4 unplugs a cancer cell’s "stop growing" alarm while turning that same signal outward to trick neighboring helper cells into building a rock-hard scar-tissue fortress around the tumor.',
+      hook: 'Deleting SMAD4 unplugs the TGF-β growth-restraint pathway inside cancer cells while turning that same signal outward to trick neighboring helper cells into building a rock-hard scar-tissue fortress around the tumor.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'Every healthy organ relies on a chemical referee called **TGF-β** to blow the whistle and tell crowded cells to stop dividing. Inside the cell, **SMAD4** is the middle messenger that delivers that stop order straight to the DNA. When `SMAD4` is deleted or broken, the cell loses a crucial **tumor-suppressor brake**.',
+            'Healthy organs never rely on a single safety brake to keep cells from overcrowding—they run multiple parallel growth-restraint and differentiation pathways at once, including **`TP53`**, **`RB1`**, **`CDKN2A`**, **`Hippo`**, and the **`TGF-β`/`BMP` cytokine-signaling family**. Inside that `TGF-β`/`BMP` pathway live **8 human `SMAD` messenger proteins**, and **`SMAD4`** is the **shared partner (`Co-SMAD`)** that teams up with other `SMAD`s to carry stop-dividing orders straight to the DNA. When `SMAD4` is deleted or broken, the cell loses this entire `TGF-β` restraint arm.',
             '`SMAD4` was originally nicknamed `DPC4`—"Deleted in Pancreatic Carcinoma 4"—because it disappears in **more than half (~55%) of pancreatic cancers**, usually right as the tumor turns deadly and spreads to the liver or lungs. It also breaks in **~16% of colorectal cancers**, **~15% of bile-duct cancers**, and **10–12% of esophageal, stomach, and head-and-neck tumors**.'
           ]
         },
@@ -234,7 +234,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           syncMode: 'wt_to_mut',
           title: 'Healthy Lifecycle vs. What Breaks When Mutated',
           paragraphs: [
-            'In a healthy lining cell, `TGF-β` taps a surface antenna, which hands a tag to two partner messengers (`SMAD2` and `SMAD3`). Those two partners lock arms with one **SMAD4** to build a **three-piece arch**, march into the nucleus, switch on growth brakes (`p15` and `p21`), and turn off the `MYC` gas pedal.',
+            'In a healthy lining cell, `TGF-β` taps a surface receptor complex, which hands a tag to two partner messengers (`SMAD2` and `SMAD3`). Those two partners lock arms with one **SMAD4** to build a **three-piece arch**, march into the nucleus, switch on growth brakes (`p15` and `p21`), and turn off `MYC`-driven division.',
             'When cancer deletes `SMAD4` from chromosome 18, scientists witness the famous **TGF-β Paradox**. Inside the cancer cell, the three-piece stop arch can never assemble—so the tumor completely ignores `TGF-β`’s stop whistle and uses side wires to crawl away and metastasize. Worse, the cancer pumps out buckets of extra `TGF-β` onto nearby healthy support cells (**fibroblasts**) that STILL have intact `SMAD4`, tricking them into weaving dense, rock-hard **collagen walls** that choke off blood flow and lock killer T-cells outside!'
           ]
         },
@@ -258,20 +258,20 @@ export const DRIVER_LEVELS_13_TO_25 = {
           visualId: 'battlefield',
           title: 'The 20-Year Biotech Race, Immune Evasion & Side Effects',
           paragraphs: [
-            'Early attempts to soak up `TGF-β` across the entire bloodstream hit brutal walls. Wave-1 **bintrafusp alfa** (a `PD-L1 × TGF-β` trap) failed Phase 3 lung and bile-duct trials while causing **nose and gut bleeding (~25–30%)** and even small **skin tumors** (because turning off `TGF-β`’s brake in healthy skin lets skin cells overgrow!). Oral `ALK5` blocker **galunisertib** also stalled under tight heart-valve safety limits.',
-            'Wave-2 engineers learned the crucial lesson of **local anchoring**: **ficerafusp alfa (`BCA101`)** bolts its `TGF-β` sponge directly onto dense tumor **EGFR** antennas instead of drifting through blood immune cells—concentrating wall-dissolving action inside the tumor with far less bleeding and delivering strong 2-year survival with Keytruda in head-and-neck cancer (`FORTIFI-HN01` Phase 2/3). Meanwhile, selective **ME3** blockers and combinations pairing new `pan-RAS(ON)` pills (`daraxonrasib`) with stromal wall breakers are racing to crack `SMAD4`-null pancreatic cancer.'
+            'Scientists first tried soaking up `TGF-β` across the entire bloodstream using **systemic `TGF-β` traps** like **bintrafusp alfa** (a `PD-L1 × TGF-β` trap) and oral **`ALK5` kinase blockers** like **galunisertib**. Those early systemic drugs hit brutal walls—failing Phase 3 lung and bile-duct trials while revealing that neutralizing `TGF-β` everywhere causes **nose and gut bleeding (~25–30%)**, small **skin growths** (because turning off `TGF-β` in healthy skin lets skin cells overgrow), and tight heart-valve safety limits on `ALK5` pills.',
+            'Learning from those systemic toxicities, engineers designed **tumor-anchored `TGF-β` traps**: **ficerafusp alfa (`BCA101`)** bolts its `TGF-β` sponge directly onto dense tumor **`EGFR`** receptors instead of drifting through circulating immune cells—concentrating wall-dissolving action inside the tumor with far less bleeding and delivering strong 2-year survival with Keytruda in head-and-neck cancer (`FORTIFI-HN01` Phase 2/3). Meanwhile, selective **`ME3`** blockers and combinations pairing new `pan-RAS(ON)` pills (`daraxonrasib`) with stromal wall breakers are racing to crack `SMAD4`-null pancreatic cancer.'
           ]
         }
       ]
     },
     hs: {
-      hook: 'SMAD4 is the sole Co-SMAD mediator of TGF-β growth arrest; deleting it triggers the TGF-β Paradox—blinding cancer cells to cytostasis while weaponizing stromal CAFs into collagen T-cell walls and co-deleting neighboring ME2.',
+      hook: 'SMAD4 is the shared Co-SMAD mediator (1 of 8 human SMAD proteins) of TGF-β growth arrest; deleting it triggers the TGF-β Paradox—blinding cancer cells to cytostasis while weaponizing stromal CAFs into collagen T-cell walls and co-deleting neighboring ME2.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            '**SMAD4** (originally cloned as `DPC4`, "Deleted in Pancreatic Carcinoma 4") is the unique common-mediator **Co-SMAD** required for canonical `TGF-β` and `BMP` tumor-suppressive signaling. In normal epithelium, `TGF-β` acts as a powerful **cytostatic brake**, halting division whenever tissue becomes crowded or stressed.',
+            'Epithelial growth control relies on multiple parallel tumor-suppressor and differentiation circuits—including **`TP53`**, **`RB1`**, **`CDKN2A`**, **`Hippo`**, and the **`TGF-β`/`BMP` cytokine-signaling family**. Within the **8-member human `SMAD` protein family**, **`SMAD4`** (originally cloned as `DPC4`, "Deleted in Pancreatic Carcinoma 4") serves as the shared common-mediator **`Co-SMAD`** partner required for canonical `TGF-β` and `BMP` cytostatic signaling whenever tissue becomes crowded or stressed.',
             'Biallelic `SMAD4` inactivation—either via chromosome `18q21.2` homozygous deletion or missense disruption—occurs in **~55% of pancreatic ductal adenocarcinoma (PDAC)** (typically late in progression after `KRAS`, `CDKN2A`, and `TP53`, heralding distant liver/lung metastasis), **~16% of colorectal cancers** (enriched in stroma-rich `CMS4` tumors), **~15% of cholangiocarcinomas**, **~12% of esophageal/gastric adenocarcinomas**, and **~10% of HNSCC**.'
           ]
         },
@@ -304,8 +304,8 @@ export const DRIVER_LEVELS_13_TO_25 = {
           visualId: 'battlefield',
           title: 'The 20-Year Biotech Race, Immune Evasion & Side Effects',
           paragraphs: [
-            'Wave-1 systemic `TGF-β` blockers taught painful translational lessons. **Bintrafusp alfa (`M7824`)**, an anti-`PD-L1 × TGF-βRII` trap, failed Phase 3 `INTR@PID Lung 037` head-to-head against pembrolizumab (`mPFS 7.0 vs 11.1 mo`) and missed in biliary cancer—because `PD-L1` on circulating immune sinks failed to anchor the trap in stroma while systemic `TGF-β` depletion triggered **~25–30% mucosal/GI bleeding** and on-target **cutaneous keratoacanthomas/squamous skin cancers**! Oral `ALK5` kinase inhibitors (**galunisertib**, **vactosertib**) likewise hit preclinical **hemorrhagic cardiac valvulopathy** ceilings that forced intermittent dosing and weak PDAC efficacy.',
-            'Wave-2 engineering cracked the localization wall with **ficerafusp alfa (`BCA101`)**, tethering the `TGF-βRII` trap onto high-copy tumor **`EGFR`**—achieving deep, durable 2-year responses with pembrolizumab in `HPV`-negative HNSCC (`JCO 2026`, now Phase 2/3 `FORTIFI-HN01`) with manageable `EGFR` rash and much cleaner bleeding safety. In `SMAD4`-null PDAC, preclinical **`siME3` nanocarriers** / selective `ME3` medicinal chemistry and **pan-RAS(ON) (`daraxonrasib`) + stromal-remodeling** combinations represent the next frontier.'
+            'Clinicians first tried **systemic `TGF-β` traps and `ALK5` kinase inhibitors**, uncovering sharp translational bottlenecks. **Bintrafusp alfa (`M7824`)**, an anti-`PD-L1 × TGF-βRII` trap, failed Phase 3 `INTR@PID Lung 037` head-to-head against pembrolizumab (`mPFS 7.0 vs 11.1 mo`) and missed in biliary cancer—teaching researchers that `PD-L1` on circulating immune sinks fails to anchor the trap in stroma while systemic `TGF-β` depletion triggers **~25–30% mucosal/GI bleeding** and on-target **cutaneous keratoacanthomas/squamous skin cancers**. Oral `ALK5` kinase inhibitors (**galunisertib**, **vactosertib**) likewise hit preclinical **hemorrhagic cardiac valvulopathy** ceilings that forced intermittent dosing and weak PDAC efficacy.',
+            'Learning from those systemic failure modes, engineers designed **`EGFR`-anchored `TGF-β` traps** like **ficerafusp alfa (`BCA101`)**, tethering the `TGF-βRII` trap directly onto high-copy tumor **`EGFR`**—achieving deep, durable 2-year responses with pembrolizumab in `HPV`-negative HNSCC (`JCO 2026`, now Phase 2/3 `FORTIFI-HN01`) with manageable `EGFR` rash and much cleaner bleeding safety. In `SMAD4`-null PDAC, preclinical **`siME3` nanocarriers** / selective `ME3` medicinal chemistry and **pan-RAS(ON) (`daraxonrasib`) + stromal-remodeling** combinations represent the next frontier.'
           ]
         }
       ]
@@ -319,16 +319,16 @@ export const DRIVER_LEVELS_13_TO_25 = {
     narrativeBridgeIn:
       'SMAD4 showed us how deleting a tumor suppressor can accidentally wipe out a metabolic neighbor gene next door. Driver #16 (CDKN2A + MTAP) turns that exact genomic coincidence into one of the most ingenious synthetic-lethal drugs ever designed.',
     narrativeBridgeOut:
-      'In CDKN2A+MTAP, deleting a DNA chunk left behind a metabolic waste pile that turned into a tumor-only lock. Next, Driver #17 (STK11/LKB1) shows what happens when a lung tumor deletes its master energy-stress sensor—and accidentally shuts off the immune system’s DNA fire alarm.',
+      'In CDKN2A+MTAP, deleting a DNA chunk left behind a metabolic waste pile that turned into a tumor-only lock. Next, Driver #17 (STK11/LKB1) shows what happens when a lung tumor deletes an upstream energy- and polarity-sensing kinase—and accidentally silences the immune system’s cytosolic DNA alarm.',
     eli5: {
-      hook: 'Deleting one tiny DNA block wipes out two major cell-cycle brakes AND a garbage-disposal enzyme—filling only the cancer cells with leftover MTA waste that turns Wave-2 PRMT5 pills into a tumor-only poison lock.',
+      hook: 'Deleting one stretch of chromosome 9p21 wipes out two distinct cell-cycle tumor suppressors AND a neighboring salvage enzyme (MTAP)—filling only the cancer cells with leftover MTA waste that unlocks marrow-sparing MTA-cooperative PRMT5 pills.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'Chromosome `9p21` is nature’s most clever two-for-one bargain: the **`CDKN2A`** gene builds **two totally different brake proteins** from the exact same stretch of DNA simply by starting to read one letter over! One protein (`p16`) protects the **RB1** cell-division brake, while the other (`p14ARF`) protects the **p53** emergency fire chief. Deleting `CDKN2A` snaps BOTH safety brakes at once.',
-            'Because losing two brakes in one stroke is such a shortcut for cancer, homozygous `9p21` deletion shows up in **~10–15% of ALL human solid tumors**—including nearly **half (~48%) of glioblastomas**, **35–40% of pleural mesotheliomas**, **~25% of pancreatic and bladder cancers**, and **15–20% of lung, melanoma, and head-and-neck cancers**. And right next door sits an innocent recycling enzyme named **MTAP**, which gets erased in the exact same chromosomal bite!'
+            'Healthy cells guard their division cycle with **dozens of parallel checkpoint brakes** (`RB1`, `TP53`, `p21`, `p27`, and four `INK4` cyclin-dependent kinase inhibitors). On chromosome **`9p21`**, two neighboring genes pack extraordinary punch: **`CDKN2A`** encodes **two completely different tumor-suppressor proteins** from overlapping DNA simply by reading one letter over—**`p16INK4a`** (1 of 4 `INK4` `CDK4/6` inhibitors keeping `RB1` active) and **`p14ARF`** (an `MDM2` regulator that prevents `p53` from being destroyed). Right next door sits **`MTAP`**, **1 enzyme inside the cell’s broader methionine and adenine salvage metabolic network**.',
+            'Because deleting `CDKN2A` cripples both the `RB1` and `p53` checkpoint arms in a single stroke, homozygous `9p21` deletion shows up in **~10–15% of ALL human solid tumors**—including nearly **half (~48%) of glioblastomas**, **35–40% of pleural mesotheliomas**, **~25% of pancreatic and bladder cancers**, and **15–20% of lung, melanoma, and head-and-neck cancers**. And because **`MTAP`** sits right next door on `9p21`, it gets accidentally erased in the exact same chromosomal bite!'
           ]
         },
         {
@@ -336,7 +336,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           syncMode: 'wt_to_mut',
           title: 'Healthy Lifecycle vs. What Breaks When Mutated',
           paragraphs: [
-            'In every healthy cell, `p16` clamps `CDK4/6` shut, `p14ARF` locks away `MDM2` so `p53` stays safe, and next-door **MTAP** quietly shreds a daily metabolic waste molecule called **`MTA`** so it never builds up. With `MTA` gone, an essential RNA-editing helper named **PRMT5** uses its normal fuel (`SAM`) smoothly to keep cells—especially your blood-making bone marrow—healthy.',
+            'In every healthy cell, `p16INK4a` clamps `CDK4/6` shut, `p14ARF` locks away `MDM2` so `p53` stays safe, and next-door **MTAP** quietly shreds a daily metabolic waste molecule called **`MTA`** so it never builds up. With `MTA` gone, an essential RNA-editing helper named **PRMT5** uses its normal fuel (`SAM`) smoothly to keep cells—especially your blood-making bone marrow—healthy.',
             'Inside an **`MTAP`-deleted cancer cell**, the `MTA` trash shredder is missing, so **`MTA` piles up 5 to 20 times higher than normal**—ONLY inside the tumor! That leftover `MTA` waste slips halfway into `PRMT5`’s fuel slot, slightly gumming it up and creating a brand-new composite shape (**`PRMT5 + MTA`**) that simply **does not exist in healthy bone marrow**.'
           ]
         },
@@ -344,15 +344,15 @@ export const DRIVER_LEVELS_13_TO_25 = {
           visualId: 'structure-3d',
           title: 'Up Close in 3D: Why Its Shape Makes It Easy or Hard to Drug',
           paragraphs: [
-            'Look at the live 3D crystal structure (`7S1S`) on the right: golden **`MTA`** sits tucked deep inside blue **`PRMT5`**, and teal **`MRTX1719`** clicks flush right up against it! Think of this like a **two-key nuclear launch box**: first-generation `PRMT5` pills forced the lock open in EVERY cell in your body, crushing healthy bone marrow before tumors shrank.',
-            'Wave-2 **MTA-cooperative pills** (`AMG 193`, `BMS-986504`, `TNG462`, `TNG456`) are carved so closely against `MTA`’s slim tail that they **bump into the bulky fuel (`SAM`) inside healthy cells and bounce off**—only snapping shut when cancer’s `MTA` waste key is already sitting in the pocket! Even better, `TNG456` was sculpted to slip across the blood–brain barrier to reach `MTAP`-deleted brain tumors.'
+            'Look at the live 3D crystal structure (`7S1S`) on the right: golden **`MTA`** sits tucked deep inside blue **`PRMT5`**, and teal **`MRTX1719`** clicks flush right up against it! Scientists first tried **broad non-cooperative `PRMT5` pills**, which forced the lock shut in EVERY cell in your body—crushing healthy bone marrow before tumors shrank.',
+            'Learning from that marrow bottleneck, chemists engineered **`MTA`-cooperative `PRMT5` pills** (`AMG 193`, `BMS-986504`, `TNG462`, `TNG456`) like a **two-key launch box**: they are carved so closely against `MTA`’s slim tail that they **bump into the bulky fuel (`SAM`) inside healthy cells and bounce off**—only snapping shut when cancer’s `MTA` waste key is already sitting in the pocket! Building on that design, **`TNG456`** was sculpted to slip across the blood–brain barrier to reach `MTAP`-deleted brain tumors.'
           ]
         },
         {
           visualId: 'pathways',
           title: 'The Domino Effect: 3 Degrees of Separation & Hidden Weak Spots',
           paragraphs: [
-            'When a Wave-2 pill locks the **`PRMT5•MTA`** complex shut inside a tumor cell, the cell’s RNA scissors (**spliceosome**) fall apart—leaving garbled genetic messages, shattered DNA, and selective tumor death while bone marrow sails right through unscathed. Scientists can even stack a second lever: **`MAT2A` inhibitors (`IDE397`)** lower normal `SAM` fuel so `MTA` takes over even more `PRMT5` pockets, supercharging the kill!',
+            'When an **`MTA`-cooperative `PRMT5` pill** locks the **`PRMT5•MTA`** complex shut inside a tumor cell, the multi-protein RNA-editing machine (**spliceosome**) falls apart—leaving garbled genetic messages, shattered DNA, and selective tumor death while bone marrow sails right through unscathed. Scientists can even stack a second lever: **`MAT2A` inhibitors (`IDE397`)** lower normal `SAM` fuel so `MTA` takes over even more `PRMT5` pockets, supercharging the kill!',
             'Meanwhile, `9p21` deletion carries a sneaky immune domino: big `9p21` bites often erase a whole row of **Type I Interferon** alarm genes sitting right beside `CDKN2A/MTAP`, AND excess `MTA` leaks outside the tumor to put arriving killer T-cells to sleep—explaining why `9p21`-deleted cancers often shrug off standard `PD-1` immunotherapy.'
           ]
         },
@@ -360,21 +360,21 @@ export const DRIVER_LEVELS_13_TO_25 = {
           visualId: 'battlefield',
           title: 'The 20-Year Biotech Race, Immune Evasion & Side Effects',
           paragraphs: [
-            'This story is the cleanest before-and-after proof of rational drug engineering in modern oncology. Wave-1 non-cooperative `PRMT5` pills (**`GSK3326595`** in `METEOR-1`, **`JNJ-64619178`**) slammed straight into severe **bone-marrow shutdown** (crashing platelets and red blood cells) and were halted.',
-            'In 2024–2026, Wave-2 **MTA-cooperative PRMT5 pills** cracked the field wide open: Amgen’s **`AMG 193` (anvumetostat)**, BMS’s **`BMS-986504` (`MRTX1719`)**, and Tango’s **`TNG462` (vopimetostat)** delivered durable tumor shrinkage across pancreatic, lung, mesothelioma, melanoma, and biliary tumors with **virtually zero severe bone-marrow toxicity** (mostly mild nausea and fatigue). Brain-penetrant **`TNG456`** is now chasing ~48% `MTAP`-deleted glioblastoma, and **`IDE397` + `AMG 193`** combos are testing vertical metabolic synergy—with one vital biomarker rule: patients must have **actual `MTAP` deletion**, because `CDKN2A` point mutations that keep `MTAP` intact make no `MTA` waste!'
+            'This story is one of the cleanest proofs of iterative rational drug engineering in modern oncology. Clinicians first tested **broad non-cooperative `PRMT5` pills** (**`GSK3326595`** in `METEOR-1`, **`JNJ-64619178`**), which hit `PRMT5` in healthy tissues too—slamming straight into severe **bone-marrow shutdown** (crashing platelets and red blood cells) and forcing early halts.',
+            'Learning that healthy marrow cannot spare `PRMT5`, teams engineered **`MTA`-cooperative `PRMT5` inhibitors** that cracked the field wide open in 2024–2026: Amgen’s **`AMG 193` (anvumetostat)**, BMS’s **`BMS-986504` (`MRTX1719`)**, and Tango’s **`TNG462` (vopimetostat)** delivered durable tumor shrinkage across pancreatic, lung, mesothelioma, melanoma, and biliary tumors with **virtually zero severe bone-marrow toxicity** (mostly mild nausea and fatigue). Brain-penetrant **`TNG456`** is now chasing ~48% `MTAP`-deleted glioblastoma, and **`IDE397` + `AMG 193`** combos are testing vertical metabolic synergy—with one vital biomarker rule: patients must have **actual `MTAP` deletion**, because `CDKN2A` point mutations that keep `MTAP` intact make no `MTA` waste!'
           ]
         }
       ]
     },
     hs: {
-      hook: 'One homozygous 9p21 deletion wipes out p16INK4a, p14ARF, and neighboring MTAP in ~15% of solid tumors—trapping intracellular MTA exclusively inside cancer cells to unlock marrow-sparing Wave-2 PRMT5•MTA inhibitors.',
+      hook: 'One homozygous 9p21 deletion wipes out p16INK4a, p14ARF, and neighboring MTAP in ~15% of solid tumors—trapping intracellular MTA exclusively inside cancer cells to unlock marrow-sparing MTA-cooperative PRMT5•MTA inhibitors.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'Chromosome `9p21.3` houses one of human biology’s most remarkable genomic architectures: the **`CDKN2A`** locus encodes **two completely unrelated tumor-suppressor brakes** from overlapping exons read in alternate reading frames—**`p16INK4a`** (which clamps `CDK4/6` to keep `RB1` active) and **`p14ARF`** (which sequesters `MDM2` in the nucleolus to keep `p53` alive). Deleting `9p21` cripples both the `RB1` and `p53` pillars in one event.',
-            'Homozygous `9p21` deletion frequently wipes out the adjacent housekeeping salvage enzyme **`MTAP`** (~100 kb away) in **~10–15% of all human solid tumors**: **~48% of IDH-wildtype glioblastoma**, **~35–40% of malignant pleural mesothelioma**, **~25% of urothelial/bladder cancer**, **~24% of pancreatic cancer**, **~20% of HPV-negative HNSCC**, **~18% of melanoma**, and **~15% of NSCLC**.'
+            'Mammalian cells guard division with dozens of parallel cell-cycle and checkpoint regulators (`RB1`, `TP53`, `p21`, `p27`, and four `INK4` inhibitors). Chromosome **`9p21.3`** packs two neighboring genes of extraordinary consequence: the **`CDKN2A`** locus encodes **two completely unrelated tumor suppressors** from overlapping exons read in alternate reading frames—**`p16INK4a`** (1 of 4 `INK4`-family `CDK4/6` inhibitors keeping `RB1` active) and **`p14ARF`** (an `MDM2` regulator that sequesters `MDM2` in the nucleolus to keep `p53` stabilized). Immediately adjacent (~100 kb away) sits **`MTAP`**, **1 enzyme in the methionine and adenine salvage metabolic network**.',
+            'Homozygous `9p21` deletion cripples both the `RB1` and `p53` arms while co-deleting **`MTAP`** in **~10–15% of all human solid tumors**: **~48% of IDH-wildtype glioblastoma**, **~35–40% of malignant pleural mesothelioma**, **~25% of urothelial/bladder cancer**, **~24% of pancreatic cancer**, **~20% of HPV-negative HNSCC**, **~18% of melanoma**, and **~15% of NSCLC**.'
           ]
         },
         {
@@ -390,8 +390,8 @@ export const DRIVER_LEVELS_13_TO_25 = {
           visualId: 'structure-3d',
           title: 'Up Close in 3D: Why Its Shape Makes It Easy or Hard to Drug',
           paragraphs: [
-            'Inspect the co-crystal structure (`7S1S`) on the right showing **`PRMT5:MEP50`** bound to golden **`MTA`** and Wave-2 cooperative inhibitor **`MRTX1719` (`BMS-986504`)** across the catalytic double-E loop (`Glu435`/`Glu444`). Wave-1 non-cooperative inhibitors (`GSK3326595`, `JNJ-64619178`) bound `PRMT5` equally in `SAM`-filled healthy hematopoietic stem cells, crushing bone marrow.',
-            'Wave-2 fragment-derived chemistry achieved **>20–100× tumor selectivity** through single-atom steric physics: the drug makes intimate hydrophobic and H-bond contact directly against the **uncharged thiomethyl tail of `MTA`**, whereas the **positively charged sulfonium methyl group of `SAM`** in healthy cells sterically clashes and repels the inhibitor! Second-wave **`TNG456`** further tuned low efflux and polar surface area to cross the blood–brain barrier (`J Med Chem 2026`) for `~48%` `MTAP`-deleted GBM.'
+            'Inspect the co-crystal structure (`7S1S`) on the right showing **`PRMT5:MEP50`** bound to golden **`MTA`** and the **`MTA`-cooperative inhibitor `MRTX1719` (`BMS-986504`)** across the catalytic double-E loop (`Glu435`/`Glu444`). Early **broad non-cooperative `PRMT5` inhibitors** (`GSK3326595`, `JNJ-64619178`) bound `PRMT5` equally in `SAM`-filled healthy hematopoietic stem cells, revealing severe marrow suppression as the central bottleneck.',
+            'Learning from that steric wall, fragment-derived **`MTA`-cooperative chemistry** achieved **>20–100× tumor selectivity** through single-atom physics: the drug makes intimate hydrophobic and H-bond contact directly against the **uncharged thiomethyl tail of `MTA`**, whereas the **positively charged sulfonium methyl group of `SAM`** in healthy cells sterically clashes and repels the inhibitor! Building on that cooperative scaffold, brain-penetrant **`TNG456`** tuned low efflux and polar surface area to cross the blood–brain barrier (`J Med Chem 2026`) for `~48%` `MTAP`-deleted GBM.'
           ]
         },
         {
@@ -406,8 +406,8 @@ export const DRIVER_LEVELS_13_TO_25 = {
           visualId: 'battlefield',
           title: 'The 20-Year Biotech Race, Immune Evasion & Side Effects',
           paragraphs: [
-            'Wave-1 non-cooperative `PRMT5` drugs (**`GSK3326595`** in `METEOR-1`, `Ann Oncol 2025`; **`JNJ-64619178`**) failed clinical translation because healthy bone marrow requires `PRMT5` for RNA splicing—triggering dose-limiting **Grade 3–4 thrombocytopenia, anemia, and neutropenia** before meaningful tumor eradication.',
-            'Wave-2 **MTA-cooperative PRMT5 inhibitors** proved metabolite-gated synthetic lethality in humans across 2023–2026: Amgen’s CNS-penetrant **anvumetostat (`AMG 193`, `MTAPESTRY 101`)**, BMS’s **`BMS-986504` (`MRTX1719`, >70× selectivity)**, and Tango’s **vopimetostat (`TNG462`)** achieved confirmed durable partial and complete responses across `MTAP`-deleted NSCLC, PDAC, mesothelioma, melanoma, and biliary tumors with **strikingly minimal Grade 3–4 marrow suppression** (manageable GI nausea, fatigue, and low-grade dysgeusia). **`TNG456`** is now testing BBB-penetrant synthetic lethality in GBM, alongside **`IDE397`** (reversible `UGT1A1` hyperbilirubinemia) in vertical combos.'
+            'Clinicians first tried **broad non-cooperative `PRMT5` inhibitors** (**`GSK3326595`** in `METEOR-1`, `Ann Oncol 2025`; **`JNJ-64619178`**), which failed clinical translation because healthy bone marrow requires `PRMT5` for RNA splicing—triggering dose-limiting **Grade 3–4 thrombocytopenia, anemia, and neutropenia** before meaningful tumor eradication.',
+            'Learning from that hematologic toxicity, chemists engineered **`MTA`-cooperative `PRMT5` inhibitors** that proved metabolite-gated synthetic lethality in humans across 2023–2026: Amgen’s CNS-penetrant **anvumetostat (`AMG 193`, `MTAPESTRY 101`)**, BMS’s **`BMS-986504` (`MRTX1719`, >70× selectivity)**, and Tango’s **vopimetostat (`TNG462`)** achieved confirmed durable partial and complete responses across `MTAP`-deleted NSCLC, PDAC, mesothelioma, melanoma, and biliary tumors with **strikingly minimal Grade 3–4 marrow suppression** (manageable GI nausea, fatigue, and low-grade dysgeusia). Brain-penetrant **`TNG456`** is now testing BBB-penetrant synthetic lethality in GBM, alongside **`IDE397`** (reversible `UGT1A1` hyperbilirubinemia) in vertical combos.'
           ]
         }
       ]
@@ -423,14 +423,14 @@ export const DRIVER_LEVELS_13_TO_25 = {
     narrativeBridgeOut:
       'STK11 frequently teams up with a notorious partner-in-crime inside lung adenocarcinoma—one that doesn’t just freeze the immune system, but wraps the entire tumor in an indestructible antioxidant bunker. Turn to Driver #18: KEAP1 and NRF2.',
     eli5: {
-      hook: 'STK11 (LKB1) is the cell’s fuel gauge and circuit breaker—when lung tumors rip it out, they mute their DNA fire alarm (STING) and summon gangs of blocker cells that stop Keytruda cold.',
+      hook: 'STK11 (LKB1) is an upstream energy-sensing kinase activating AMPK and 12 related metabolic and polarity brakes—when lung tumors rip it out, they mute their DNA alarm (STING) and summon gangs of blocker cells that stop Keytruda cold.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'Imagine driving a car with a broken fuel gauge and no warning light when the battery runs low. **`STK11`** (which builds a master control enzyme called **LKB1**) is every healthy cell’s **emergency energy brake**: whenever cellular fuel (`ATP`) drops, `LKB1` slows down expensive growth factories and cleans out worn-out power plants so the cell stays healthy.',
-            'Lung cancer loves breaking this brake: `STK11` is wiped out in **~15–20% of lung adenocarcinomas** (and **~30% of `KRAS`-mutant lung cancers**, often paired with `KEAP1`), as well as **~18% of cervical cancers**, **~8% of melanomas**, and a rare inherited polyp disorder called **Peutz-Jeghers syndrome**. Clinically, `STK11` loss became famous as the **#1 reason standard `PD-1` immunotherapy (`Keytruda`) fails right out of the gate** in lung cancer.'
+            'Out of **~518 protein kinases** inside a human cell, a whole energy-sensing network—linking **`mTORC1`**, **`TSC1/2`**, **`PI3K/AKT`**, and **`AMPK`**—balances cellular fuel and growth. **`STK11`** (which encodes the upstream kinase **`LKB1`**) sits atop one critical branch of that network: it activates **`AMPK`** plus **12 other `AMPK`-related metabolic and polarity kinases** (`SIK1–3`, `MARK1–4`, `NUAK1/2`, `BRSK1/2`, `SNRK`). Whenever cellular fuel (`ATP`) drops, `LKB1` helps slow expensive growth factories and clean out worn-out power plants so healthy cells stay balanced.',
+            'Lung cancer loves breaking this energy-sensing branch: `STK11` is wiped out in **~15–20% of lung adenocarcinomas** (and **~30% of `KRAS`-mutant lung cancers**, often paired with `KEAP1`), as well as **~18% of cervical cancers**, **~8% of melanomas**, and a rare inherited polyp disorder called **Peutz-Jeghers syndrome**. Clinically, `STK11` loss became famous as the **#1 reason standard `PD-1` immunotherapy (`Keytruda`) fails right out of the gate** in lung cancer.'
           ]
         },
         {
@@ -438,8 +438,8 @@ export const DRIVER_LEVELS_13_TO_25 = {
           syncMode: 'wt_to_mut',
           title: 'Healthy Lifecycle vs. What Breaks When Mutated',
           paragraphs: [
-            'In a healthy cell, `LKB1` teams up with two constant buddies (`STRADα` and `MO25α`) to switch on **14 downstream helper brakes**—most importantly **AMPK** (the fuel-conservation master switch that pauses the `mTORC1` growth factory and turns on `ULK1` battery-recycling) and **SIK1–3** (which quiet down inflammatory alarm signals in the lungs).',
-            'When cancer deletes or breaks `STK11`, the engine runs recklessly even when starving, leaking broken battery pieces (`mitochondrial DNA`) into the cell. Normally, leaking DNA trips an internal alarm called **`STING`** that screams for killer T-cells! To survive that alarm, `STK11`-null tumors **chemically tape over the `STING` switch** so it goes silent, while unbraked `SIK` signals pump out `G-CSF` and `IL-6` to pack the tumor with **blocker neutrophils** that shove killer T-cells out.'
+            'In a healthy cell, `LKB1` teams up with two constant buddies (`STRADα` and `MO25α`) to switch on **`AMPK` and 12 sister kinases** (14 kinase isoforms counting `AMPKα1/α2`)—most importantly **`AMPK`** (which helps brake the `mTORC1` growth factory and turns on `ULK1` battery-recycling) and **`SIK1–3`** (which quiet down inflammatory alarm signals in the lungs).',
+            'When cancer deletes or breaks `STK11`, growth runs recklessly even when starving, leaking broken battery pieces (`mitochondrial DNA`) into the cell. Normally, leaking DNA trips an internal alarm called **`STING`** that screams for killer T-cells! To survive that alarm, `STK11`-null tumors **chemically tape over the `STING` switch** so it goes silent, while unbraked `SIK` signals pump out `G-CSF` and `IL-6` to pack the tumor with **blocker neutrophils** that shove killer T-cells out.'
           ]
         },
         {
@@ -447,14 +447,14 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'Up Close in 3D: Why Its Shape Makes It Easy or Hard to Drug',
           paragraphs: [
             'Spin the 3D crystal structure (`2WTK`) on the right to see how blue **`LKB1`** sits cradled inside purple **`MO25α`** and gray **`STRADα`**, with golden energy fuel (`AMP-PNP`) inside its catalytic pocket (`Asp194`). Normally, those two partner proteins hug `LKB1` into its active shape.',
-            'The engineering catch is straightforward: in over **80% of `STK11`-mutant tumors**, the gene is truncated, deleted, or smashed inside its core—there is no intact `LKB1` circuit breaker left for a pill to flip back on! So drug engineers attack the two big consequences instead: **waking up T-cells around the cold neutrophil wall**, or pushing the breaker-less, fuel-reckless cancer cell into an **energy crash**.'
+            'The engineering catch is straightforward: in over **80% of `STK11`-mutant tumors**, the gene is truncated, deleted, or smashed inside its core—there is no intact `LKB1` kinase left for a pill to turn back on! So drug engineers attack the two big consequences instead: **waking up T-cells around the cold neutrophil wall**, or pushing the `LKB1`-null, fuel-reckless cancer cell into an **energy crash**.'
           ]
         },
         {
           visualId: 'pathways',
           title: 'The Domino Effect: 3 Degrees of Separation & Hidden Weak Spots',
           paragraphs: [
-            'Follow the 3-step domino effect from missing `LKB1`: lost `AMPK` + lost `SIK1–3` leads to (1) **epigenetically muted `STING`**, (2) **waves of `G-CSF`/`IL-6` suppressive neutrophils**, and (3) **runaway `mTORC1` dumping acidic lactic acid** that exhausts arriving immune cells. That triple whammy explains why releasing the `PD-1` brake alone barely works—you cannot uncuff killer T-cells that were never invited into the room!',
+            'Follow the 3-step domino effect from missing `LKB1`: lost `AMPK` + lost `SIK1–3` leads to (1) **epigenetically muted `STING`**, (2) **floods of `G-CSF`/`IL-6` suppressive neutrophils**, and (3) **runaway `mTORC1` dumping acidic lactic acid** that exhausts arriving immune cells. That triple whammy explains why releasing the `PD-1` brake alone barely works—you cannot uncuff killer T-cells that were never invited into the room!',
             'Yet two exciting 3rd-degree doors just swung open. First, an engineered precision immune-booster cytokine (**`STK-012`**) acts like an invitation printed ONLY for true tumor-fighting T-cells (`CD25+ CD8+`) without setting off dangerous whole-body blood-vessel leaks. Second, because `STK11`-null tumors cannot hit their `AMPK` fuel brake during starvation, blocking their backup trash-recycling switch (**`ULK1/2` inhibitor `DCC-3116`**) can tip them into an acute energy meltdown.'
           ]
         },
@@ -463,19 +463,19 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'The 20-Year Biotech Race, Immune Evasion & Side Effects',
           paragraphs: [
             'For years, `STK11` was oncology’s most frustrating red flag: single-agent **`Keytruda`** dropped from ~28–35% shrinkage down to **~7.4%** (and under 2 months of control) in `KRAS + STK11` lung cancer. Then the Phase 3 `POSEIDON` trial proved that adding a second immune primer—**anti-`CTLA-4` (`tremelimumab`)** on top of `durvalumab` + chemo—rebooted helper T-cells and rescued survival specifically in `STK11/KEAP1` lung tumors (at the cost of extra autoimmune gut or liver inflammation).',
-            'In 2026 came an even sharper breakthrough: Synthekine’s engineered `α/β`-biased IL-2 signal **`STK-012`** (+ Keytruda + chemo) delivered **50–61% response rates** inside notoriously cold `PD-L1`-negative and `STK11/KEAP1`-mutant lung tumors—flipping a decade of failed `IL-2` designs while avoiding ICU capillary-leak shock! Meanwhile, oral `ULK1/2` autophagy blocker **`DCC-3116`** is testing whether starving the tumor’s backup recycling system deepens `KRAS`-inhibitor responses.'
+            'In 2026 came an even sharper breakthrough: after a decade of failed `IL-2` designs that triggered dangerous ICU capillary-leak shock, Synthekine engineered the `α/β`-biased IL-2 signal **`STK-012`** (+ Keytruda + chemo), delivering **50–61% response rates** inside notoriously cold `PD-L1`-negative and `STK11/KEAP1`-mutant lung tumors while sparing blood vessels! Meanwhile, oral `ULK1/2` autophagy blocker **`DCC-3116`** is testing whether starving the tumor’s backup recycling system deepens `KRAS`-inhibitor responses.'
           ]
         }
       ]
     },
     hs: {
-      hook: 'STK11 (LKB1) is the master AMPK/SIK energy-stress kinase whose loss epigenetically silences STING and floods lung tumors with suppressive neutrophils—causing primary PD-1 resistance now being cracked by CTLA-4 priming and α/β-biased IL-2 (STK-012).',
+      hook: 'STK11 (LKB1) is 1 of ~518 human kinases—an upstream activator of AMPK and 12 AMPK-related metabolic/polarity kinases whose loss silences STING and floods lung tumors with suppressive neutrophils, now being cracked by CTLA-4 priming and α/β-biased IL-2 (STK-012).',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            '**`STK11`** (encoding **LKB1**) is a master **tumor-suppressor serine/threonine kinase** that controls cellular energy homeostasis, epithelial polarity, and innate immune tone. Assembled in an obligate cytoplasmic heterotrimer with pseudokinase **`STRADα`** and scaffold **`MO25α`**, LKB1 sits atop 14 AMPK-related kinases that keep metabolism and inflammation tightly restrained.',
+            'Among the **~518 human protein kinases**, **`STK11`** (encoding **`LKB1`**) is an upstream tumor-suppressor serine/threonine kinase operating inside a broader energy-sensing network alongside **`mTORC1`**, **`TSC1/2`**, and **`PI3K/AKT`**. Assembled in an obligate cytoplasmic heterotrimer with pseudokinase **`STRADα`** and scaffold **`MO25α`**, `LKB1` activates **`AMPK`** and **12 other `AMPK`-related metabolic and polarity kinases** (`SIK1–3`, `MARK1–4`, `NUAK1/2`, `BRSK1/2`, `SNRK`; 14 kinase isoforms counting `AMPKα1/α2`) to govern energy homeostasis, epithelial polarity, and innate immune tone.',
             'Biallelic `STK11` loss occurs in **~15–20% of lung adenocarcinomas** (**~30% of `KRAS`-mutant NSCLC**, frequently co-mutated with `KEAP1`), **~18% of cervical carcinomas**, and **~8% of melanomas**, while germline `STK11` mutations cause **Peutz-Jeghers syndrome** (GI hamartomatous polyps and high lifetime GI/pancreatic/breast cancer risk). In NSCLC, `STK11` inactivation is the strongest single-gene biomarker of **primary resistance to anti-PD-1 monotherapy**.'
           ]
         },
@@ -521,18 +521,18 @@ export const DRIVER_LEVELS_13_TO_25 = {
   // =========================================================================
   keap1_nfe2l2: {
     narrativeBridgeIn:
-      'STK11 showed how lung cancers silence their energy sensor and freeze out killer T-cells. Right beside STK11 sits its deadliest co-mutant partner—Driver #18 (KEAP1 / NFE2L2)—which locks the cell’s emergency antioxidant bunker permanently shut against chemo, radiation, and immunotherapy.',
+      'STK11 showed how lung cancers silence an upstream energy-sensing kinase and freeze out killer T-cells. Right beside STK11 sits its deadliest co-mutant partner—Driver #18 (KEAP1 / NFE2L2)—which locks an inducible antioxidant-defense program permanently ON against chemo, radiation, and immunotherapy.',
     narrativeBridgeOut:
       'KEAP1/NRF2 demonstrated how hard it is to drug a floppy nuclear transcription factor—and why metabolic single-enzyme pills can get outsmarted inside real human tumors. Now Driver #19 (ESR1) enters the nucleus to meet a totally different kind of transcription factor: one with a deep hormone pocket that launched the first-ever FDA-approved PROTAC degrader.',
     eli5: {
-      hook: 'KEAP1 is the trash-tagger that keeps the emergency antioxidant boss NRF2 locked away—when cancer smashes KEAP1 or hides NRF2’s handle, the tumor builds an almost indestructible shield against chemo, radiation, and T-cells.',
+      hook: 'KEAP1 is an E3 ubiquitin-ligase adaptor that normally tags the oxidative-stress transcription factor NRF2 for disposal—when cancer smashes KEAP1 or hides NRF2’s handle, the tumor builds a formidable antioxidant shield against chemo, radiation, and T-cells.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'Every day, healthy cells face sparks of chemical rust called **reactive oxygen species (ROS)**. To handle emergencies without overreacting, cells keep a master shield-builder named **NRF2** (from the `NFE2L2` gene) on a tight leash held by a guard protein called **KEAP1**. Normally, `KEAP1` acts like an automatic **trash-tagger brake** that sends `NRF2` straight to the recycling bin every 20 minutes unless a real chemical danger arrives.',
-            'Cancer hijacks this emergency bunker permanently—either by breaking the **`KEAP1` brake** (**~15–20% of lung adenocarcinomas**, often teaming up with `KRAS` and `STK11`) or by altering **`NRF2`’s handle** so `KEAP1` can no longer grab it (**~15–25% of lung squamous cancers**, **~18% of esophageal**, **~14% of head-and-neck**, plus liver and bladder tumors). The result is one of oncology’s toughest walls: resistance to platinum chemo, radiation, and standard immunotherapy all at once.'
+            'Every day, healthy cells face sparks of chemical rust (**reactive oxygen species, `ROS`**) using multiple parallel defenses—including **`FOXO` stress circuits**, **DNA-repair crews**, and **detoxification pathways**. Inside that broader defense web sit two key partners from massive human protein families: **`NRF2`** (encoded by `NFE2L2`) is **1 of ~1,600 human transcription factors** (part of the CNC-bZIP redox family alongside `NRF1` and `NRF3`), while **`KEAP1`** is **1 of ~600 `E3` ubiquitin-ligase substrate adaptors** (specifically a `CUL3` adaptor). Normally, `KEAP1` keeps `NRF2` on a tight leash, tagging it for recycling every 20 minutes unless real chemical danger arrives.',
+            'Cancer hijacks this inducible antioxidant program permanently—either by breaking the **`KEAP1` adaptor** (**~15–20% of lung adenocarcinomas**, often teaming up with `KRAS` and `STK11`) or by altering **`NRF2`’s handle** so `KEAP1` can no longer grab it (**~15–25% of lung squamous cancers**, **~18% of esophageal**, **~14% of head-and-neck**, plus liver and bladder tumors). The result is one of oncology’s toughest walls: resistance to platinum chemo, radiation, and standard immunotherapy all at once.'
           ]
         },
         {
@@ -571,13 +571,13 @@ export const DRIVER_LEVELS_13_TO_25 = {
       ]
     },
     hs: {
-      hook: 'Smashing the KEAP1 ubiquitin brake or mutating NRF2’s ETGE/DLG degrons permanently locks on the NRF2 glutathione bunker—driving chemo-, radiation-, and IO-resistance while exposing mTORC1/2, KEAP1-glue, and immune-rescue angles.',
+      hook: 'Smashing the KEAP1 ubiquitin-ligase adaptor or mutating NRF2’s ETGE/DLG degrons permanently locks on the NRF2 glutathione shield—driving chemo-, radiation-, and IO-resistance while exposing mTORC1/2, KEAP1-glue, and immune-rescue angles.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            '**`KEAP1`** (Kelch-like ECH-associated protein 1) is the cell’s redox fire-alarm and `CUL3–RBX1` E3 ubiquitin-ligase adaptor that keeps the master antioxidant transcription factor **NRF2** (encoded by `NFE2L2`) constitutively destroyed under calm conditions (`t½ ~15–20 min`). Losing `KEAP1` or mutating `NFE2L2` turns a **missing brake** into a permanent **cytoprotective shield**.',
+            'Human cells counter oxidative stress across parallel detoxification, **`FOXO`**, and **DNA-repair** networks, with `KEAP1–NRF2` governing the inducible electrophile-response arm. **`KEAP1`** (Kelch-like ECH-associated protein 1) is **1 of ~600 human `E3` ubiquitin-ligase substrate adaptors** (specifically a `CUL3–RBX1` adaptor), while **`NRF2`** (encoded by `NFE2L2`) is **1 of ~1,600 human transcription factors** and a member of the **CNC-bZIP redox family** alongside `NRF1` and `NRF3`. Under calm conditions, `KEAP1` keeps `NRF2` constitutively degraded (`t½ ~15–20 min`); losing `KEAP1` or mutating `NFE2L2` turns a missing regulator into a permanent cytoprotective shield.',
             'Pathway mutations divide sharply by histology: **`KEAP1` loss-of-function** dominates **lung adenocarcinoma (`~15–20%`, strongly co-mutated with `KRAS` and `STK11`)**, whereas **`NFE2L2` exon 2 gain-of-function mutations** dominate **lung squamous cell carcinoma (`~15–25%`)**, **esophageal squamous carcinoma (`~18%`)**, and **HPV-negative HNSCC (`~14%`)**, alongside **~9% of HCC** and **~8% of urothelial cancers**—serving as oncology’s premier genomic marker of pan-resistance to platinum chemo, radiotherapy, and `PD-1` monotherapy.'
           ]
         },
@@ -625,15 +625,15 @@ export const DRIVER_LEVELS_13_TO_25 = {
     narrativeBridgeIn:
       'NRF2 showed how an intrinsically disordered transcription factor without a pocket resists direct drugs. Now Driver #19 (ESR1, Estrogen Receptor Alpha) introduces a transcription factor WITH a deep built-in hormone vault—sparking a 50-year drug-engineering epic that delivered medicine’s very first FDA-approved PROTAC degrader in 2026.',
     narrativeBridgeOut:
-      'In breast cancer, ERα mutated its hinge to lock the vault door shut without estrogen—and oral SERDs and PROTACs pried it open and shredded it. Next, Driver #20 (AR, Androgen Receptor) shows prostate cancer’s even nastier counter-move: sawing the entire hormone vault clean off!',
+      'In breast cancer, ERα mutated its Helix-12 hinge to lock its co-activator groove active without estrogen—and oral SERDs and PROTACs pried it open and shredded it. Next, Driver #20 (AR, Androgen Receptor) shows prostate cancer’s even nastier counter-move: splicing the entire hormone-binding pocket clean off!',
     eli5: {
-      hook: 'Estrogen Receptor Alpha is a hormone-triggered switch driving ~70% of breast cancers—when starvation therapy takes estrogen away, mutations like Y537S weld its hinged lid permanently ON until oral SERDs and the first-ever PROTAC degrader smash the switch to pieces.',
+      hook: 'Estrogen Receptor Alpha (ERα)—one of two estrogen receptors inside the nuclear hormone-receptor family—powers ~70% of breast cancers; when estrogen starvation removes its hormone, mutations like Y537S weld its hinged lid permanently ON until oral SERDs and the first-ever PROTAC degrader dismantle it.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'Deep inside breast and uterine cells sits a hormone switch called **Estrogen Receptor Alpha (`ERα`)**, built from the **`ESR1`** gene. Think of it as a spring-loaded **gas pedal** with a tiny keyhole shaped exclusively for the hormone **estrogen**: when estrogen floats in, the switch snaps ON and tells cells to grow and divide.',
+            'Human cells control DNA using roughly **~1,600 transcription factors**, including a **48-member nuclear hormone-receptor superfamily**. **Estrogen Receptor Alpha (`ERα`)**, built from the **`ESR1`** gene, is **1 of 2 estrogen receptors (`ERα` and `ERβ`)** in that 48-member family. Inside breast and uterine cells, `ERα` coordinates hormone-responsive gene programs alongside parallel **`CDK4/6`**, **`PI3K/AKT`**, and **`HER2`/RTK** signaling circuits: when estrogen floats into `ERα`’s keyhole, the receptor snaps ON and promotes regulated tissue growth.',
             '`ERα` is the single most common targeted driver in breast oncology—powering roughly **70% of all breast cancers** (plus **~18% of endometrial** and **~12% of low-grade ovarian cancers**). In untreated early breast cancer, the `ESR1` gene itself is almost never mutated—the mutations show up later (**20–40% of metastatic cases**) specifically after years of estrogen-starvation medicine!'
           ]
         },
@@ -651,7 +651,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'Up Close in 3D: Why Its Shape Makes It Easy or Hard to Drug',
           paragraphs: [
             'Rotate the live 3D structure (`7TE7`) on the right to see oral degrader **elacestrant** tucked deep inside blue `ERα`’s steroid pocket, aiming a chemical crowbar tail straight toward red **`Tyr537`** and **`Asp538`** on the Helix 12 lid. The pocket itself is deep and easy to reach—the real puzzle was **lid physics**!',
-            'Older drug **tamoxifen** jammed the lid in breast tissue but accidentally nudged growth in the uterus; **fulvestrant** used a long greasy tail to pry the lid open and tag `ERα` for trash disposal, but it dissolved so poorly that patients needed painful thick monthly **castor-oil buttock shots** that still weren’t strong enough to pry open stubborn **`Y537S`**. New **oral SERD pills** bend `Y537S` open by mouth—and **PROTAC degraders (`vepdegestrant`)** skip the lid battle altogether by handcuffing `ERα` straight to the cell’s shredder (`Cereblon`)!'
+            'Older drug **tamoxifen** jammed the lid in breast tissue but accidentally nudged growth in the uterus; **fulvestrant** used a long greasy tail to pry the lid open and tag `ERα` for trash disposal, but it dissolved so poorly that patients needed painful thick monthly **castor-oil buttock shots** that still weren’t strong enough to pry open stubborn **`Y537S`**. New **oral SERD pills** bend `Y537S` open by mouth—and **PROTAC degraders (`vepdegestrant`)** skip the lid battle altogether by handcuffing `ERα` straight to an E3 ubiquitin-ligase tagger (**`Cereblon`**) that sends it to the proteasome shredder!'
           ]
         },
         {
@@ -673,13 +673,13 @@ export const DRIVER_LEVELS_13_TO_25 = {
       ]
     },
     hs: {
-      hook: 'ERα drives ~70% of breast cancers; aromatase-inhibitor starvation selects Y537S and D538G mutations that weld Helix 12 permanently ON—sparking a 20-year race culminating in oral SERDs and May 2026’s first FDA-approved PROTAC, vepdegestrant.',
+      hook: 'ERα (1 of 2 estrogen receptors within the 48-member nuclear hormone-receptor superfamily) drives ~70% of breast cancers; aromatase-inhibitor starvation selects Y537S and D538G mutations that weld Helix 12 permanently ON—culminating in oral SERDs and May 2026’s first FDA-approved PROTAC, vepdegestrant.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            '**Estrogen receptor alpha (`ERα`, encoded by `ESR1`)** is a ligand-gated nuclear hormone transcription factor and the foundational target of solid-tumor precision medicine—driving **~70% of all human breast cancers**, **~18% of endometrioid endometrial carcinomas**, and **~12% of low-grade serous/endometrioid ovarian cancers**.',
+            'Among the **~1,600 human transcription factors** sits the **48-member nuclear hormone-receptor superfamily**, which includes **2 estrogen receptors (`ERα` and `ERβ`)**. **Estrogen receptor alpha (`ERα`, encoded by `ESR1`)** coordinates breast and uterine transcriptional programs alongside parallel **`CDK4/6`**, **`PI3K/AKT`**, and **`HER2`/RTK** signaling circuits—serving as the foundational target of solid-tumor precision medicine and driving **~70% of all human breast cancers**, **~18% of endometrioid endometrial carcinomas**, and **~12% of low-grade serous/endometrioid ovarian cancers**.',
             'Unlike oncogenes mutated at tumor initiation, `ESR1` ligand-binding domain (`LBD`) mutations appear in **<2% of untreated primary breast tumors**, yet surge to **20–40% of metastatic `ER+/HER2−` breast cancers** (often polyclonally in blood `ctDNA`) under intense Darwinian estrogen deprivation from aromatase inhibitors (`letrozole`, `anastrozole`, `exemestane`).'
           ]
         },
@@ -697,7 +697,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'Up Close in 3D: Why Its Shape Makes It Easy or Hard to Drug',
           paragraphs: [
             'Inspect the crystal structure (`7TE7`) on the right showing **`ERα` LBD bound to oral SERD elacestrant**, with **`Glu353`** anchoring the steroid core and **`Tyr537`/`Asp538`** marking the Helix 12 hinge. Because the steroid vault is deep and enclosed, `ESR1` is a textbook of **conformational pharmacology** rather than pocket hunting.',
-            'SERMs (`tamoxifen`) block `AF2` in breast tissue yet leave N-terminal `AF1` active in endometrium (2–3× uterine cancer risk). First-gen steroidal SERD **fulvestrant** destabilizes Helix 12 cleanly without uterine agonism, but abysmal oral bioavailability (<10%) forced monthly dual-buttock `5 mL` castor-oil intramuscular injections that cap blood levels below what `Y537S` demands. Next-gen **oral SERDs** (`elacestrant`, `imlunestrant`, `camizestrant`) and **CERANs** (`palazestrant`, recruiting `N-CoR` to shut down both `AF1` and `AF2`) pry `Y537S` open orally, while **oral PROTAC `vepdegestrant`** bypasses Helix-12 unfolding physics by physically bridging `ERα` directly to the **`Cereblon (CRBN)`** E3 ubiquitin ligase.'
+            'SERMs (`tamoxifen`) block `AF2` in breast tissue yet leave N-terminal `AF1` active in endometrium (2–3× uterine cancer risk). First-generation steroidal SERD **fulvestrant** destabilizes Helix 12 cleanly without uterine agonism, but abysmal oral bioavailability (<10%) forced monthly dual-buttock `5 mL` castor-oil intramuscular injections that cap blood levels below what `Y537S` demands. Next-generation **oral SERDs** (`elacestrant`, `imlunestrant`, `camizestrant`) and **CERANs** (`palazestrant`, recruiting `N-CoR` to shut down both `AF1` and `AF2`) pry `Y537S` open orally, while **oral PROTAC `vepdegestrant`** bypasses Helix-12 unfolding physics by physically bridging `ERα` directly to the **`Cereblon (CRBN)`** E3 ubiquitin ligase.'
           ]
         },
         {
@@ -729,14 +729,14 @@ export const DRIVER_LEVELS_13_TO_25 = {
     narrativeBridgeOut:
       'From hormone receptors we jump to the very first genetic lesion ever linked to human cancer—and the founding origin story of precision oncology. Turn to Driver #21: BCR-ABL and the Philadelphia chromosome.',
     eli5: {
-      hook: 'The Androgen Receptor is prostate cancer’s lifelong master gas pedal—when hormone blockade starves it, tumors either copy it 50 times, hijack other steroids, or saw off the whole drug pocket completely as AR-V7.',
+      hook: 'The Androgen Receptor (AR)—1 of 48 human nuclear hormone receptors—powers >95% of prostate cancers; when hormone blockade starves it, tumors either copy it 50 times, hijack other steroids, or saw off the whole drug pocket completely as AR-V7.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'Just as breast tissue listens to estrogen, prostate cells depend on a male-hormone switch called the **Androgen Receptor (`AR`)**. Think of `AR` as a hormone-powered **gas pedal**: when testosterone (or its super-charged cousin **`DHT`**) docks inside `AR`, the switch marches into the nucleus and tells prostate cells to grow, survive, and make `PSA`.',
-            'Over **95% of all prostate cancers** start out completely hooked on `AR` (and `AR` also drives **~15% of triple-negative breast cancers** in the `LAR` subtype and **~75% of rare salivary duct cancers**). Even when doctors lower testosterone to nearly zero with hormone therapy, returning prostate tumors almost never give up on `AR`—instead, they pull off astonishing molecular stunts to keep `AR` firing anyway.'
+            'Out of roughly **~1,600 human transcription factors**, the **Androgen Receptor (`AR`)** is **1 of the 48 nuclear hormone receptors** (alongside the glucocorticoid receptor `GR`, progesterone receptor `PR`, and estrogen receptors `ERα`/`ERβ`). Inside healthy prostate cells, `AR` operates alongside parallel **`PI3K/PTEN`**, **`MAPK`**, and **DNA-repair** pathways: when testosterone (or its super-charged cousin **`DHT`**) docks inside `AR`’s pocket, `AR` enters the nucleus to guide normal prostate maintenance, survival, and `PSA` production.',
+            'Over **95% of all prostate cancers** start out intensely dependent on `AR` (and `AR` also drives **~15% of triple-negative breast cancers** in the `LAR` subtype and **~75% of rare salivary duct cancers**). Even when doctors lower testosterone to nearly zero with hormone therapy, returning prostate tumors almost never give up on `AR`—instead, they pull off astonishing molecular stunts to keep `AR` firing anyway.'
           ]
         },
         {
@@ -753,7 +753,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'Up Close in 3D: Why Its Shape Makes It Easy or Hard to Drug',
           paragraphs: [
             'Spin the 3D crystal structure (`2AM9`) on the right to see green **testosterone** buried completely inside blue `AR`’s 12-helix steroid vault—with red hotspot residues (`Thr877`/`T878A`, `His874`/`H875Y`, `Trp741`/`W742C`) lining the inner walls. That deep pocket made standard `AR` blocker pills easy to build, yet exposed a sneaky **brain-border trap**: older blockers like **enzalutamide** slipped into the brain and accidentally jammed calming `GABA-A` switches, causing fatigue, falls, and rare seizures!',
-            'Chemists fixed the brain trap with **darolutamide**, sculpting a more water-friendly shape that **bounces off the blood–brain barrier** for placebo-clean safety! Meanwhile, **`AR-V7`** remains the hardest shape in prostate cancer: once the tumor saws off this entire 3D pocket, all that remains is a floppy noodle tail (`NTD`), forcing doctors to attack a totally different target on the cell’s outer roof!'
+            'Chemists fixed the brain trap with **darolutamide**, sculpting a more water-friendly shape that **bounces off the blood–brain barrier** for placebo-clean safety! Meanwhile, **`AR-V7`** remains the hardest shape in prostate cancer: once the tumor saws off this entire 3D pocket, all that remains is a floppy noodle tail (`NTD`), forcing doctors to attack a totally different target on the tumor cell’s outer membrane!'
           ]
         },
         {
@@ -761,7 +761,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'The Domino Effect: 3 Degrees of Separation & Hidden Weak Spots',
           paragraphs: [
             'Inside the cell, `AR` drives `PSA`, fat-building energy metabolism, DNA-repair helpers (explaining why blocking `AR` boosts radiation and `PARP` pills!), and—crucially—a bright surface flag called **`PSMA`** that sits on **>85% of advanced prostate cancers** and actually lights up **even brighter** when `AR` is blocked! Outside the cell, bone metastases soak in `TGF-β` and blocker cells, turning prostate cancer into an **immune desert** where `Keytruda` alone fails.',
-            'That `PSMA` flag unlocked the ultimate **3rd-degree bypass around `AR-V7`**: instead of wrestling a pocketless `AR-V7` inside the nucleus, engineers bolt tiny **radioactive homing warheads** onto `PSMA`-seeking molecules (**`Pluvicto`** and next-gen **`225Ac` alpha antibodies**) or **protease-masked T-cell engagers (`JANX007`)** that shatter `AR-V7+` tumor cells directly from the outside!'
+            'That `PSMA` flag unlocked the ultimate **3rd-degree bypass around `AR-V7`**: instead of wrestling a pocketless `AR-V7` inside the nucleus, engineers bolt tiny **radioactive homing warheads** onto `PSMA`-seeking molecules (**`Pluvicto`** and next-generation **`225Ac` alpha antibodies**) or **protease-masked T-cell engagers (`JANX007`)** that shatter `AR-V7+` tumor cells directly from the outside!'
           ]
         },
         {
@@ -775,13 +775,13 @@ export const DRIVER_LEVELS_13_TO_25 = {
       ]
     },
     hs: {
-      hook: 'Over 95% of prostate cancers remain addicted to AR after castration—evolving enhancer amplification, steroid-hijacking LBD mutants, and LBD-deleted AR-V7 that force engineers toward BBB-excluded blockers, PROTACs, and PSMA radiopharma.',
+      hook: 'AR (1 of 48 human nuclear hormone receptors) drives >95% of prostate cancers even after castration—evolving enhancer amplification, steroid-hijacking LBD mutants, and LBD-deleted AR-V7 that force engineers toward BBB-excluded blockers, PROTACs, and PSMA radiopharma.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'The **Androgen Receptor (`AR` / `NR3C4`)** is a nuclear steroid transcription factor and master lineage-survival **gas pedal** driving **>95% of prostate adenocarcinomas**, alongside **~15% of triple-negative breast cancers** (luminal androgen receptor, `LAR` subtype) and **~75% of rare salivary duct carcinomas**.',
+            'The **Androgen Receptor (`AR` / `NR3C4`)** is **1 of the 48 human nuclear hormone receptors** (alongside glucocorticoid `GR`, progesterone `PR`, and estrogen `ER` receptors, out of **~1,600 total human transcription factors**). In prostate epithelium, `AR` works alongside parallel **`PI3K/PTEN`**, **`MAPK`**, and **DNA-repair** pathways—and acts as the dominant lineage-survival driver in **>95% of prostate adenocarcinomas**, alongside **~15% of triple-negative breast cancers** (luminal androgen receptor, `LAR` subtype) and **~75% of rare salivary duct carcinomas**.',
             'Crucially, prostate cancer rarely begins with an `AR` mutation—it begins addicted to wild-type `AR`. Yet when androgen deprivation therapy (`ADT`) depletes testicular testosterone, returning **metastatic castration-resistant prostate cancer (`mCRPC`)** almost always obsessively reactivates `AR` through **`AR` gene/enhancer amplification (~50–60%)**, **`LBD` point mutations (~15–20%)**, or **`AR-V7` splice variants (~20–30%)**.'
           ]
         },
@@ -799,7 +799,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'Up Close in 3D: Why Its Shape Makes It Easy or Hard to Drug',
           paragraphs: [
             'Inspect the crystal structure (`2AM9`) on the right showing **human `AR` LBD bound to testosterone**, with promiscuity hotspots **`Thr877` (`T878A`)**, **`His874` (`H875Y`)**, and **`Trp741` (`W742C`)** lining the buried `~550 Å³` cavity. While the deep pocket made competitive antagonism straightforward, medicinal chemists had to conquer three distinct physical walls.',
-            'First, lipophilic thiohydantoins (`enzalutamide`, `apalutamide`) crossed the blood–brain barrier and antagonized CNS **`GABA-A`** chloride channels (seizures, falls, cognitive fog)—solved by Orion/Bayer’s more polar pyrazole **darolutamide** (`~10×` lower brain-to-plasma ratio). Second, 1st-gen `CRBN` PROTAC `bavdegalutamide` (`ARV-110`) missed `L702H`, prompting redesigned 2nd-gen **`luxdegalutamide` (`ARV-766`)** to degrade `WT + L702H/T878A/H875Y`. Third, because **`AR-V7`** deletes the entire `LBD` leaving only an intrinsically disordered `~530-aa` `NTD`, direct `AR-V7` pills remain elusive—pivoting engineers to surface `PSMA`.'
+            'First, lipophilic thiohydantoins (`enzalutamide`, `apalutamide`) crossed the blood–brain barrier and antagonized CNS **`GABA-A`** chloride channels (seizures, falls, cognitive fog)—solved by Orion/Bayer’s more polar pyrazole **darolutamide** (`~10×` lower brain-to-plasma ratio). Second, first-generation `CRBN` PROTAC `bavdegalutamide` (`ARV-110`) missed `L702H`, prompting redesigned **`luxdegalutamide` (`ARV-766`)** to degrade `WT + L702H/T878A/H875Y`. Third, because **`AR-V7`** deletes the entire `LBD` leaving only an intrinsically disordered `~530-aa` `NTD`, direct `AR-V7` pills remain elusive—pivoting engineers to surface `PSMA`.'
           ]
         },
         {
@@ -815,7 +815,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'The 20-Year Biotech Race, Immune Evasion & Side Effects',
           paragraphs: [
             '**Abiraterone** (`COU-AA-301`, OS `14.8 vs 10.9 mo`, `HR 0.65`) proved intratumoral androgen synthesis matters (requiring prednisone for mineralocorticoid hypertension/hypokalemia). **Enzalutamide** (`AFFIRM`, OS `18.4 vs 13.6 mo`; fatigue, falls, **~0.5–1% `GABA-A` seizures**) and **apalutamide** (`SPARTAN`, rash, hypothyroidism) transformed every prostate stage—before BBB-excluded **darolutamide (`Nubeqa`, `ARAMIS` `HR 0.69` & `ARASENS`)** delivered full survival efficacy with **zero increased seizures, falls, or cognitive impairment versus placebo**.',
-            'Beyond small antagonists, 2nd-gen oral PROTAC **luxdegalutamide (`ARV-766`)** is in Phase 2 combinations with `Pluvicto` and abiraterone, while **`177Lu-PSMA-617` (`Pluvicto`, `VISION` OS `15.3 vs 11.3 mo`)** proved blockbuster `AR-V7`-independent radiopharma (at the cost of **~39% dry mouth/xerostomia** from small-molecule salivary uptake). Pure physics-of-scale engineering now powers **`225Ac-J591` / `CONV01-α`**: at `~150 kDa` (`~15 nm`), a full IgG antibody cannot filter into salivary glands or renal tubules—eliminating dry mouth while using split dosing to manage marrow thrombocytopenia.'
+            'Beyond small antagonists, next-generation oral PROTAC **luxdegalutamide (`ARV-766`)** is in Phase 2 combinations with `Pluvicto` and abiraterone, while **`177Lu-PSMA-617` (`Pluvicto`, `VISION` OS `15.3 vs 11.3 mo`)** proved blockbuster `AR-V7`-independent radiopharma (at the cost of **~39% dry mouth/xerostomia** from small-molecule salivary uptake). Pure physics-of-scale engineering now powers **`225Ac-J591` / `CONV01-α`**: at `~150 kDa` (`~15 nm`), a full IgG antibody cannot filter into salivary glands or renal tubules—eliminating dry mouth while using split dosing to manage marrow thrombocytopenia.'
           ]
         }
       ]
@@ -831,13 +831,13 @@ export const DRIVER_LEVELS_13_TO_25 = {
     narrativeBridgeOut:
       'BCR-ABL proved that when a tumor slams the front ATP door shut with a gatekeeper mutation, finding an allosteric back-door pocket (STAMP) wins the race cleanly. Next, Driver #22 (NF2 / YAP / TEAD) takes that exact hidden-pocket genius to crack a previously undruggable organ-size transcription factor.',
     eli5: {
-      hook: 'The Philadelphia chromosome rips off ABL1’s natural lipid safety latch to ignite leukemia—launching a 25-year race from Gleevec through front-door resistance to asciminib, which sneaks around and locks the engine’s back door shut!',
+      hook: 'The Philadelphia chromosome rips off ABL1’s natural lipid safety latch to ignite leukemia—launching a 25-year race from Gleevec through front-door resistance to STAMP allosteric asciminib, which sneaks around and locks the engine’s back door shut!',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'In 1960, scientists in Philadelphia spotted a strange shrunken chromosome inside white blood cells from leukemia patients—the very first genetic fingerprint of cancer ever discovered! Two broken chromosomes (`9` and `22`) had swapped pieces, welding two genes (**`BCR`** and **`ABL1`**) into a nonstop **stuck gas pedal** called **`BCR-ABL`**.',
+            'Inside healthy blood cells, **`ABL1`** is **1 of 2 `ABL`-family non-receptor tyrosine kinases** (`ABL1` and `ABL2`, out of **~32 human non-receptor tyrosine kinases** and **~518 total protein kinases**). Normally, `ABL1` toggles quietly inside the cytoplasm alongside parallel **`JAK/STAT`**, **`RAS/MAPK`**, and **`PI3K/AKT`** blood-cell signaling circuits. In 1960, scientists in Philadelphia spotted a strange shrunken chromosome inside leukemia white blood cells—the very first genetic fingerprint of cancer ever discovered—where broken chromosomes `9` and `22` (`t(9;22)`) had swapped pieces, welding **`BCR`** onto **`ABL1`** to lock its kinase motor permanently ON as **`BCR-ABL`**.',
             'That single fused engine drives **~95% of Chronic Myeloid Leukemia (`CML`)** and **~20–30% of adult Acute Lymphoblastic Leukemia (`Ph+ ALL`)**. Before the year 2001, `CML` was nearly always fatal within 3–5 years; today, targeted pills against `BCR-ABL` let most patients live a **near-normal lifespan**—and nearly half of deep responders can eventually stop taking pills altogether!'
           ]
         },
@@ -847,7 +847,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'Healthy Lifecycle vs. What Breaks When Mutated',
           paragraphs: [
             'Normally, healthy `ABL1` is kept safely turned OFF by one of biology’s slickest built-in padlocks: a greasy tail at its front end (called a **myristoyl tail**) tucks right into a hidden groove on the **underside of the engine**, snapping two regulatory shields (`SH3` and `SH2`) shut over the motor until the cell briefly needs it.',
-            'The chromosome `9;22` swap **chops off that greasy safety tail** and glues on `BCR`’s sticky four-way connector! Four `BCR-ABL` motors immediately clump together inside blood stem cells, sparking nonstop to flood the bone marrow with white blood cells. When 1st-generation pills plug the fuel intake, resistant leukemia cells evolve a notorious **gatekeeper mutation (`T315I`)**—bolting a bulky bump across the front door that blocks every 1st- and 2nd-generation pill.'
+            'The chromosome `9;22` swap **chops off that greasy safety tail** and glues on `BCR`’s sticky four-way connector! Four `BCR-ABL` motors immediately clump together inside blood stem cells, sparking nonstop to flood the bone marrow with white blood cells. When first-generation ATP-competitive pills plug the fuel intake, resistant leukemia cells evolve a notorious **gatekeeper mutation (`T315I`)**—bolting a bulky bump across the front door that blocks every first- and second-generation ATP-site pill.'
           ]
         },
         {
@@ -855,7 +855,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'Up Close in 3D: Why Its Shape Makes It Easy or Hard to Drug',
           paragraphs: [
             'Rotate the iconic 3D crystal structure (`2HYY`) on the right to see **imatinib (Gleevec)** wedged deep inside blue `ABL1`’s inactive fuel channel right past red **`Thr315`**. Imatinib worked so safely because it waited for `ABL1` to flip into a rare resting shape (`DFG-out`) that most other body kinases don’t show.',
-            'When `Thr315` mutates into bulky **`Ile315` (`T315I`)**, it acts like a steel grate bolted across the front intake. Third-gen **ponatinib** squeezed a razor-thin rigid rod past `Ile315`, but that skinny shape also jammed healthy blood-vessel enzymes—causing heart attacks and strokes. Finally, 4th-gen **asciminib (`Scemblix`)** had a eureka breakthrough: ignore the crowded front door completely, mimic `ABL1`’s **missing natural lipid tail**, and **lock the untouched back-door groove shut**!'
+            'When `Thr315` mutates into bulky **`Ile315` (`T315I`)**, it acts like a steel grate bolted across the front intake. Third-generation **ponatinib** squeezed a razor-thin rigid rod past `Ile315`, but that skinny shape also jammed healthy blood-vessel enzymes—causing heart attacks and strokes. Learning from that vascular toxicity, chemists engineered **`STAMP` allosteric asciminib (`Scemblix`)**: ignore the crowded front door completely, mimic `ABL1`’s **missing natural lipid tail**, and **lock the untouched back-door groove shut**!'
           ]
         },
         {
@@ -870,8 +870,8 @@ export const DRIVER_LEVELS_13_TO_25 = {
           visualId: 'battlefield',
           title: 'The 20-Year Biotech Race, Immune Evasion & Side Effects',
           paragraphs: [
-            '`BCR-ABL` wrote the entire 4-generation textbook of targeted oncology. In 2001, **imatinib (`Gleevec`)** delivered **83.3% 10-year survival** with mild puffiness and cramps. Second-gen **dasatinib** (risking lung fluid buildup) and **nilotinib** (risking artery narrowing and blood-sugar spikes) drove faster, deeper remissions yet still bounced off **`T315I`**.',
-            'Third-gen **ponatinib** finally crushed `T315I` (**70% response**) at the steep cost of **blood-vessel clots (~25–31% early on)**, forcing smart dose step-downs once leukemia dropped (`OPTIC`). Then 4th-gen back-door locker **asciminib (`Scemblix`)** conquered BOTH `T315I` and newly diagnosed `CML` (`ASC4FIRST`, FDA approved Oct 2024: **67.7% vs 49.0% deep 1-year response**) with **far fewer severe side effects or stoppages** (`4.5% vs 11.1%`)—helping more patients reach **Treatment-Free Remission** (living drug-free!) while restored T-cells and NK-cells keep tiny leftovers in check.'
+            '`BCR-ABL` wrote the entire iterative textbook of targeted oncology. In 2001, first-generation ATP-competitive **imatinib (`Gleevec`)** delivered **83.3% 10-year survival** with mild puffiness and cramps. Second-generation ATP-site **dasatinib** (risking lung fluid buildup) and **nilotinib** (risking artery narrowing and blood-sugar spikes) drove faster, deeper remissions yet still bounced off **`T315I`**.',
+            'Third-generation **ponatinib** finally crushed `T315I` (**70% response**) at the steep cost of **blood-vessel clots (~25–31% early on)**, forcing smart dose step-downs once leukemia dropped (`OPTIC`). Learning from those front-door steric and vascular limits, chemists built **`STAMP` allosteric asciminib (`Scemblix`)**, which conquered BOTH `T315I` and newly diagnosed `CML` (`ASC4FIRST`, FDA approved Oct 2024: **67.7% vs 49.0% deep 1-year response**) with **far fewer severe side effects or stoppages** (`4.5% vs 11.1%`)—helping more patients reach **Treatment-Free Remission** (living drug-free!) while restored T-cells and NK-cells keep tiny leftovers in check.'
           ]
         }
       ]
@@ -883,7 +883,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            '**`BCR-ABL1`** is the genesis chapter of targeted cancer medicine. Born from a reciprocal translocation between chromosomes 9 and 22—**`t(9;22)(q34;q11)`**, the **Philadelphia chromosome**—it fuses `BCR` onto the `ABL1` non-receptor tyrosine kinase to create a constitutive cytoplasmic **gas pedal**.',
+            '**`ABL1`** is **1 of 2 `ABL`-family non-receptor tyrosine kinases** (`ABL1` and `ABL2`, out of **~32 human non-receptor tyrosine kinases** and **~518 total protein kinases**), normally toggling quietly inside hematopoietic cells alongside parallel **`JAK/STAT`**, **`RAS/MAPK`**, and **`PI3K/AKT`** signaling circuits. **`BCR-ABL1`**—the genesis chapter of targeted cancer medicine—arises when a reciprocal translocation between chromosomes 9 and 22 (**`t(9;22)(q34;q11)`**, the **Philadelphia chromosome**) fuses `BCR` onto `ABL1` to create a constitutively active cytoplasmic kinase.',
             'It is the truncal founding driver in **~95% of Chronic Myeloid Leukemia (`CML`, p210 isoform)** and **~20–30% of adult Acute Lymphoblastic Leukemia (`Ph+ ALL`, predominantly p190 isoform)**. Without therapy, chronic-phase `CML` acquires secondary mutations (`TP53`, `RUNX1`, `ASXL1`, `IKZF1`) and progresses to fatal acute blast crisis within 3–5 years; with modern TKIs, `CML` patients achieve near-normal life expectancy.'
           ]
         },
@@ -893,7 +893,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'Healthy Lifecycle vs. What Breaks When Mutated',
           paragraphs: [
             'Wild-type `c-ABL1` stays strictly auto-inhibited through an elegant lipid latch: an N-terminal **14-carbon myristoyl tail** inserts deep into a hydrophobic C-lobe pocket, bending helix `αI` so the `SH3` and `SH2` domains clamp tightly against the back of the kinase domain until transient DNA-damage or cytoskeletal cues release it.',
-            'The `t(9;22)` translocation **deletes that N-terminal myristoyl cap** and replaces it with **`BCR`’s coiled-coil tetramerization domain** plus **`Tyr177`** (a direct `GRB2` docking site). Forced into constitutive homotetramers, `BCR-ABL1` trans-autophosphorylates `Tyr412` nonstop, firing **`STAT5`**, **`RAS/MAPK`**, **`PI3K/AKT`**, and **`CRKL`** continuously. Under ATP-site TKI pressure, clones escape via P-loop mutations (`Y253H`, `E255K/V`) or the infamous **`T315I` gatekeeper** (~15–20% of TKI-resistant `CML`), which breaks an essential hydrogen bond and blocks all 1st- and 2nd-generation ATP inhibitors.'
+            'The `t(9;22)` translocation **deletes that N-terminal myristoyl cap** and replaces it with **`BCR`’s coiled-coil tetramerization domain** plus **`Tyr177`** (a direct `GRB2` docking site). Forced into constitutive homotetramers, `BCR-ABL1` trans-autophosphorylates `Tyr412` nonstop, firing **`STAT5`**, **`RAS/MAPK`**, **`PI3K/AKT`**, and **`CRKL`** continuously. Under ATP-site TKI pressure, clones escape via P-loop mutations (`Y253H`, `E255K/V`) or the infamous **`T315I` gatekeeper** (~15–20% of TKI-resistant `CML`), which breaks an essential hydrogen bond and blocks all first- and second-generation ATP-competitive inhibitors.'
           ]
         },
         {
@@ -916,8 +916,8 @@ export const DRIVER_LEVELS_13_TO_25 = {
           visualId: 'battlefield',
           title: 'The 20-Year Biotech Race, Immune Evasion & Side Effects',
           paragraphs: [
-            '**Imatinib (`Gleevec`, `IRIS`, FDA 2001)** launched targeted oncology with **83.3% 10-year OS** and mild edema/cramps. Second-gen **dasatinib (`DASISION`)** and **nilotinib (`ENESTnd`)** deepened molecular remissions (`5-yr MMR 76% vs 64%`) yet introduced chronic organ toxicities (**dasatinib:** ~28% pleural effusions, rare pulmonary arterial hypertension; **nilotinib:** ~10–16% arterial occlusive events, `QTc`, hyperglycemia, fasting dosing) and failed against `T315I`.',
-            'Third-gen **ponatinib (`PACE`)** conquered `T315I` (**70% MCyR**) yet carried a black-box warning for **arterial occlusive MI/stroke (~25–31% cumulative in `PACE`)**, requiring response-guided dose reduction (`45 → 15 mg` in `OPTIC`). Fourth-gen allosteric **asciminib (`Scemblix`)** then won 3L+/`T315I` approval (`ASCEMBL`, doubling 24-wk MMR `25.5% vs 13.2%`) and **Oct 2024 1L `CML` approval (`ASC4FIRST`, `NEJM 2024`: 48-wk MMR `67.7% vs 49.0%`)** with milder cytopenias/lipase elevations and fewer than half the discontinuations (`4.5% vs 11.1%`) of standard ATP-site TKIs.'
+            'First-generation ATP-competitive **imatinib (`Gleevec`, `IRIS`, FDA 2001)** launched targeted oncology with **83.3% 10-year OS** and mild edema/cramps. Second-generation ATP-site **dasatinib (`DASISION`)** and **nilotinib (`ENESTnd`)** deepened molecular remissions (`5-yr MMR 76% vs 64%`) yet introduced chronic organ toxicities (**dasatinib:** ~28% pleural effusions, rare pulmonary arterial hypertension; **nilotinib:** ~10–16% arterial occlusive events, `QTc`, hyperglycemia, fasting dosing) and failed against `T315I`.',
+            'Third-generation **ponatinib (`PACE`)** conquered `T315I` (**70% MCyR**) yet carried a black-box warning for **arterial occlusive MI/stroke (~25–31% cumulative in `PACE`)**, requiring response-guided dose reduction (`45 → 15 mg` in `OPTIC`). Learning from those front-pocket steric and vascular trade-offs, chemists built the **`STAMP` allosteric inhibitor asciminib (`Scemblix`)**, winning 3L+/`T315I` approval (`ASCEMBL`, doubling 24-wk MMR `25.5% vs 13.2%`) and **Oct 2024 1L `CML` approval (`ASC4FIRST`, `NEJM 2024`: 48-wk MMR `67.7% vs 49.0%`)** with milder cytopenias/lipase elevations and fewer than half the discontinuations (`4.5% vs 11.1%`) of standard ATP-site TKIs.'
           ]
         }
       ]
@@ -933,14 +933,14 @@ export const DRIVER_LEVELS_13_TO_25 = {
     narrativeBridgeOut:
       'Hippo/TEAD revealed how intermittent dosing schedules can solve an on-target kidney safety wall while unlocking combination therapy against drug-tolerant persisters. Next, Driver #23 (KIT / PDGFRA) returns to receptor kinases to show how one patient’s tumors can split into two incompatible structural shapes at the exact same time.',
     eli5: {
-      hook: 'Losing the NF2 contact-sensing brake unleashes floppy YAP onto TEAD to drive mesothelioma and help lung/pancreatic cancers play dead during therapy—cracked by plugging a secret grease tunnel hidden inside TEAD!',
+      hook: 'Losing the NF2 contact-sensing scaffold unleashes floppy YAP onto TEAD to drive mesothelioma and help lung/pancreatic cancers hibernate during therapy—cracked by plugging a secret grease tunnel hidden inside TEAD!',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'How does your liver or lung lining know when to stop growing once cells touch shoulder-to-shoulder? Biology uses a built-in organ-size ruler called the **Hippo pathway**. At the outer edges where cells touch, a brake protein named **Merlin (`NF2`)** senses crowding and locks two growth bosses—**`YAP1`** and **`TAZ`**—outside the nucleus so cells stop multiplying.',
-            'When cancer smashes that `NF2` brake, it flips into a runaway **gas pedal** (`YAP/TAZ + TEAD`)! That genetic break drives **~40–50% of malignant pleural mesothelioma** (a tough chest-lining cancer, with ~70% missing Merlin protein), **~100% of NF2 nerve-sheath schwannomas**, **~50% of meningiomas**, and **>90% of a rare blood-vessel sarcoma (`EHE`)**. Even sneakier: **lung and pancreatic cancers with intact `NF2`** flip on `YAP/TEAD` on purpose to hibernate and survive `EGFR` or `KRAS` pills!'
+            'How does your liver or lung lining know when to stop expanding once cells touch shoulder-to-shoulder? Tissues coordinate growth across multiple parallel control circuits—including **`WNT`**, **`MAPK`**, **`PI3K/AKT`**, and **`RB1`/`TP53`** checkpoints—alongside a dedicated mechanosensing circuit called the **Hippo pathway**. At the cell membrane where neighbors touch, an upstream cytoskeleton scaffold named **`NF2` (Merlin)** feeds the Hippo kinase relay (**`MST1/2 → LATS1/2`**), which holds **2 sibling transcriptional co-activators (`YAP1` and `TAZ` / `WWTR1`)** outside the nucleus so they cannot switch on their **4 `TEAD1–4` DNA-binding partners**.',
+            'When cancer smashes that `NF2` scaffold, it unleashes runaway **`YAP/TAZ + TEAD`** gene activation! That genetic break drives **~40–50% of malignant pleural mesothelioma** (a tough chest-lining cancer, with ~70% missing Merlin protein), **~100% of NF2 nerve-sheath schwannomas**, **~50% of meningiomas**, and **>90% of a rare blood-vessel sarcoma (`EHE`)**. Even sneakier: **lung and pancreatic cancers with intact `NF2`** flip on `YAP/TEAD` on purpose to hibernate and survive `EGFR` or `KRAS` pills!'
           ]
         },
         {
@@ -979,13 +979,13 @@ export const DRIVER_LEVELS_13_TO_25 = {
       ]
     },
     hs: {
-      hook: 'Losing the NF2 (Merlin) contact-inhibition brake—or activating YAP/TEAD adaptively under EGFR/KRAS blockade—drives mesothelioma and drug-tolerant persisters, cracked in 2025–2026 via TEAD’s central palmitate pocket and UACR-guided intermittent dosing.',
+      hook: 'Losing the NF2 (Merlin) contact-inhibition scaffold—or activating YAP/TEAD adaptively under EGFR/KRAS blockade—drives mesothelioma and drug-tolerant persisters, cracked in 2025–2026 via TEAD’s central palmitate pocket and UACR-guided intermittent dosing.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'The **Hippo pathway** is biology’s organ-size ruler and mechanosensor: at cell–cell adherens junctions, the cortical scaffold **Merlin (`NF2`)** activates a kinase cascade that keeps transcriptional co-activators **`YAP1`** and **`TAZ` (`WWTR1`)** chained in the cytoplasm. Losing `NF2` flips a **missing brake** directly into a nuclear **transcriptional gas pedal (`YAP1/TAZ–TEAD1–4`)**.',
+            'Organ size and contact inhibition are governed by parallel growth circuits—including **`WNT`**, **`MAPK`**, **`PI3K/AKT`**, and **`RB1`/`TP53`** checkpoints—alongside the **`Hippo` mechanosensing pathway**. At cell–cell adherens junctions, the upstream membrane-cytoskeleton scaffold **Merlin (`NF2`)** feeds the `Hippo` kinase cascade (**`MST1/2 → LATS1/2`**), which restrains the **2 paralogous transcriptional co-activators `YAP1` and `TAZ` (`WWTR1`)** from partnering with their **4 `TEAD1–4` DNA-binding partners**. Losing `NF2` flips a missing upstream scaffold into relentless nuclear **`YAP1/TAZ–TEAD1–4`** transcription.',
             'Genetically, Hippo loss drives **~40–50% of malignant pleural mesothelioma** (~70% Merlin IHC-deficient; plus ~10–15% `LATS1/2` loss), **~100% of NF2 schwannomas**, **~50% of meningiomas**, **>90% of epithelioid hemangioendothelioma (`EHE`, `WWTR1–CAMTA1` or `YAP1–TFE3` fusions)**, **~12% of papillary/unclassified RCC**, and **~15% of HNSCC/cervical SCC** (`11q22 YAP1` amplification/`FAT1` loss). Equally crucial, **non-genetic adaptive `YAP/TEAD` activation** drives **drug-tolerant persister (`DTP`)** escape in `EGFR`-mutant NSCLC and `KRAS`-mutant PDAC/NSCLC/CRC.'
           ]
         },
@@ -1035,13 +1035,13 @@ export const DRIVER_LEVELS_13_TO_25 = {
     narrativeBridgeOut:
       'KIT and PDGFRA proved that one enzyme can split into two totally different 3D shapes inside the same patient. Next, Driver #24 (IDH1 / IDH2) reveals something even stranger: a single mutation that does not just turn an enzyme ON, but invents a brand-new toxic chemical reaction from scratch!',
     eli5: {
-      hook: 'KIT and PDGFRA are twin gut-pacemaker switches driving ~85% of GIST—when Gleevec blocks them, resistant tumors split into two incompatible 3D shapes inside the same patient until brain-sparing dual pills seal both exits at once.',
+      hook: 'KIT and PDGFRA are twin Type III surface receptors driving ~85% of GIST—when Gleevec blocks them, resistant tumors split into two incompatible 3D shapes inside the same patient until brain-sparing dual pills seal both exits at once.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'Inside the walls of your stomach and small intestine live special pacemaker cells that keep food moving smoothly, alongside allergy-fighting mast cells. Both cell types rely on twin rooftop **gas-pedal antennas** named **`KIT` (`CD117`)** and **`PDGFRA`**, which sit side-by-side on chromosome 4.',
+            'Among the **~58 human surface receptor tyrosine kinases (RTKs)**, **`KIT` (`CD117`)** and **`PDGFRA`** are **2 of 5 Type III RTKs** (alongside `PDGFRB`, `CSF1R`, and `FLT3`), encoded side-by-side on chromosome 4. Normally, `KIT` and `PDGFRA` listen for stem-cell and gut-pacemaker growth factors while parallel **`MAPK`**, **`PI3K/AKT`**, and **`STAT`** circuits relay downstream signals in intestinal pacemaker cells (which keep food moving smoothly) and allergy-fighting mast cells.',
             'Mutually exclusive stuck-ON mutations in `KIT` (**~75–80%**) or `PDGFRA` (**~5–10%**) drive **~85% of human Gastrointestinal Stromal Tumors (`GIST`)**. Separately, a specific `KIT` switch mutation (**`D816V`**) causes **>90% of adult systemic mastocytosis** (an overgrowth of mast cells), and `KIT`/`PDGFRA` hits also appear in **acral/mucosal melanoma (~15%)**, **`CBF-AML`**, and **glioblastoma**. In a neat cross-species echo, remarkably similar `KIT` exon-11 mutations also drive **~25–30% of dog mast cell tumors**—treated with the veterinary pill **toceranib (`Palladia`)**, strictly a dog medicine kept separate from human care.'
           ]
         },
@@ -1050,7 +1050,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           syncMode: 'wt_to_mut',
           title: 'Healthy Lifecycle vs. What Breaks When Mutated',
           paragraphs: [
-            'In a healthy cell, `KIT` keeps itself safely turned OFF by tucking a tiny built-in hairpin (**the exon 11 juxtamembrane wedge**) right into its engine room so its spring-loaded **activation loop** stays folded shut (`DFG-out`). Only when the outside signal `SCF` hugs two `KIT` antennas together does that wedge pop free.',
+            'In a healthy cell, `KIT` keeps itself safely turned OFF by tucking a tiny built-in hairpin (**the exon 11 juxtamembrane wedge**) right into its engine room so its spring-loaded **activation loop** stays folded shut (`DFG-out`). Only when the outside signal `SCF` hugs two `KIT` receptors together does that wedge pop free.',
             'In most `GIST`s (**~65–70%**), a deletion in **exon 11** breaks that safety wedge so `KIT` fires nonstop—yet its engine can still fold shut for **imatinib (`Gleevec`)** to lock it down! Over ~2 years, however, separate tumor spots inside the **exact same patient** evolve into **two completely opposite escape camps**: one spot jams the **fuel pocket (`exon 13/14`)**, while a neighboring spot snaps the **switchblade loop permanently open (`exon 17/18`, like `D816V` or primary `PDGFRA D842V`)**!'
           ]
         },
@@ -1066,7 +1066,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           visualId: 'pathways',
           title: 'The Domino Effect: 3 Degrees of Separation & Hidden Weak Spots',
           paragraphs: [
-            'Stuck-ON `KIT` fires `PI3K/AKT`, `STAT3/5`, and a cool `MAPK` feedback loop that keeps a gut-pacemaker boss protein named **`ETV1`** alive—and `ETV1` turns right around to build **even more `KIT`**! Meanwhile, `KIT` also turns on an immune-dampening enzyme called **`IDO1`** that steals tryptophan fuel away from killer T-cells and invites `Tregs` in.',
+            'Stuck-ON `KIT` fires `PI3K/AKT`, `STAT3/5`, and a cool `MAPK` feedback loop that keeps a gut-pacemaker lineage transcription factor named **`ETV1`** alive—and `ETV1` turns right around to build **even more `KIT`**! Meanwhile, `KIT` also turns on an immune-dampening enzyme called **`IDO1`** that steals tryptophan fuel away from killer T-cells and invites `Tregs` in.',
             'The biggest 3rd-degree engineering breakthrough solved the **20-year two-camp stalemate** in `GIST`: because **sunitinib** crushes `exon 13/14` pocket mutants yet misses `exon 17/18` blades, while brain-sparing **bezuclastinib** crushes `exon 17/18` blades cleanly without brain fog or brain bleeding, **combining BOTH pills together (`PEAK` Phase 3)** finally wipes out both resistant tumor camps inside the same patient at once!'
           ]
         },
@@ -1075,19 +1075,19 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'The 20-Year Biotech Race, Immune Evasion & Side Effects',
           paragraphs: [
             'Before 2001, metastatic `GIST` ignored every chemotherapy on Earth (<1 year survival). **Imatinib (`Gleevec`)** flipped survival past **5+ years** (~20 months initial control, mild eyelid swelling/cramps), followed by a 5-line ladder: 2L **sunitinib** (`exon 13/14`; blood pressure, hand-foot soreness), 3L **regorafenib** (partial `exon 17`; harsh hand-foot/liver tox), and 4L switch-control **ripretinib (`Qinlock`)** (broad coverage with much gentler side effects, mainly hair thinning).',
-            'For primary `0%`-response **`PDGFRA D842V`** `GIST`, **avapritinib (`Ayvakit`)** delivered an astonishing **88% shrinkage / 98% control** (and transformed **`KIT D816V`** systemic mastocytosis at a tiny 25 mg dose!), though 300 mg `GIST` doses carried ~40% cognitive effects and ~1–3% brain-bleed risk. Then in **November 2026**, the FDA approved **brain-sparing bezuclastinib + sunitinib** (`PEAK` Phase 3: **16.5 vs 9.2 months mPFS**, **46% vs 26% ORR**, minimal cognitive/bleed risk)—setting a brand-new 2nd-line standard for `GIST`!'
+            'For primary `0%`-response **`PDGFRA D842V`** `GIST`, **avapritinib (`Ayvakit`)** delivered an astonishing **88% shrinkage / 98% control** (and transformed **`KIT D816V`** systemic mastocytosis at a tiny 25 mg dose!), though 300 mg `GIST` doses carried ~40% cognitive effects and ~1–3% brain-bleed risk. Learning from that CNS toxicity, chemists engineered **brain-sparing bezuclastinib**, and in **November 2026**, the FDA approved **bezuclastinib + sunitinib** (`PEAK` Phase 3: **16.5 vs 9.2 months mPFS**, **46% vs 26% ORR**, minimal cognitive/bleed risk)—setting a brand-new 2nd-line standard for `GIST`!'
           ]
         }
       ]
     },
     hs: {
-      hook: 'Mutually exclusive KIT and PDGFRA mutations drive ~85% of human GIST (and D816V drives >90% of systemic mastocytosis)—exemplifying conformation-matched kinase chemistry from Gleevec through avapritinib to Nov 2026’s brain-sparing bezuclastinib + sunitinib PEAK breakthrough.',
+      hook: 'KIT and PDGFRA (2 of 5 Type III RTKs) drive ~85% of human GIST (and KIT D816V drives >90% of systemic mastocytosis)—exemplifying conformation-matched kinase chemistry from Gleevec through avapritinib to Nov 2026’s brain-sparing bezuclastinib + sunitinib PEAK breakthrough.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            '**`KIT` (`CD117`)** and **`PDGFRA`** are twin Type III receptor tyrosine kinases encoded side-by-side on chromosome `4q12` that normally govern gut pacemaker cells (interstitial cells of Cajal), mast cells, and melanocytes. Mutually exclusive gain-of-function mutations in **`KIT` (~75–80%)** or **`PDGFRA` (~5–10%)** act as the primary **gas pedal** in **~85% of human Gastrointestinal Stromal Tumors (`GIST`)**.',
+            '**`KIT` (`CD117`)** and **`PDGFRA`** are **2 of 5 Type III receptor tyrosine kinases** (`KIT`, `PDGFRA`, `PDGFRB`, `CSF1R`, `FLT3`) among the **~58 human surface RTKs**, encoded side-by-side on chromosome `4q12`. Normally tuned to stem-cell and pacemaker growth factors while parallel **`MAPK`**, **`PI3K/AKT`**, and **`STAT`** circuits relay downstream signals in interstitial cells of Cajal, mast cells, and melanocytes, mutually exclusive gain-of-function mutations in **`KIT` (~75–80%)** or **`PDGFRA` (~5–10%)** drive **~85% of human Gastrointestinal Stromal Tumors (`GIST`)**.',
             'Beyond `GIST`, **`KIT D816V`** is the pathognomonic driver of **>90% of adult systemic mastocytosis**, `KIT` exon 8/17 hits occur in **~25–30% of `CBF-AML`**, `KIT` mutations/amplifications drive **~15% of acral/mucosal melanomas**, and `PDGFRA` alterations occur in **~13% of adult GBM** and pediatric diffuse midline gliomas. In comparative biology (maintaining strict species separation from human trials), homologous **`KIT` exon 11 ITDs** drive ~25–30% of **canine mast cell tumors**, treated with veterinary `FDA-CVM`-approved **toceranib (`Palladia`)**.'
           ]
         },
@@ -1133,17 +1133,17 @@ export const DRIVER_LEVELS_13_TO_25 = {
   // =========================================================================
   idh1_2: {
     narrativeBridgeIn:
-      'Every gas pedal we have studied so far simply ran its normal job too fast. Driver #24 (IDH1 / IDH2) introduces cancer biology’s strangest category of all—a Neo-Enzyme that rewires its own machinery to invent a toxic brand-new chemical!',
+      'Every oncogenic kinase or hormone receptor we have studied so far simply ran its normal job too fast. Driver #24 (IDH1 / IDH2) introduces cancer biology’s strangest category of all—a Neo-Enzyme that rewires its own machinery to invent a toxic brand-new chemical!',
     narrativeBridgeOut:
-      'IDH1/2 showed how brain-penetrant allosteric pills and public neoantigen vaccines can shut down a toxic oncometabolite inside diffuse gliomas. Now we arrive at our 25th and final master driver—NTRK—the rare tissue-agnostic fusion that proved driver biology overrides organ of origin across toddlers and adults alike.',
+      'IDH1/2 showed how brain-penetrant allosteric pills and public neoantigen vaccines can shut down a toxic oncometabolite inside diffuse gliomas. Now we arrive at our 25th and final spotlighted driver—NTRK—the rare tissue-agnostic fusion that proved driver biology overrides organ of origin across toddlers and adults alike.',
     eli5: {
-      hook: 'A single letter swap turns the routine metabolic enzyme IDH1/2 into a rogue factory spitting out thick toxic 2-HG glue that gums up DNA switches and paralyzes T-cells—until brain-crossing vorasidenib locks the factory shut!',
+      hook: 'A single letter swap turns the metabolic enzymes IDH1 or IDH2 into a rogue factory spitting out thick toxic 2-HG glue that gums up ~60–70 DNA/histone switches and paralyzes T-cells—until brain-crossing vorasidenib locks the factory shut!',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'Most cancer mutations act like a stuck gas pedal or a missing brake. **`IDH1`** (floating in the cell’s main room) and **`IDH2`** (working inside the mitochondria power plants) are something wildly different—a **Neo-Enzyme**! Instead of just running too fast or breaking down, one single swapped amino acid transforms `IDH1/2` into a **brand-new chemical factory** making a poison healthy cells never produce in bulk.',
+            'Among the thousands of metabolic enzymes running inside every human cell sit **3 isocitrate dehydrogenase enzymes (`IDH1`, `IDH2`, and `IDH3`)**. **`IDH1`** (working in the cytoplasm and peroxisomes) and **`IDH2`** (working inside the mitochondria) convert isocitrate into **`α-ketoglutarate` (`α-KG`)**—a shared cofactor needed by roughly **60–70 `α-KG`-dependent dioxygenase enzymes**, including **`TET1–3`** DNA demethylases, **`JmjC`** histone demethylases, and **`PHD`** oxygen sensors. When mutated by one swapped amino acid, `IDH1` or `IDH2` becomes a **Neo-Enzyme**: instead of just running too fast or breaking down, it turns into a **brand-new chemical factory** making a poison healthy cells never produce in bulk.',
             'That rogue factory is the defining founding spark in **~70–80% of lower-grade diffuse brain gliomas** (mostly `IDH1 R132H`), **~52% of cartilage bone sarcomas (chondrosarcomas)**, **~20% of Acute Myeloid Leukemias (`AML`)**, and **~18% of liver bile-duct cancers (cholangiocarcinomas)**.'
           ]
         },
@@ -1161,7 +1161,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'Up Close in 3D: Why Its Shape Makes It Easy or Hard to Drug',
           paragraphs: [
             'Spin the 3D crystal structure (`8T7O`) on the right showing the two-part **`IDH1 R132H` dimer** (blue and gray) with teal **ivosidenib** wedged cleanly right into the **seam between the two halves** (near red `Asp279`). Why didn’t chemists plug the sugar-handling active site directly? Because healthy `IDH1/2` uses that exact same active site across every normal cell in your body!',
-            'Fortunately, mutant `IDH1/2` spends far more time propped slightly open, exposing a **secret allosteric tunnel right along the middle seam**! Plugging that seam freezes ONLY the broken mutant factory while leaving healthy `IDH1/2` untouched. One huge hurdle remained: first-gen **ivosidenib** could barely squeeze into the brain—so chemists engineered **vorasidenib (`Voranigo`)** specifically to cross the blood–brain barrier and wipe out `>90%` of `2-HG` inside brain tumors!'
+            'Fortunately, mutant `IDH1/2` spends far more time propped slightly open, exposing a **secret allosteric tunnel right along the middle seam**! Plugging that seam freezes ONLY the broken mutant factory while leaving healthy `IDH1/2` untouched. Clinicians first tested **ivosidenib** and learned it could barely squeeze across the blood–brain barrier—so chemists engineered the **brain-penetrant dual `IDH1/2` inhibitor vorasidenib (`Voranigo`)**, which crosses into brain tumors cleanly and wipes out `>90%` of `2-HG`!'
           ]
         },
         {
@@ -1176,20 +1176,20 @@ export const DRIVER_LEVELS_13_TO_25 = {
           visualId: 'battlefield',
           title: 'The 20-Year Biotech Race, Immune Evasion & Side Effects',
           paragraphs: [
-            'Allosteric `IDH` pills proved that cancer metabolism can be drugged cleanly. **Enasidenib** (`IDH2`, 2017) and **ivosidenib** (`IDH1`, 2018) won FDA approvals in `AML` (~40% responses, plus bile-duct cancer for ivosidenib). In `AML`, waking up millions of maturing white blood cells at once can trigger an on-mechanism inflammatory wave called **IDH Differentiation Syndrome** (~10–19% fever, shortness of breath, fluid)—which doctors treat quickly with steroid **dexamethasone**, never mistaking it for failing treatment!',
+            'Allosteric `IDH` pills proved that cancer metabolism can be drugged cleanly. **Enasidenib** (`IDH2`, 2017) and **ivosidenib** (`IDH1`, 2018) won FDA approvals in `AML` (~40% responses, plus bile-duct cancer for ivosidenib). In `AML`, waking up millions of maturing white blood cells at once can trigger an on-mechanism inflammatory surge called **IDH Differentiation Syndrome** (~10–19% fever, shortness of breath, fluid)—which doctors treat quickly with steroid **dexamethasone**, never mistaking it for failing treatment!',
             'Then came the biggest low-grade brain-tumor breakthrough in over 20 years: on **August 6, 2024**, the FDA approved brain-crossing dual `IDH1/2` blocker **vorasidenib (`Voranigo`)** for Grade 2 `IDH`-mutant gliomas after Phase 3 **`INDIGO`** **more than doubled tumor-free time (`27.7 vs 11.1 months`)** and dramatically postponed harsh brain radiation and chemo! Its main side effect is reversible **liver-enzyme elevation** (monitored with simple blood tests), with zero differentiation syndrome in solid brain tumors.'
           ]
         }
       ]
     },
     hs: {
-      hook: 'Heterozygous active-site arginine mutations turn IDH1/2 into neomorphic factories pumping millimolar D-2-hydroxyglutarate (2-HG)—poisoning TET2/JMJD epigenetic demethylases and T-cells until brain-penetrant allosteric vorasidenib shuts the dimer down.',
+      hook: 'Heterozygous active-site arginine mutations turn 2 of 3 human isocitrate dehydrogenases (IDH1/IDH2) into neomorphic factories pumping millimolar D-2-hydroxyglutarate (2-HG)—poisoning ~60–70 α-KG-dependent dioxygenases and T-cells until brain-penetrant allosteric vorasidenib shuts the dimer down.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'Cytosolic **`IDH1`** and mitochondrial **`IDH2`** represent cancer biology’s defining **Neo-Enzyme**: rather than causing simple loss-of-function or hyper-velocity signaling, heterozygous active-site arginine mutations (**`IDH1 R132H/C`**, **`IDH2 R140Q/R172K`**) rewire the enzyme to execute a completely novel biochemical reaction (`Dang et al., Nature 2009`).',
+            'Among thousands of cellular metabolic enzymes, **`IDH1`** (cytosolic/peroxisomal) and **`IDH2`** (mitochondrial) are **2 of 3 human isocitrate dehydrogenase isoforms** (`IDH1`, `IDH2`, `IDH3`) that convert isocitrate into **`α-ketoglutarate` (`α-KG`)**—a shared cofactor required by **~60–70 `α-KG`-dependent dioxygenases** (`TET1–3` DNA demethylases, `JmjC` histone demethylases, and `PHD` oxygen sensors). Rather than simple loss-of-function or hyperactive signaling, heterozygous active-site arginine mutations (**`IDH1 R132H/C`**, **`IDH2 R140Q/R172K`**) turn `IDH1/2` into cancer biology’s defining **Neo-Enzyme**, rewiring catalysis to execute a completely novel biochemical reaction (`Dang et al., Nature 2009`).',
             'This truncal neo-enzyme drives **~70–80% of WHO Grade 2–3 diffuse gliomas** (astrocytomas and oligodendrogliomas; ~85–90% `IDH1 R132H`), **~52% of central chondrosarcomas**, **~20% of adult `AML`** (~8–10% `IDH1`, ~12–15% `IDH2`), and **~18% of intrahepatic cholangiocarcinomas** (chiefly `IDH1 R132C`).'
           ]
         },
@@ -1207,7 +1207,7 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'Up Close in 3D: Why Its Shape Makes It Easy or Hard to Drug',
           paragraphs: [
             'Rotate the crystal structure (`8T7O`) on the right showing the **`IDH1 R132H` homodimer** (`His132` on both chains) bound to **ivosidenib (`AG-120`)** wedged right inside the **allosteric dimer-interface pocket near `Asp279`**. Targeting the catalytic active site directly risked poisoning wild-type `IDH1/2` across normal tissues.',
-            'Structural biology revealed an extraordinary gift: mutant `IDH1/2` dwells far longer in an open, `Mg²⁺`-free conformation that opens this deep **allosteric pocket along the dimer interface**. Allosteric inhibitors (`ivosidenib`, `enasidenib`, `vorasidenib`) lock the mutant dimer in that open, catalytically dead state while cleanly sparing wild-type `IDH1/2`. The decisive Wave-2 chemistry leap was **blood–brain barrier engineering**: 1st-gen ivosidenib poorly entered intact brain parenchyma, whereas **vorasidenib (`AG-881`)** achieved ~1.3:1 preclinical brain-to-plasma exposure and **`>90%` intratumoral `2-HG` suppression** in surgical glioma trials.'
+            'Structural biology revealed an extraordinary gift: mutant `IDH1/2` dwells far longer in an open, `Mg²⁺`-free conformation that opens this deep **allosteric pocket along the dimer interface**. Allosteric inhibitors (`ivosidenib`, `enasidenib`, `vorasidenib`) lock the mutant dimer in that open, catalytically dead state while cleanly sparing wild-type `IDH1/2`. Once clinical experience showed that first-generation **ivosidenib** poorly penetrated intact brain parenchyma in glioma, chemists engineered the **brain-penetrant dual `IDH1/2` inhibitor vorasidenib (`AG-881`)**, achieving ~1.3:1 preclinical brain-to-plasma exposure and **`>90%` intratumoral `2-HG` suppression** in surgical glioma trials.'
           ]
         },
         {
@@ -1235,18 +1235,18 @@ export const DRIVER_LEVELS_13_TO_25 = {
   // =========================================================================
   ntrk: {
     narrativeBridgeIn:
-      'After traveling through 24 master drivers spanning tumor suppressors, stuck kinases, hormone switches, and neo-enzymes, we arrive at Driver #25 (NTRK)—the ultra-rare fusion that proved a single clean genetic spark matters more than which organ the tumor grew in.',
+      'After traveling through 24 spotlighted drivers spanning parallel tumor suppressors, kinases, nuclear hormone receptors, and neo-enzymes, we arrive at Driver #25 (NTRK)—the ultra-rare fusion that proved a single clean genetic spark matters more than which organ the tumor grew in.',
     narrativeBridgeOut:
-      'You have completed all 25 Master Drivers of the Oncology Engineering Atlas! From TP53’s missing fire chief to NTRK’s tissue-agnostic macrocycles, every therapy you met obeyed the same four laws of molecular shape, delivery scale, immune biology, and Darwinian evolution.',
+      'You have completed all 25 Spotlighted Drivers of the Oncology Engineering Atlas! From TP53’s broken DNA-stress checkpoint to NTRK’s tissue-agnostic macrocycles, every therapy you met obeyed the same four laws of molecular shape, delivery scale, immune biology, and Darwinian evolution.',
     eli5: {
-      hook: 'Ultra-rare NTRK fusions hijack nerve-growth switches to drive >17 kinds of adult and childhood cancers—shrinking dramatically with one tissue-agnostic pill while causing unmistakable nerve-system side effects like dizziness, extra appetite, and rebound pain when paused.',
+      hook: 'Ultra-rare NTRK fusions hijack 3 neurotrophin receptors to drive >17 kinds of adult and childhood cancers—shrinking dramatically with one tissue-agnostic pill while causing unmistakable nerve-system side effects like dizziness, extra appetite, and rebound pain when paused.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            'In healthy adults, three sibling nerve antennas—**`TRKA`**, **`TRKB`**, and **`TRKC`** (encoded by `NTRK1`, `NTRK2`, and `NTRK3`)—live almost exclusively on **nerve cells**, quietly running three everyday senses: **pain wiring (`TRKA`)**, **feeling full after eating (`TRKB`)**, and **balance and coordination (`TRKC`)**. Healthy lung, breast, colon, and muscle cells keep them switched completely OFF.',
-            'When a broken chromosome accidentally welds a `TRK` motor onto an always-on partner (like `ETV6–NTRK3`), it creates a pure **stuck gas pedal**! Though ultra-rare in common adult lung or colon cancer (**<0.3%**), `NTRK` fusions drive **>90% of three rare orphan cancers**: **infantile fibrosarcoma** (a childhood limb tumor), **secretory breast cancer**, and **salivary `MASC`**, plus **~10% of infant brain gliomas** and **4–8% of a specific `MSI-H` colon cancer subset**—making RNA fusion testing a literal lifesaver.'
+            'Out of roughly **~58 human surface receptor tyrosine kinases (RTKs)**, **`TRKA`**, **`TRKB`**, and **`TRKC`** (encoded by `NTRK1`, `NTRK2`, and `NTRK3`) are **3 neurotrophin receptors** dedicated to guiding nerve survival and wiring—quietly tuning **pain sensation (`TRKA`)**, **feeling full after eating (`TRKB`)**, and **balance and coordination (`TRKC`)**. Healthy lung, breast, colon, and muscle tissues keep them switched off, relying instead on distinct parallel RTK and growth networks (`EGFR`, `FGFR`, `MET`, `MAPK`, `PI3K/AKT`).',
+            'When a broken chromosome accidentally welds a `TRK` kinase motor onto an always-on partner (like `ETV6–NTRK3`), it creates a pure tissue-agnostic driver! Though ultra-rare in common adult lung or colon cancer (**<0.3%**), `NTRK` fusions drive **>90% of three rare orphan cancers**: **infantile fibrosarcoma** (a childhood limb tumor), **secretory breast cancer**, and **salivary `MASC`**, plus **~10% of infant brain gliomas** and **4–8% of a specific `MSI-H` colon cancer subset**—making RNA fusion testing a literal lifesaver.'
           ]
         },
         {
@@ -1255,15 +1255,15 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'Healthy Lifecycle vs. What Breaks When Mutated',
           paragraphs: [
             'In your nervous system, specific nerve messengers (`NGF`, `BDNF`, `NT-3`) gently tap `TRKA`, `TRKB`, and `TRKC` to maintain pain sensation, appetite balance, and steady walking.',
-            'Inside a fusion-positive tumor, a sticky front partner forces two `TRK` motors together nonstop inside an organ that normally has zero `TRK`. Because that single glued-together engine is the tumor’s ENTIRE reason for growing—whether in a baby’s arm, a thyroid gland, or a lung—turning it off melts the tumor! When resistance eventually appears (~50–60% of the time), the tumor bolts a bulky **solvent-front bumper (`G595R` / `G623R`)** right across the doorway to bounce first-generation pills out.'
+            'Inside a fusion-positive tumor, a sticky front partner forces two `TRK` motors together nonstop inside an organ that normally has zero `TRK`. Because that single glued-together engine is the tumor’s ENTIRE reason for growing—whether in a baby’s arm, a thyroid gland, or a lung—turning it off melts the tumor! When resistance eventually appears (~50–60% of the time), the tumor bolts a bulky **solvent-front bumper (`G595R` / `G623R`)** right across the doorway to bounce first-generation `TRK` inhibitors out.'
           ]
         },
         {
           visualId: 'structure-3d',
           title: 'Up Close in 3D: Why Its Shape Makes It Easy or Hard to Drug',
           paragraphs: [
-            'Rotate the 3D crystal structure (`5KVT`) on the right showing blue **`TRKA`** holding teal **entrectinib**, with red **`Gly595`** sitting right at the doorway rim (`Phe589` gatekeeper and `Gly667` `xDFG` deeper inside). First-generation pills (`larotrectinib`, `entrectinib`) had a tiny handle sticking toward `Gly595`—so swapping tiny glycine for giant arginine (`G595R`) slammed the door in their face!',
-            'Chemists solved that escape by folding the second-generation pill **repotrectinib (`Augtyro`)** into an **ultra-tiny 3D ring (`355 Da` macrocycle)** that tucks completely inside the pocket without touching the doorframe! Yet look at the unavoidable catch of identical shapes: healthy adult nerve cells have the **exact same `TRK` pocket** as the tumor, so blocking `TRK` in the brain inevitably causes **dizziness/wobbliness (`TRKC`/`B`), big appetite/weight gain (`TRKB`), and rebound aches if pills stop suddenly (`TRKA`)**!'
+            'Rotate the 3D crystal structure (`5KVT`) on the right showing blue **`TRKA`** holding teal **entrectinib**, with red **`Gly595`** sitting right at the doorway rim (`Phe589` gatekeeper and `Gly667` `xDFG` deeper inside). First-generation `TRK` inhibitors (`larotrectinib`, `entrectinib`) had a tiny handle sticking toward `Gly595`—so swapping tiny glycine for giant arginine (`G595R`) slammed the door in their face!',
+            'Learning from that steric doorframe clash, chemists folded **macrocyclic next-generation `TRK` inhibitor repotrectinib (`Augtyro`)** into an **ultra-tiny 3D ring (`355 Da` macrocycle)** that tucks completely inside the pocket without touching the doorframe! Yet look at the unavoidable catch of identical shapes: healthy adult nerve cells have the **exact same `TRK` pocket** as the tumor, so blocking `TRK` in the brain inevitably causes **dizziness/wobbliness (`TRKC`/`B`), big appetite/weight gain (`TRKB`), and rebound aches if pills stop suddenly (`TRKA`)**!'
           ]
         },
         {
@@ -1278,20 +1278,20 @@ export const DRIVER_LEVELS_13_TO_25 = {
           visualId: 'battlefield',
           title: 'The 20-Year Biotech Race, Immune Evasion & Side Effects',
           paragraphs: [
-            'In **November 2018**, **larotrectinib (`Vitrakvi`)** made history as the **first small-molecule tissue-agnostic cancer drug**—delivering **75–79% shrinkage across >17 adult and pediatric cancers**, often shrinking infantile fibrosarcomas so dramatically that babies **avoided limb amputation**, with milder dizziness (~25%) thanks to moderate brain entry. Brain-penetrant **entrectinib (`Rozlytrek`, 2019)** added strong brain-metastasis shrinkage (**57% ORR**) at the trade-off of higher dizziness (~38%), taste changes (~43%), and weight gain (~25–30%).',
-            'When `G595R/G623R` solvent-front escape emerged, 2nd-gen compact macrocycle **repotrectinib (`Augtyro`)** won FDA approval in **June 2024** (`TRIDENT-1`: **58% ORR** in untreated and **50% ORR** in previously TKI-treated `NTRK+` tumors!)—using a 14-day gentle dose ramp-up to manage higher on-target dizziness (~60%+) and tingling/ataxia, while pioneer macrocycle **selitrectinib (`LOXO-195`)** proved the concept (~45% ORR) before halting commercially. Remaining late escapes switch tracks to `xDFG` (`G667C`) or off-target `BRAF`/`KRAS`/`MET` bypasses.'
+            'In **November 2018**, first-generation `TRK` inhibitor **larotrectinib (`Vitrakvi`)** made history as the **first small-molecule tissue-agnostic cancer drug**—delivering **75–79% shrinkage across >17 adult and pediatric cancers**, often shrinking infantile fibrosarcomas so dramatically that babies **avoided limb amputation**, with milder dizziness (~25%) thanks to moderate brain entry. Brain-penetrant **entrectinib (`Rozlytrek`, 2019)** added strong brain-metastasis shrinkage (**57% ORR**) at the trade-off of higher dizziness (~38%), taste changes (~43%), and weight gain (~25–30%).',
+            'Once clinicians saw tumors escape first-generation `TRK` inhibitors through `G595R/G623R` solvent-front bumps, chemists engineered **macrocyclic next-generation `TRK` inhibitor repotrectinib (`Augtyro`)**, winning FDA approval in **June 2024** (`TRIDENT-1`: **58% ORR** in untreated and **50% ORR** in previously TKI-treated `NTRK+` tumors!)—using a 14-day gentle dose ramp-up to manage higher on-target dizziness (~60%+) and tingling/ataxia, while pioneer macrocycle **selitrectinib (`LOXO-195`)** proved the concept (~45% ORR) before halting commercially. Remaining late escapes switch tracks to `xDFG` (`G667C`) or off-target `BRAF`/`KRAS`/`MET` bypasses.'
           ]
         }
       ]
     },
     hs: {
-      hook: 'Ultra-rare NTRK1/2/3 fusions proved driver biology overrides organ of origin—delivering ~75%+ tissue-agnostic ORR, compact macrocyclic solvent-front rescue (repotrectinib), and textbook on-target neuronal TRK toxicities.',
+      hook: 'Ultra-rare NTRK1/2/3 fusions hijack 3 neurotrophin RTKs to prove driver biology overrides organ of origin—delivering ~75%+ tissue-agnostic ORR, compact macrocyclic solvent-front rescue (repotrectinib), and textbook on-target neuronal TRK toxicities.',
       beats: [
         {
           visualId: 'organ-map',
           title: 'Where It Strikes & What Role It Plays',
           paragraphs: [
-            '**`NTRK1`, `NTRK2`, and `NTRK3`** encode the tropomyosin receptor kinases **`TRKA`, `TRKB`, and `TRKC`**, which normally wire adult central and peripheral neurons while remaining virtually silent in epithelial organs. Chromosomal translocations (`ETV6–NTRK3`, `TPM3–NTRK1`, `LMNA–NTRK1`) fuse an oligomerization-prone 5′ partner onto the `TRK` kinase domain, creating a pure tissue-agnostic **gas pedal**.',
+            '**`NTRK1`**, **`NTRK2`**, and **`NTRK3`** encode **`TRKA`**, **`TRKB`**, and **`TRKC`**—**3 neurotrophin receptor tyrosine kinases** out of the **~58 human surface RTKs**. Normally dedicated to neuronal survival and wiring while epithelial and mesenchymal organs rely on distinct parallel RTK and growth networks (`EGFR`, `FGFR`, `MET`, `MAPK`, `PI3K/AKT`), chromosomal translocations (`ETV6–NTRK3`, `TPM3–NTRK1`, `LMNA–NTRK1`) fuse an oligomerization-prone 5′ partner onto the `TRK` kinase domain to create a pure tissue-agnostic oncogenic driver.',
             'Although rare across common adult carcinomas (**~0.2–0.3% of NSCLC**, **<0.5% of CRC** overall—but enriched to **~4–8% in `MLH1`-hypermethylated `MSI-H` / `RAS-WT` / `BRAF-WT` CRC**, making **RNA-based NGS** essential!), `NTRK` fusions are **>90% pathognomonic** in **infantile fibrosarcoma**, **salivary `MASC`**, and **secretory breast carcinoma**, alongside **~10% of infant hemispheric high-grade gliomas** and **~6% of papillary thyroid cancers** (up to 10–15% in pediatric/radiation-associated cases).'
           ]
         },
@@ -1301,14 +1301,14 @@ export const DRIVER_LEVELS_13_TO_25 = {
           title: 'Healthy Lifecycle vs. What Breaks When Mutated',
           paragraphs: [
             'In healthy adults, dimeric neurotrophins activate distinct neuronal circuits: **`NGF → TRKA`** tunes peripheral nociception (pain thresholds), **`BDNF/NT-4 → TRKB`** governs hypothalamic satiety and mood, and **`NT-3 → TRKC`** maintains vestibular balance and proprioception.',
-            'When ectopically expressed as a constitutively dimerized chimeric fusion inside epithelial, mesenchymal, or glial cells, `TRK` drives pure single-driver addiction through `SHC1/FRS2 → RAS–ERK`, `GAB1 → PI3K–AKT`, and `PLCγ1`. Under 1st-gen TRK TKI pressure, **~50–60%** of on-target relapses evolve bulky **solvent-front mutations (`TRKA G595R`, `TRKB G639R`, `TRKC G623R`)**, while ~20–30% acquire **`xDFG` (`TRKA G667C`, `TRKC G696A`)** or **gatekeeper (`TRKA F589L`)** hits—or bypass `TRK` entirely via `BRAF V600E`, `KRAS`, or `MET`.'
+            'When ectopically expressed as a constitutively dimerized chimeric fusion inside epithelial, mesenchymal, or glial cells, `TRK` drives pure single-driver addiction through `SHC1/FRS2 → RAS–ERK`, `GAB1 → PI3K–AKT`, and `PLCγ1`. Under first-generation `TRK` inhibitor pressure, **~50–60%** of on-target relapses evolve bulky **solvent-front mutations (`TRKA G595R`, `TRKB G639R`, `TRKC G623R`)**, while ~20–30% acquire **`xDFG` (`TRKA G667C`, `TRKC G696A`)** or **gatekeeper (`TRKA F589L`)** hits—or bypass `TRK` entirely via `BRAF V600E`, `KRAS`, or `MET`.'
           ]
         },
         {
           visualId: 'structure-3d',
           title: 'Up Close in 3D: Why Its Shape Makes It Easy or Hard to Drug',
           paragraphs: [
-            'Inspect the crystal structure (`5KVT`) on the right showing **`TRKA` bound to entrectinib**, with **`Gly595`** guarding the solvent-front rim, **`Phe589`** at the gatekeeper, and **`Gly667`** at the `xDFG` motif. First-generation linear scaffolds protrude toward `Gly595`, causing severe steric clash the moment bulky, positively charged arginine (`G595R`/`G623R`) appears.',
+            'Inspect the crystal structure (`5KVT`) on the right showing **`TRKA` bound to entrectinib**, with **`Gly595`** guarding the solvent-front rim, **`Phe589`** at the gatekeeper, and **`Gly667`** at the `xDFG` motif. First-generation linear `TRK` inhibitors protrude toward `Gly595`, causing severe steric clash the moment bulky, positively charged arginine (`G595R`/`G623R`) appears.',
             'Two crisp drug-engineering lessons define `NTRK`: (1) **Macrocyclic geometry (`repotrectinib`, `MW 355 Da`)** cyclizes the inhibitor into a rigid, compact 3D ring packed entirely inside the inner ATP cleft without touching residue `595/623`, preserving single-digit nanomolar potency against solvent-front escape; and (2) **unavoidable on-target CNS physiology**—because wild-type neuronal `TRKA/B/C` share the **identical** kinase pocket with oncogenic fusions, higher BBB penetration boosts intracranial tumor control at the direct cost of vestibular dizziness/ataxia (`TRKB/C`), hypothalamic hyperphagia/weight gain (`BDNF–TRKB`), and rebound withdrawal pain (`NGF–TRKA`).'
           ]
         },
@@ -1324,8 +1324,8 @@ export const DRIVER_LEVELS_13_TO_25 = {
           visualId: 'battlefield',
           title: 'The 20-Year Biotech Race, Immune Evasion & Side Effects',
           paragraphs: [
-            '**Larotrectinib (`Vitrakvi`, FDA Nov 2018)** pioneered small-molecule **tissue-agnostic** approval across >17 adult and pediatric tumors (**75–79% ORR**, multi-year median DoR, sparing infants with fibrosarcoma from limb amputation; moderate CNS exposure kept dizziness ~25%, weight gain ~15–20%, withdrawal pain ~30%). CNS-penetrant **entrectinib (`Rozlytrek`, FDA Aug 2019, `STARTRK-2`)** delivered **57% ORR** and **~50%+ intracranial ORR** at higher rates of dizziness (~38%), dysgeusia (~43%), weight gain (~25–30%), ataxia, and rare CHF (~3%)/fractures.',
-            'To conquer `G595R`/`G623R` solvent-front resistance, compact macrocyclic **repotrectinib (`Augtyro`, `TRIDENT-1`, FDA accelerated approval June 13, 2024)** achieved **58% ORR** in TKI-naive and **50% ORR** in TKI-pretreated `NTRK+` solid tumors—managing pronounced on-target CNS toxicity (**dizziness ~60%+**, dysgeusia ~50%, neuropathy ~47%, ataxia ~20%, weight gain, withdrawal pain) with a 14-day `160 mg QD → BID` ramp-up. First-in-class macrocycle **selitrectinib (`LOXO-195`)** proved the clinical concept (~45% ORR) before commercial/ataxia/`xDFG G667C` headwinds ended development.'
+            'First-generation `TRK` inhibitor **larotrectinib (`Vitrakvi`, FDA Nov 2018)** pioneered small-molecule **tissue-agnostic** approval across >17 adult and pediatric tumors (**75–79% ORR**, multi-year median DoR, sparing infants with fibrosarcoma from limb amputation; moderate CNS exposure kept dizziness ~25%, weight gain ~15–20%, withdrawal pain ~30%). CNS-penetrant **entrectinib (`Rozlytrek`, FDA Aug 2019, `STARTRK-2`)** delivered **57% ORR** and **~50%+ intracranial ORR** at higher rates of dizziness (~38%), dysgeusia (~43%), weight gain (~25–30%), ataxia, and rare CHF (~3%)/fractures.',
+            'Learning from `G595R`/`G623R` solvent-front relapse on first-generation `TRK` inhibitors, chemists designed **macrocyclic next-generation `TRK` inhibitor repotrectinib (`Augtyro`, `TRIDENT-1`, FDA accelerated approval June 13, 2024)**, achieving **58% ORR** in TKI-naive and **50% ORR** in TKI-pretreated `NTRK+` solid tumors—managing pronounced on-target CNS toxicity (**dizziness ~60%+**, dysgeusia ~50%, neuropathy ~47%, ataxia ~20%, weight gain, withdrawal pain) with a 14-day `160 mg QD → BID` ramp-up. First-in-class macrocycle **selitrectinib (`LOXO-195`)** proved the clinical concept (~45% ORR) before commercial/ataxia/`xDFG G667C` headwinds ended development.'
           ]
         }
       ]

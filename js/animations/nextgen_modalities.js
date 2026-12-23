@@ -295,7 +295,7 @@ export function mountCarTWorkbench(container) {
       tMfg.textContent = 'Rapid Auto (3 d, IL-18)';
       tMfg.style.color = PALETTE.wt;
       captionEl.innerHTML =
-        '<strong>4th-Gen Armored CAR / TRUCK:</strong> Decoy <code>dnTGFβRII</code> absorbs TGF-β harmlessly (Narayan, Nat Med 2022), the <code>PD-1:CD28</code> switch flips tumor PD-L1 into a gas pedal (Liu, Cancer Res 2016), <code>c-Jun</code> resists exhaustion (Lynn, Nature 2019), and secreted <code>IL-18</code> recruits host CD8+ killers (huCART19-IL18, Svoboda, NEJM 2025). Note: stronger armor still demands clean target hygiene!';
+        '<strong>4th-Gen Armored CAR / TRUCK:</strong> Decoy <code>dnTGFβRII</code> absorbs TGF-β harmlessly (Narayan, Nat Med 2022), the <code>PD-1:CD28</code> switch flips tumor PD-L1 into a costimulatory activation signal (Liu, Cancer Res 2016), <code>c-Jun</code> resists exhaustion (Lynn, Nature 2019), and secreted <code>IL-18</code> recruits host CD8+ killers (huCART19-IL18, Svoboda, NEJM 2025). Note: stronger armor still demands clean target hygiene!';
     } else if (mode === 'and_gate') {
       tTumor.textContent = 'Selective Lysis (A+B+)';
       tTumor.style.color = PALETTE.rx;
@@ -1673,7 +1673,7 @@ export function mountFrontierModalitiesStudio(container) {
     degraders: ['LYTAC / AbTAC / KineTAC (Lysosome)', 'Compare: Intracellular PROTAC (Proteasome)'],
     mrna_sort: ['Standard LNP (ApoE → Liver + 1–2% Escape)', 'SORT LNP (Lung / Spleen) + Neoantigen mRNA'],
     viruses: ['Local Intratumoral / Intravesical (T-VEC / CG0070)', 'Systemic IV Wall (Antibodies & Kupffer Cells)'],
-    dual_adc: ['Dual-Payload ADC (KH815: TOP1i + RNA Pol II / ATRi)', 'Wave-1 ISAC Wall (BDC-1001 TLR7/8 FcγR Tox)'],
+    dual_adc: ['Dual-Payload ADC (KH815: TOP1i + RNA Pol II / ATRi)', '1st-Gen ISAC Wall (BDC-1001 TLR7/8 FcγR Tox)'],
     epigenetics: ['Menin–MLL (Revumenib Differentiation)', 'EZH2i (MHC-I Unlock) & SMARCA2 Degrader'],
     radiopharma: ['Ac-225 α-Particle (~60 µm · mAb vs Ligand)', 'Lu-177 β-Electron (~2 mm Crossfire · Pluvicto)'],
   };
@@ -1769,21 +1769,21 @@ export function mountFrontierModalitiesStudio(container) {
       if (subMode === 'a') {
         setTelemetry([
           { l: 'Dual Warheads', v: 'TOP1i + RNA Pol II / ATRi', c: PALETTE.rx },
-          { l: 'Target Problem', v: 'Wave-1 TOP1i Cross-Resistance', c: PALETTE.mut },
+          { l: 'Target Problem', v: 'Single-Payload TOP1i Resistance', c: PALETTE.mut },
           { l: 'First-in-Human', v: 'KH815 (TROP2 · NCT06885645)', c: PALETTE.wt },
           { l: 'Chemistry Wall', v: 'Hydrophobicity, DAR & ILD', c: PALETTE.brake },
         ]);
         captionEl.innerHTML =
-          '<strong>Dual-Payload ADCs (Yamazaki, Nat Commun 2021; KH815 NCT06885645):</strong> Conjugating two orthogonal cytotoxic payloads onto one antibody kills both TOP1i-sensitive and TOP1i-resistant subclones simultaneously—breaking the Wave-1 TOP1i cross-resistance trap while requiring hydrophilic linkers to prevent aggregation and lung ILD.';
+          '<strong>Dual-Payload ADCs (Yamazaki, Nat Commun 2021; KH815 NCT06885645):</strong> Conjugating two orthogonal cytotoxic payloads onto one antibody kills both TOP1i-sensitive and TOP1i-resistant subclones simultaneously—breaking the single-payload TOP1i cross-resistance trap while requiring hydrophilic linkers to prevent aggregation and lung ILD.';
       } else {
         setTelemetry([
           { l: 'ISAC Payload', v: 'TLR7/8 or STING Agonist', c: PALETTE.neo },
-          { l: 'Wave-1 Reality', v: 'BDC-1001 Terminated', c: PALETTE.mut },
+          { l: '1st-Gen Reality', v: 'BDC-1001 Terminated', c: PALETTE.mut },
           { l: 'Toxicity Driver', v: 'FcγR Myeloid Cytokine Storm', c: PALETTE.mut },
           { l: 'Next-Gen Fix', v: 'Fc-Silencing / Masked Linkers', c: PALETTE.wt },
         ]);
         captionEl.innerHTML =
-          '<strong>Wave-1 ISAC Lesson (BDC-1001, NCT04278144 terminated; Fu, JITC 2025):</strong> Swapping chemo for innate TLR7/8 agonists aimed to turn tumor macrophages into antigen-presenting killers, but FcγR-mediated uptake on peripheral blood monocytes and systemic cytokine spikes narrowed the therapeutic window.';
+          '<strong>1st-Gen ISAC Lesson (BDC-1001, NCT04278144 terminated; Fu, JITC 2025):</strong> Swapping chemo for innate TLR7/8 agonists aimed to turn tumor macrophages into antigen-presenting killers, but FcγR-mediated uptake on peripheral blood monocytes and systemic cytokine spikes narrowed the therapeutic window.';
       }
     } else if (tab === 'epigenetics') {
       if (subMode === 'a') {
@@ -2447,7 +2447,7 @@ export function mountFrontierModalitiesStudio(container) {
       ctx.fillStyle = PALETTE.ink;
       ctx.font = '700 10px "Inter", sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('Heterogeneous Solid Tumor (Post-Wave-1 ADC)', 304, 66);
+      ctx.fillText('Heterogeneous Solid Tumor (Post-1st-Gen ADC)', 304, 66);
 
       // Clone 1: TOP1i-Sensitive (top-right)
       const pulse = 0.5 + 0.5 * Math.sin(t * 3.2);
@@ -2498,11 +2498,11 @@ export function mountFrontierModalitiesStudio(container) {
 
       drawBadge(ctx, 524, 304, 'SIMULTANEOUS ORTHOGONAL KILLING PREVENTS RELAPSE', PALETTE.rxSoft, PALETTE.rx, PALETTE.rxMid);
     } else {
-      // Wave-1 ISAC (BDC-1001) Toxicity Lesson
+      // 1st-Gen ISAC (BDC-1001) Toxicity Lesson
       ctx.fillStyle = PALETTE.mut;
       ctx.font = '700 9.5px "JetBrains Mono", monospace';
       ctx.textAlign = 'left';
-      ctx.fillText('WAVE-1 ISAC WALL (e.g., BDC-1001 HER2-TLR7/8 TERMINATED): FcγR MYELOID TOXICITY', 20, 24);
+      ctx.fillText('1ST-GEN ISAC WALL (e.g., BDC-1001 HER2-TLR7/8 TERMINATED): FcγR MYELOID TOXICITY', 20, 24);
 
       // Left: Intended TME Macrophage Activation
       drawRoundedBox(ctx, 20, 44, 355, 304, 10, PALETTE.rxSoft, PALETTE.rxMid, 1.5);
@@ -2565,7 +2565,7 @@ export function mountFrontierModalitiesStudio(container) {
       ctx.font = '500 9.5px "Inter", sans-serif';
       ctx.fillText('• Systemic TNF-α / IL-6 cytokine spikes', 576, 258);
       ctx.fillText('• High anti-drug antibodies (ADA) clear drug', 576, 278);
-      ctx.fillText('• Narrow TI forced Wave-1 clinical halts', 576, 298);
+      ctx.fillText('• Narrow TI forced 1st-Gen clinical halts', 576, 298);
     }
   }
 

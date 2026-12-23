@@ -29,6 +29,109 @@ const ARCHETYPE_BY_DRIVER_ID = {
   ntrk: 'rtk_dimer',
 };
 
+const PARALLEL_CONTEXT_BY_DRIVER_ID = {
+  tp53: {
+    active: 'STRESS CHECKPOINT (p53 / p63 / p73)',
+    parallel: 'RB1 · ATR/WEE1 · BRCA/HR · MAPK · PI3K',
+  },
+  kras: {
+    active: 'MAPK (KRAS / NRAS / HRAS)',
+    parallel: '~58 RTKs · PI3K/AKT · WNT · HIPPO · CHECKPOINTS',
+  },
+  apc: {
+    active: 'WNT DESTRUCTION COMPLEX',
+    parallel: 'MAPK · PI3K/AKT · HIPPO · TGF-β · CHECKPOINTS',
+  },
+  ctnnb1: {
+    active: 'WNT / β-CATENIN AXIS',
+    parallel: 'MAPK · PI3K/AKT · HIPPO · TGF-β · CHECKPOINTS',
+  },
+  pik3ca: {
+    active: 'PI3K–AKT–mTOR (1 OF 4 CLASS-I PI3Ks)',
+    parallel: 'MAPK · WNT · ~58 RTKs · CHECKPOINTS',
+  },
+  egfr: {
+    active: '1 OF ~58 RTKs (ERBB1–4 FAMILY)',
+    parallel: 'HER2/MET/FGFR · MAPK · PI3K/AKT · WNT · HIPPO',
+  },
+  myc: {
+    active: '1 OF ~1,600 TFs (MYC / MYCN / MYCL)',
+    parallel: 'MAPK · PI3K · WNT · RB1/TP53 · DNA REPAIR',
+  },
+  braf: {
+    active: 'RAF–MEK–ERK (ARAF / BRAF / CRAF)',
+    parallel: 'PI3K/AKT · WNT · HIPPO · ~58 RTKs · CHECKPOINTS',
+  },
+  rb1: {
+    active: 'G1/S CHECKPOINT (RB1 / p107 / p130)',
+    parallel: 'TP53/p21 · CDKN2A · ATR/WEE1 · MAPK · PI3K',
+  },
+  pten: {
+    active: 'PI3K LIPID PHOSPHATASE',
+    parallel: 'TP53 · RB1 · STK11/AMPK · WNT · DNA REPAIR',
+  },
+  brca1_2: {
+    active: 'HR DNA REPAIR (BRCA1/2 / PALB2)',
+    parallel: 'PARP/BER · NHEJ · ATM/ATR · TP53 · MAPK',
+  },
+  fgfr3: {
+    active: '1 OF ~58 RTKs (FGFR1–4 FAMILY)',
+    parallel: 'EGFR/ERBB2 · MAPK · PI3K/AKT · WNT · CHECKPOINTS',
+  },
+  erbb2: {
+    active: '1 OF ~58 RTKs (ERBB1–4 FAMILY)',
+    parallel: 'EGFR/HER3 · MAPK · PI3K/AKT · ESR1 · CHECKPOINTS',
+  },
+  alk_ros1_ret: {
+    active: '3 OF ~58 RTKs (ALK / ROS1 / RET)',
+    parallel: 'EGFR/MET · MAPK · PI3K/AKT · JAK/STAT',
+  },
+  smad4: {
+    active: 'TGF-β/BMP CO-SMAD (1 OF 8 SMADs)',
+    parallel: 'TP53 · RB1 · HIPPO · WNT · MAPK',
+  },
+  cdkn2a_mtap: {
+    active: '9p21 (p16/p14ARF + MTAP SALVAGE)',
+    parallel: 'RB1 · TP53 · PRMT5 · MAPK · PI3K',
+  },
+  stk11: {
+    active: 'LKB1–AMPK AXIS (~518 KINASES)',
+    parallel: 'mTOR · PI3K/AKT · KEAP1 · MAPK · STING',
+  },
+  keap1_nfe2l2: {
+    active: 'KEAP1–NRF2 REDOX (~600 E3 ADAPTORS)',
+    parallel: 'STK11 · FOXO · DNA REPAIR · MAPK · PI3K',
+  },
+  esr1: {
+    active: 'ERα (1 OF 48 NUCLEAR RECEPTORS)',
+    parallel: 'CDK4/6 · PI3K/AKT · HER2/RTKs · MAPK',
+  },
+  ar: {
+    active: 'AR (1 OF 48 NUCLEAR RECEPTORS)',
+    parallel: 'PI3K/PTEN · MAPK · DNA REPAIR · WNT',
+  },
+  bcr_abl: {
+    active: 'ABL1/2 (~32 NON-RECEPTOR TKs)',
+    parallel: 'JAK/STAT · RAS/MAPK · PI3K/AKT · CHECKPOINTS',
+  },
+  nf2_yap_tead: {
+    active: 'HIPPO–YAP/TAZ–TEAD1–4',
+    parallel: 'WNT · MAPK · PI3K/AKT · TGF-β · CHECKPOINTS',
+  },
+  kit_pdgfra: {
+    active: 'TYPE III RTKs (2 OF ~58 RTKs)',
+    parallel: 'MAPK · PI3K/AKT · JAK/STAT · CHECKPOINTS',
+  },
+  idh1_2: {
+    active: 'IDH1/2 (~60–70 α-KG DIOXYGENASES)',
+    parallel: 'TET2 · JmjC · TCA METABOLISM · CHECKPOINTS',
+  },
+  ntrk: {
+    active: 'TRKA/B/C (3 OF ~58 RTKs)',
+    parallel: 'EGFR/ALK/RET · MAPK · PI3K/AKT · PLCγ',
+  },
+};
+
 function resolveArchetype(driver) {
   if (driver?.id && ARCHETYPE_BY_DRIVER_ID[driver.id]) {
     return ARCHETYPE_BY_DRIVER_ID[driver.id];
@@ -52,7 +155,7 @@ function buildDrugSteps(driver) {
       detail: lead?.clinicalOutcome || 'Oncogenic signaling collapses or synthetic-lethal lethality selectively eliminates tumor clones.',
     },
     {
-      title: backup ? `Wave-2 / Resistance Counter (${backup.drugName})` : 'Durability & Safety Window',
+      title: backup ? `Next-Gen / Resistance Counter (${backup.drugName})` : 'Durability & Safety Window',
       actor: backup?.modality || 'Combination / Next-Gen',
       detail: backup?.mechanism || lead?.whySucceededOrFailed || 'Maintaining trough coverage while respecting normal-tissue target hygiene prevents relapse.',
     },
@@ -103,7 +206,7 @@ export function mountDriverMechanism(container, driver) {
 
       <div class="figure-body">
         <div class="canvas-stage" style="border:1px solid var(--hairline);">
-          <canvas data-dm="canvas" width="780" height="310" aria-label="Animated molecular mechanism for ${driver?.symbol ?? ''}"></canvas>
+          <canvas data-dm="canvas" width="780" height="338" aria-label="Animated molecular mechanism for ${driver?.symbol ?? ''}"></canvas>
         </div>
         <div class="step-timeline" data-dm="steps"></div>
       </div>
@@ -119,7 +222,7 @@ export function mountDriverMechanism(container, driver) {
   const playBtn = container.querySelector('[data-dm="play"]');
 
   const SIM_W = 780;
-  const SIM_H = 310;
+  const SIM_H = 338;
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -387,7 +490,7 @@ export function mountDriverMechanism(container, driver) {
         ctx.lineWidth = 2;
         ctx.stroke();
       } else {
-        // Wave-2 CypA + daraxonrasib tri-complex clamp!
+        // ON-state pan-RAS molecular glue (CypA + daraxonrasib tri-complex clamp)
         const cypX = 165 + p * 98;
         ctx.beginPath();
         ctx.arc(cypX, 155, 48, 0, Math.PI * 2);
@@ -533,8 +636,8 @@ export function mountDriverMechanism(container, driver) {
 
       ctx.fillStyle = '#52525B';
       ctx.font = '700 9.5px "JetBrains Mono", monospace';
-      ctx.fillText('PI3Kα (Gas) →', 292, 132);
-      ctx.fillText('← PTEN (Brake)', 292, 190);
+      ctx.fillText('PI3Kα (Kinase) →', 292, 132);
+      ctx.fillText('← PTEN (Phosphatase)', 292, 190);
 
       pill(655, 155, 164, 54, mode === 'mut' ? '#FEE2E2' : mode === 'drug' ? '#F0FDFA' : '#F3F1EB', colMode, mode === 'drug' ? `${drugShortName.toUpperCase()} OFF` : mode === 'mut' ? 'AKT → mTOR ON!' : 'AKT REGULATED', '#18181B', 9.5);
       arrow(502, 155, 568, 155, colMode, mode === 'drug');
@@ -637,6 +740,39 @@ export function mountDriverMechanism(container, driver) {
     ctx.fill();
   }
 
+  function drawParallelContextStrip() {
+    const pCtx = PARALLEL_CONTEXT_BY_DRIVER_ID[driver?.id] || {
+      active: `${driver?.symbol || 'DRIVER'} CIRCUIT`,
+      parallel: 'MAPK · PI3K/AKT · WNT · HIPPO · CHECKPOINTS',
+    };
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(14, 298, SIM_W - 28, 30, 6);
+    ctx.fillStyle = '#FAF9F6';
+    ctx.strokeStyle = '#E4E4E7';
+    ctx.lineWidth = 1.2;
+    ctx.fill();
+    ctx.stroke();
+
+    // Small glowing active-circuit dot
+    ctx.beginPath();
+    ctx.arc(28, 313, 3.8, 0, Math.PI * 2);
+    ctx.fillStyle = mode === 'wt' ? '#1D4ED8' : mode === 'mut' ? '#B91C1C' : '#0F766E';
+    ctx.fill();
+
+    ctx.textAlign = 'left';
+    ctx.font = '700 8.2px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#18181B';
+    const prefix = `ACTIVE: ${pCtx.active}`;
+    ctx.fillText(prefix, 38, 316);
+
+    const prefixW = ctx.measureText(prefix).width;
+    ctx.font = '500 8px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#52525B';
+    ctx.fillText(`  ·  PARALLEL RUNNING: ${pCtx.parallel} (~10,000 PROTEINS)`, 38 + prefixW, 316);
+    ctx.restore();
+  }
+
   function tick(ts) {
     const dt = Math.min(0.05, (ts - lastTs) / 1000);
     lastTs = ts;
@@ -657,6 +793,7 @@ export function mountDriverMechanism(container, driver) {
     ctx.fillRect(0, 0, SIM_W, SIM_H);
     drawHeaderBand();
     renderArchetype(p);
+    drawParallelContextStrip();
 
     rafId = requestAnimationFrame(tick);
   }

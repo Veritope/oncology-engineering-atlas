@@ -64,7 +64,7 @@ export function mountPathwayNetwork(container, driver) {
     id: '__root__',
     col: 0,
     label: driver?.symbol ?? 'Driver',
-    relation: driver?.roleLabel ?? 'Master Driver',
+    relation: driver?.roleLabel ?? 'Spotlight Driver Hub',
     direction: driver?.roleType === 'brake' ? 'inhibited' : 'activated',
     detail: driver?.oneLineHook ?? driver?.overview ?? '',
     therapeuticHook: null,
@@ -104,28 +104,42 @@ export function mountPathwayNetwork(container, driver) {
     }
   }
 
-  // Compute coordinates in SVG space (880 x dynamic height)
+  // Compute coordinates in SVG space (890 x dynamic height, generous side padding)
   const colCounts = [1, Math.max(1, d1.length), Math.max(1, d2.length), Math.max(1, d3.length)];
   const maxRows = Math.max(...colCounts, 3);
-  const SVG_W = 880;
-  const SVG_H = Math.max(324, maxRows * 98 + 58);
-  const colX = [82, 294, 524, 764];
-  const nodeW = [126, 174, 186, 198];
-  const nodeH = 68;
+  const SVG_W = 890;
+  const SVG_H = Math.max(348, maxRows * 104 + 62);
+  const colX = [80, 288, 518, 766];
+  const nodeW = [128, 174, 188, 200];
+  const nodeH = 74;
 
   const cols = [[rootNode], nodes.filter((n) => n.col === 1), nodes.filter((n) => n.col === 2), nodes.filter((n) => n.col === 3)];
   cols.forEach((colList, cIdx) => {
     const count = colList.length || 1;
-    const usableH = SVG_H - 62;
+    const usableH = SVG_H - 64;
     colList.forEach((n, rIdx) => {
       n.x = colX[cIdx];
-      n.y = 46 + ((rIdx + 0.5) / count) * usableH;
+      n.y = 48 + ((rIdx + 0.5) / count) * usableH;
       n.w = nodeW[cIdx];
       n.h = nodeH;
     });
   });
 
   let selectedId = d3[0]?.id ?? d2[0]?.id ?? d1[0]?.id ?? '__root__';
+  let dominoStep = null; // null (inspect single chain) | 0 | 1 | 2 | 3
+  let dominoPlaying = false;
+  let rafId = null;
+  let stepClock = 0;
+  let pulsePhase = 0;
+  let lastTs = performance.now();
+
+  // Helper: evaluate point on cubic Bezier at t in [0, 1]
+  function cubicAt(x1, y1, cx1, cy1, cx2, cy2, x2, y2, u) {
+    const m = 1 - u;
+    const x = m * m * m * x1 + 3 * m * m * u * cx1 + 3 * m * u * u * cx2 + u * u * u * x2;
+    const y = m * m * m * y1 + 3 * m * m * u * cy1 + 3 * m * u * u * cy2 + u * u * u * y2;
+    return { x, y };
+  }
 
   // Compute connected causal path (all ancestors + all descendants of selected node)
   function getHighlightedSet(targetId) {
@@ -164,20 +178,102 @@ export function mountPathwayNetwork(container, driver) {
     return { activeNodes, activeEdges };
   }
 
+  function getActiveState() {
+    if (dominoStep === null) {
+      return getHighlightedSet(selectedId);
+    }
+    const activeNodes = new Set();
+    const activeEdges = new Set();
+    for (const n of nodes) {
+      if (n.col <= dominoStep) activeNodes.add(n.id);
+    }
+    for (const e of edges) {
+      const target = nodeMap.get(e.to);
+      if (target && target.col <= dominoStep) {
+        activeEdges.add(`${e.from}->${e.to}`);
+      }
+    }
+    return { activeNodes, activeEdges };
+  }
+
+  function updatePulsePositions() {
+    const pulseLayer = container.querySelector('[data-pw-pulses]');
+    if (!pulseLayer) return;
+    const circles = pulseLayer.querySelectorAll('circle[data-edge-idx]');
+    circles.forEach((el) => {
+      const idx = Number(el.dataset.edgeIdx);
+      const e = edges[idx];
+      if (!e) return;
+      const a = nodeMap.get(e.from);
+      const b = nodeMap.get(e.to);
+      if (!a || !b) return;
+      const x1 = a.x + a.w / 2;
+      const y1 = a.y;
+      const x2 = b.x - b.w / 2;
+      const y2 = b.y;
+      const mx = (x1 + x2) / 2;
+      const u = (pulsePhase + (idx % 5) * 0.14) % 1;
+      const pt = cubicAt(x1, y1, mx, y1, mx, y2, x2, y2, u);
+      el.setAttribute('cx', pt.x.toFixed(1));
+      el.setAttribute('cy', pt.y.toFixed(1));
+    });
+  }
+
+  function startLoop() {
+    if (rafId) return;
+    lastTs = performance.now();
+    const tick = (ts) => {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      pulsePhase = (pulsePhase + dt * 0.62) % 1;
+      updatePulsePositions();
+
+      if (dominoPlaying) {
+        stepClock += dt;
+        if (stepClock >= 2.2) {
+          stepClock = 0;
+          dominoStep = dominoStep === null ? 0 : (dominoStep + 1) % 4;
+          render();
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+  }
+
+  const DOMINO_CAPTIONS = [
+    {
+      title: `Step 0 · Trigger (${driver?.symbol ?? 'Driver'})`,
+      text: `Signal originates at ${driver?.symbol ?? 'the mutated driver'} inside a cell running ~10,000 proteins in parallel.`,
+    },
+    {
+      title: 'Step 1 · 1st-Degree Direct Binding Partners',
+      text: `Immediate physical partners (${d1.map((n) => n.label).slice(0, 3).join(', ') || 'direct effectors'}) receive the altered enzymatic or binding output.`,
+    },
+    {
+      title: 'Step 2 · 2nd-Degree Signaling & Checkpoint Cascade',
+      text: `Downstream signaling relays and checkpoint nodes (${d2.map((n) => n.label).slice(0, 3).join(', ') || 'signaling hubs'}) amplify the perturbation across compartments.`,
+    },
+    {
+      title: 'Step 3 · 3rd-Degree Actionable Therapeutic Hooks',
+      text: `Metabolic, synthetic-lethal, and microenvironment vulnerabilities (${d3.map((n) => n.label).slice(0, 3).join(', ') || '3rd-order hooks'}) emerge as druggable engineering targets.`,
+    },
+  ];
+
   function render() {
-    const { activeNodes, activeEdges } = getHighlightedSet(selectedId);
+    const { activeNodes, activeEdges } = getActiveState();
     const sel = nodeMap.get(selectedId) || rootNode;
 
     const colHeaders = [
-      { x: colX[0], text: 'DRIVER GENE' },
-      { x: colX[1], text: '1ST DEGREE · DIRECT' },
-      { x: colX[2], text: '2ND DEGREE · SIGNALING' },
-      { x: colX[3], text: '3RD DEGREE · HOOKS' },
+      { x: colX[0], text: '0 · DRIVER HUB', col: 0 },
+      { x: colX[1], text: '1ST DEGREE · DIRECT', col: 1 },
+      { x: colX[2], text: '2ND DEGREE · SIGNALING', col: 2 },
+      { x: colX[3], text: '3RD DEGREE · HOOKS', col: 3 },
     ]
-      .map(
-        (h) =>
-          `<text x="${h.x}" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#71717A">${h.text}</text>`
-      )
+      .map((h) => {
+        const lit = dominoStep !== null && h.col === dominoStep;
+        return `<text x="${h.x}" y="24" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="${lit ? 700 : 600}" fill="${lit ? '#0F766E' : '#71717A'}">${h.text}</text>`;
+      })
       .join('');
 
     const edgeSvg = edges
@@ -193,49 +289,64 @@ export function mountPathwayNetwork(container, driver) {
         const key = `${e.from}->${e.to}`;
         const on = activeEdges.has(key);
         const col = on ? directionColor(e.direction) : '#D4D4D8';
-        return `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="${on ? 2.4 : 1.3}" stroke-opacity="${on ? 0.95 : 0.65}" marker-end="${on ? 'url(#arrow-on)' : 'url(#arrow-off)'}" />`;
+        return `<path d="M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}" fill="none" stroke="${col}" stroke-width="${on ? 2.6 : 1.4}" stroke-opacity="${on ? 0.95 : 0.45}" marker-end="${on ? 'url(#arrow-on)' : 'url(#arrow-off)'}" />`;
+      })
+      .join('');
+
+    const pulseSvg = edges
+      .map((e, idx) => {
+        const key = `${e.from}->${e.to}`;
+        if (!activeEdges.has(key)) return '';
+        const b = nodeMap.get(e.to);
+        // In domino step mode, animate pulses prominently on the active wave front (and all active edges in inspect mode)
+        if (dominoStep !== null && b && b.col !== dominoStep) return '';
+        const col = directionColor(e.direction);
+        return `<circle data-edge-idx="${idx}" cx="0" cy="0" r="4.8" fill="${col}" stroke="#FFFFFF" stroke-width="1.3" />`;
       })
       .join('');
 
     const nodeSvg = nodes
       .map((n) => {
         const on = activeNodes.has(n.id);
-        const isSelected = n.id === selectedId;
+        const isSelected = dominoStep === null && n.id === selectedId;
+        const isFront = dominoStep !== null && n.col === dominoStep;
         const isHook = n.col === 3 && n.therapeuticHook;
-        const fill = isSelected
-          ? isHook
-            ? '#F0FDFA'
-            : '#EFF6FF'
-          : on
-          ? '#FFFFFF'
-          : '#FAF9F6';
-        const stroke = isSelected
-          ? isHook
-            ? '#0F766E'
-            : '#1D4ED8'
-          : on
-          ? n.col === 0
-            ? '#B91C1C'
-            : '#52525B'
-          : '#E4E4E7';
-        const maxChars = n.col === 0 ? 14 : n.col === 1 ? 23 : n.col === 2 ? 25 : 26;
+        const fill =
+          isSelected || isFront
+            ? isHook
+              ? '#F0FDFA'
+              : '#EFF6FF'
+            : on
+            ? '#FFFFFF'
+            : '#FAF9F6';
+        const stroke =
+          isSelected || isFront
+            ? isHook
+              ? '#0F766E'
+              : '#1D4ED8'
+            : on
+            ? n.col === 0
+              ? '#B91C1C'
+              : '#52525B'
+            : '#E4E4E7';
+        const maxChars = n.col === 0 ? 12 : n.col === 1 ? 20 : n.col === 2 ? 22 : 24;
         const lines = wrapLines(n.label, maxChars, 4);
-        const lineH = lines.length >= 4 ? 11.4 : 12.6;
-        const fontSize = n.col === 0 ? 11.8 : lines.length >= 4 ? 9.4 : 10.2;
-        const startY = n.y - ((lines.length - 1) * lineH) / 2 + 3.5;
+        const lineH = lines.length >= 4 ? 13.0 : 14.4;
+        const fontSize = n.col === 0 ? 13.2 : lines.length >= 4 ? 10.8 : 11.8;
+        const startY = n.y - ((lines.length - 1) * lineH) / 2 + 4.0;
         const textEl = lines
           .map(
             (ln, i) =>
-              `<text x="${n.x}" y="${(startY + i * lineH).toFixed(1)}" text-anchor="middle" font-family="${n.col === 0 ? 'JetBrains Mono, monospace' : 'Inter, sans-serif'}" font-size="${fontSize}" font-weight="${isSelected || n.col === 0 ? 700 : 500}" fill="${on ? '#18181B' : '#A1A1AA'}">${ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</text>`
+              `<text x="${n.x}" y="${(startY + i * lineH).toFixed(1)}" text-anchor="middle" font-family="${n.col === 0 ? 'JetBrains Mono, monospace' : 'Inter, sans-serif'}" font-size="${fontSize}" font-weight="${isSelected || isFront || n.col === 0 ? 700 : 500}" fill="${on ? '#18181B' : '#A1A1AA'}">${ln.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</text>`
           )
           .join('');
         const hookDot = isHook
-          ? `<circle cx="${n.x + n.w / 2 - 8}" cy="${n.y - n.h / 2 + 8}" r="3.5" fill="#0F766E" />`
+          ? `<circle cx="${n.x + n.w / 2 - 9}" cy="${n.y - n.h / 2 + 9}" r="4.2" fill="#0F766E" />`
           : '';
 
         return `<g data-pw-node="${n.id}" style="cursor:pointer;">
           <title>${String(n.label || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</title>
-          <rect x="${n.x - n.w / 2}" y="${n.y - n.h / 2}" width="${n.w}" height="${n.h}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="${isSelected ? 2.2 : 1.2}" />
+          <rect x="${n.x - n.w / 2}" y="${n.y - n.h / 2}" width="${n.w}" height="${n.h}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${isSelected || isFront ? 2.4 : 1.3}" />
           ${hookDot}
           ${textEl}
         </g>`;
@@ -247,12 +358,18 @@ export function mountPathwayNetwork(container, driver) {
 
     const degLabel =
       sel.col === 0
-        ? 'Master Driver'
+        ? 'Spotlight Driver Hub (1 of ~300–500)'
         : sel.col === 1
         ? `1st Degree · ${sel.relation || 'Direct Partner'}`
         : sel.col === 2
         ? '2nd Degree · Signaling & Checkpoints'
         : '3rd Degree · Metabolic / TME / Therapeutic Localization';
+
+    const familyCtx = driver?.familyAndPathwayContext
+      ? `<div class="pathway-context-note"><strong>Whole-Cell Context:</strong> ${formatInline(driver.familyAndPathwayContext)}</div>`
+      : '';
+
+    const dominoInfo = dominoStep !== null ? DOMINO_CAPTIONS[dominoStep] : null;
 
     container.innerHTML = `
       <div class="figure-plate">
@@ -261,13 +378,25 @@ export function mountPathwayNetwork(container, driver) {
             <div class="figure-label">3-DEGREES-OF-SEPARATION NETWORK EXPLORER</div>
             <div class="figure-title">Causal Cascade &amp; Downstream Therapeutic Hooks — ${driver?.symbol ?? ''}</div>
           </div>
-          <span class="badge badge-rx">Click any node to trace causal chain</span>
+          <button type="button" class="ctrl-btn ${dominoPlaying ? 'active-rx' : ''}" data-pw-play>
+            ${dominoPlaying ? '⏸ Pause Domino' : '▶ Play Domino Effect'}
+          </button>
+        </div>
+
+        <div class="figure-controls pathway-domino-bar" role="group" aria-label="Time-unfolded cascade steps">
+          <span class="mono" style="font-size:0.68rem;text-transform:uppercase;color:var(--ink-muted);margin-right:2px;">Unfold Over Time:</span>
+          <button type="button" class="ctrl-btn ${dominoStep === null ? 'active' : ''}" data-pw-step="inspect">Inspect Node</button>
+          <button type="button" class="ctrl-btn ${dominoStep === 0 ? 'active-mut' : ''}" data-pw-step="0">0 · Driver</button>
+          <button type="button" class="ctrl-btn ${dominoStep === 1 ? 'active-wt' : ''}" data-pw-step="1">1 · Direct</button>
+          <button type="button" class="ctrl-btn ${dominoStep === 2 ? 'active-wt' : ''}" data-pw-step="2">2 · Signaling</button>
+          <button type="button" class="ctrl-btn ${dominoStep === 3 ? 'active-rx' : ''}" data-pw-step="3">3 · Hooks</button>
         </div>
 
         <div class="figure-body">
+          ${familyCtx}
           <div class="pathway-grid">
             <div class="pathway-svg-wrap">
-              <svg viewBox="0 0 ${SVG_W} ${SVG_H}" style="width:100%;min-width:680px;height:auto;display:block;" role="img" aria-label="Three degrees of separation pathway graph for ${driver?.symbol ?? ''}">
+              <svg viewBox="0 0 ${SVG_W} ${SVG_H}" style="width:100%;height:auto;display:block;" role="img" aria-label="Three degrees of separation pathway graph for ${driver?.symbol ?? ''}">
                 <defs>
                   <marker id="arrow-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                     <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#18181B" />
@@ -278,18 +407,27 @@ export function mountPathwayNetwork(container, driver) {
                 </defs>
                 ${colHeaders}
                 ${edgeSvg}
+                <g data-pw-pulses>${pulseSvg}</g>
                 ${nodeSvg}
               </svg>
             </div>
 
             <div class="pathway-inspector">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
-                <strong style="font-size:0.98rem;color:var(--ink);">${sel.label}</strong>
-                <span class="badge">${degLabel}${sel.direction ? ` · ${sel.direction}` : ''}</span>
-              </div>
-              <p style="margin:0;color:var(--ink-secondary);line-height:1.55;">${formatInline(sel.detail || 'Select a node to inspect its mechanistic role in the cascade.')}</p>
               ${
-                sel.therapeuticHook
+                dominoInfo
+                  ? `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+                       <strong style="font-size:0.98rem;color:var(--ink);">${formatInline(dominoInfo.title)}</strong>
+                       <span class="badge badge-rx">${dominoPlaying ? 'Playing Step 0 → 3' : `Step ${dominoStep} of 3`}</span>
+                     </div>
+                     <p style="margin:0;color:var(--ink-secondary);line-height:1.55;">${formatInline(dominoInfo.text)}</p>`
+                  : `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+                       <strong style="font-size:0.98rem;color:var(--ink);">${sel.label}</strong>
+                       <span class="badge">${degLabel}${sel.direction ? ` · ${sel.direction}` : ''}</span>
+                     </div>
+                     <p style="margin:0;color:var(--ink-secondary);line-height:1.55;">${formatInline(sel.detail || 'Select a node to inspect its mechanistic role in the cascade.')}</p>`
+              }
+              ${
+                dominoStep === null && sel.therapeuticHook
                   ? `<div class="pathway-hook-box"><strong>Actionable 3rd-Order Therapeutic Hook:</strong> ${formatInline(sel.therapeuticHook)}</div>`
                   : reachableHooks.length
                   ? `<div class="pathway-hook-box"><strong>Downstream Therapeutic Hook${reachableHooks.length > 1 ? 's' : ''} on This Path:</strong> ${reachableHooks.map((h) => `<span><strong>${formatInline(h.label)}:</strong> ${formatInline(h.therapeuticHook)}</span>`).join(' · ')}</div>`
@@ -300,13 +438,36 @@ export function mountPathwayNetwork(container, driver) {
         </div>
 
         <div class="figure-caption">
-          <strong>Why 3 degrees matter:</strong> When a driver protein itself lacks a druggable pocket (such as a deleted brake), tracing 1st-degree partners → 2nd-degree checkpoints → 3rd-degree metabolic or microenvironment vulnerabilities exposes druggable synthetic-lethal and localization hooks (marked with teal dots).
+          <strong>Why 3 degrees matter inside a whole cell:</strong> No driver acts in isolation—each sits among ~10,000 active proteins and parallel signaling circuits. Click <em>Play Domino Effect</em> to unfold the cascade step-by-step over time, or click any node to trace its druggable 3rd-degree hooks (marked with teal dots).
         </div>
       </div>
     `;
 
+    updatePulsePositions();
+
+    container.querySelector('[data-pw-play]')?.addEventListener('click', () => {
+      dominoPlaying = !dominoPlaying;
+      stepClock = 0;
+      if (dominoPlaying && dominoStep === null) {
+        dominoStep = 0;
+      }
+      render();
+    });
+
+    container.querySelectorAll('[data-pw-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.pwStep;
+        dominoPlaying = false;
+        stepClock = 0;
+        dominoStep = val === 'inspect' ? null : Number(val);
+        render();
+      });
+    });
+
     container.querySelectorAll('[data-pw-node]').forEach((el) => {
       el.addEventListener('click', () => {
+        dominoPlaying = false;
+        dominoStep = null;
         selectedId = el.dataset.pwNode;
         render();
       });
@@ -314,5 +475,11 @@ export function mountPathwayNetwork(container, driver) {
   }
 
   render();
-  return { destroy() {} };
+  startLoop();
+  return {
+    destroy() {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    },
+  };
 }

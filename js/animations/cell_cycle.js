@@ -460,7 +460,7 @@ export function mountSyntheticLethalityWidget(container) {
       cancerLoss: '9p21 co-deletion erased MTAP → MTA builds up 5–20×',
       healthyNote: 'Healthy bone marrow expresses MTAP, keeping MTA low so MTA-cooperative PRMT5 inhibitors cannot bind—sparing blood counts!',
       cancerAlive: 'MTAP-deleted tumors accumulate MTA, partially sensitizing PRMT5—but still survive without pharmacological blockade.',
-      cancerDead: 'MTA locks the Wave-2 drug directly onto PRMT5 ONLY inside MTAP-deleted cancer cells, collapsing RNA splicing and cell survival.',
+      cancerDead: 'MTA locks the MTA-cooperative inhibitor directly onto PRMT5 ONLY inside MTAP-deleted cancer cells, collapsing RNA splicing and cell survival.',
     },
   };
 
@@ -495,7 +495,7 @@ export function mountSyntheticLethalityWidget(container) {
         <div class="figure-controls">
           <div class="segmented">
             <button type="button" class="ctrl-btn ${pair === 'brca' ? 'active' : ''}" data-sl-pair="brca">BRCA1/2 + PARP</button>
-            <button type="button" class="ctrl-btn ${pair === 'mtap' ? 'active' : ''}" data-sl-pair="mtap">MTAP + PRMT5 (Wave-2)</button>
+            <button type="button" class="ctrl-btn ${pair === 'mtap' ? 'active' : ''}" data-sl-pair="mtap">MTAP + PRMT5 (MTA-Coop)</button>
           </div>
           <div class="segmented">
             <button type="button" class="ctrl-btn ${cellType === 'healthy' ? 'active-wt' : ''}" data-sl-cell="healthy">Healthy Cell</button>

@@ -9,7 +9,7 @@ export const FOUNDATION_CHAPTERS = [
     num: 'Ch. 1',
     shortTitle: 'Cell Cycle & Cancer Genetics',
     title: 'How Cancer Works: Cell-Cycle Checkpoints, Driver Genetics & Metastasis',
-    lead: 'Every healthy human cell divides only when growth signals clear two molecular safety gates. Cancer emerges when mutations jam growth accelerators open, erase DNA-damage brakes, and unlock tissue invasion.',
+    lead: 'A single human cell expresses ~10,000–12,000 distinct proteins simultaneously (from ~20,000 protein-coding genes), wired into dozens of parallel, redundant signaling and checkpoint circuits (MAPK/RAS, PI3K/AKT/mTOR, WNT/β-catenin, Hippo/YAP-TEAD, JAK/STAT, TGF-β/SMAD, Notch, Hedgehog, nuclear receptors, DNA repair, metabolism, and chromatin control). Cancer emerges when mutations across a subset of ~300–500 recurrently altered driver genes jam growth circuits open, disable overlapping cell-cycle and DNA-damage checkpoints, and unlock tissue invasion.',
   },
   {
     id: 'immune-escape',
@@ -94,7 +94,7 @@ export const IMMUNE_ESCAPE_TRICKS = [
     layer: 'Layer B · Cellular Shield',
     shortSummary: 'Mimics a "wound that never heals" (CCL22/TGF-β) to pull in peacekeeper Tregs.',
     plainEnglish: 'Oxygen-starved, inflamed tumors secrete chemokines (CCL22, CCL17) and TGF-β that recruit FOXP3+ regulatory T-cells (Tregs) and convert helper T-cells into Tregs. Tregs soak up local IL-2 via high-affinity CD25 (IL-2Rα) and silence nearby CD8+ killers.',
-    clinicalReality: 'Explains why native IL-2 and Wave-1 PEG-IL-2 (NKTR-214) inadvertently expanded Tregs. Countered by CCR8+ intratumoral Treg depleters and αβ-selective or tumor-caged IL-2 (STK-012, WTX-124).',
+    clinicalReality: 'Explains why native IL-2 and early hydrolysable PEG-IL-2 (NKTR-214) inadvertently expanded Tregs—prompting engineers to develop CCR8+ intratumoral Treg depleters and αβ-biased or protease-caged IL-2 (STK-012, WTX-124).',
     counterModality: 'CCR8 Treg depleters; tumor-caged or αβ-biased IL-2',
   },
   {
@@ -112,7 +112,7 @@ export const IMMUNE_ESCAPE_TRICKS = [
     layer: 'Layer A · Cell Surface',
     shortSummary: 'Turns on backup off-switches once PD-1 is blocked.',
     plainEnglish: 'Under chronic antigen exposure, exhausted T-cells upregulate parallel inhibitory receptors alongside PD-1. Blocking a single brake leaves backup brakes active.',
-    clinicalReality: 'CTLA-4 (ipilimumab) and LAG-3 (relatlimab / Opdualag) delivered proven survival gains in melanoma with added immune toxicity, whereas Wave-1 TIGIT antibodies (tiragolumab SKYSCRAPER trials) largely disappointed in Phase 3 lung cancer—illustrating why combination trials must clear strict independent-action bars.',
+    clinicalReality: 'CTLA-4 (ipilimumab) and LAG-3 (relatlimab / Opdualag) delivered proven survival gains in melanoma with added immune toxicity, whereas first-generation anti-TIGIT monoclonal antibodies (tiragolumab across the SKYSCRAPER trials) largely disappointed in Phase 3 lung cancer—illustrating why combination trials must clear strict independent-action bars.',
     counterModality: 'Dual-checkpoint blockade (PD-1 + CTLA-4 or LAG-3)',
   },
   {
@@ -121,7 +121,7 @@ export const IMMUNE_ESCAPE_TRICKS = [
     layer: 'Layer A · Cell Identity',
     shortSummary: 'Deletes the surface target or transforms into a different cell lineage (e.g., SCLC DLL3+ → POU2F3/YAP1).',
     plainEnglish: 'Even when therapies bypass MHC-I using CD19 CAR-T or DLL3 T-cell engagers (tarlatamab), surviving clones can downregulate the target antigen or transdifferentiate into a new cell identity—such as SCLC switching from ASCL1/NEUROD1 neuroendocrine states into DLL3-negative POU2F3 or YAP1 states.',
-    clinicalReality: 'Requires orthogonal multi-target regimens, cleavable bystander ADCs, or Wave-2 dual-payload ADCs (such as KH815) that eradicate heterogeneous subclones before escape.',
+    clinicalReality: 'Requires orthogonal multi-target regimens, cleavable bystander ADCs, or dual-payload ADCs (such as KH815, engineered after single-payload TOP1i cross-resistance emerged) that eradicate heterogeneous subclones before escape.',
     counterModality: 'Bystander & dual-payload ADCs; orthogonal multi-target combos',
   },
   {
@@ -148,7 +148,7 @@ export const IMMUNE_ESCAPE_TRICKS = [
     layer: 'Layer C · Chemical Warfare',
     shortSummary: 'Devours glucose and dumps lactic acid and adenosine—chemically sedating T-cells.',
     plainEnglish: 'Rapidly dividing tumor cells consume local glucose (Warburg glycolysis) and export lactic acid, lowering TME pH and starving infiltrating T-cells. Simultaneously, ectonucleotidases CD39 and CD73 convert extracellular ATP from dying cells into adenosine, which binds A2AR on T-cells and NK cells to put them to sleep.',
-    clinicalReality: 'Wave-1 CD73 and A2AR blockers delivered mixed monotherapy results in solid tumors, indicating metabolic rescue must be paired with strong T-cell priming or vascular normalization.',
+    clinicalReality: 'First-generation CD73 and A2AR antagonists delivered mixed monotherapy results in solid tumors, indicating metabolic rescue must be paired with strong T-cell priming or vascular normalization.',
     counterModality: 'CD73 / A2AR adenosine antagonists; vascular normalization',
   },
   {
@@ -157,7 +157,7 @@ export const IMMUNE_ESCAPE_TRICKS = [
     layer: 'Layer C · Innate & Signal Evasion',
     shortSummary: 'Flashes CD47 so macrophages refuse to swallow it, or mutates JAK1/2 so IFN-γ alarms bounce off.',
     plainEnglish: 'Healthy red blood cells wear CD47 as a "don’t eat me" badge for macrophages; tumors overexpress CD47 to block innate clearance. Separately, clones that mutate JAK1 or JAK2 become deaf to interferon-gamma (IFN-γ), preventing T-cell cytokines from halting tumor growth or upregulating MHC-I.',
-    clinicalReality: 'Wave-1 unmasked anti-CD47 antibodies (magrolimab) failed due to severe on-target anemia from macrophage clearance of healthy RBCs, motivating masked/RBC-sparing CD47 designs and IFN-γ-independent cytotoxic modalities.',
+    clinicalReality: 'Early unmasked anti-CD47 monoclonal antibodies (magrolimab) failed due to severe on-target anemia from macrophage clearance of healthy RBCs—teaching engineers to pivot toward masked/RBC-sparing CD47 designs and IFN-γ-independent cytotoxic modalities.',
     counterModality: 'Masked/RBC-sparing CD47 blockers; direct cytotoxic ADCs & radiopharma',
   },
 ];
@@ -220,7 +220,7 @@ export const MODALITIES_TABLE = [
     analogy: 'Guided missile delivering a membrane-permeable chemo warhead inside tumor tissue',
     compartment: 'Binds surface → Internalized → Releases intracellular warhead',
     strengths: 'High potency plus "bystander effect" killing adjacent antigen-low tumor neighbors via cleavable membrane-permeable payloads.',
-    weakness: 'Premature blood linker shedding, fatal interstitial lung disease (ILD), and TOP1i payload cross-resistance (driving Wave-2 dual-payload ADCs like KH815).',
+    weakness: 'Premature blood linker shedding, fatal interstitial lung disease (ILD), and single-payload TOP1i cross-resistance (prompting dual-payload ADCs like KH815).',
     examples: 'Trastuzumab deruxtecan (Enhertu), Ifinatamab deruxtecan (I-DXd), KH815 (dual-payload)',
   },
   {
@@ -235,12 +235,12 @@ export const MODALITIES_TABLE = [
   },
   {
     id: 'il2',
-    name: '8. Engineered Cytokines (IL-2 2.0)',
+    name: '8. Engineered Cytokines (Next-Gen IL-2)',
     size: '~4–10 nm (15–80 kDa w/ cage or fusion)',
     analogy: 'Precision liquid adrenaline tuned for tumor-infiltrating killer T-cells',
     compartment: 'Extracellular TME & T-cell surface receptors (IL-2R α/β/γ)',
     strengths: 'Amplifies the patient’s own polyclonal tumor-reactive CD8+ T-cells—including in "cold" STK11/KEAP1-mutant tumors.',
-    weakness: 'Unmodified IL-2 causes capillary leak syndrome (CLS) via endothelial αβγ receptors; Wave-1 PEG-IL-2 hydrolyzed in blood; non-α muteins starved CD25+ killers and fed blood NK sinks.',
+    weakness: 'Unmodified IL-2 causes capillary leak syndrome (CLS) via endothelial αβγ receptors; early hydrolysable PEG-IL-2 (NKTR-214) shed chains in blood, and site-specific non-α muteins (THOR-707) starved CD25+ killers while feeding blood NK sinks.',
     examples: 'STK-012 (αβ-biased, 50–61% ORR in PD-L1- / STK11 NSCLC), WTX-124 (protease-caged WT IL-2), AB248 (CD8β-targeted)',
   },
   {
@@ -291,7 +291,7 @@ export const PHYSICS_WALLS = [
     summary: 'Tumor proteases (MMP-2/9/14, matriptase, uPA, cathepsins) are hyper-active in the TME—but never strictly zero in healthy skin, gut, or blood.',
     details: [
       'A 99% attenuation mask is sufficient to tame an agonist cytokine like IL-2 (WTX-124 achieved 0% capillary leak syndrome in outpatient dosing), because 1% leakage falls below the endothelial activation threshold.',
-      'By contrast, ultra-potent CD3 T-cell engagers trigger cytolysis at picomolar concentrations: 1% mask leakage across high-copy EGFR in skin and gut still crosses the toxicity cliff (JANX008), driving Wave-2 double-masked AND-gate architectures (JANX014).',
+      'By contrast, ultra-potent CD3 T-cell engagers trigger cytolysis at picomolar concentrations: 1% mask leakage across high-copy EGFR in skin and gut still crosses the toxicity cliff (JANX008)—teaching engineers to build double-masked AND-gate TCE architectures (JANX014).',
     ],
   },
   {
@@ -300,7 +300,7 @@ export const PHYSICS_WALLS = [
     summary: 'Most oncology combinations merely give patients two independent chances to respond (Palmer-Sorger IDA) while stacking Grade 3+ adverse events.',
     details: [
       'True within-patient mechanistic synergy occurs when Drug B directly blocks Drug A’s biological escape route—such as pairing pan-RAS(ON) inhibition (daraxonrasib) with β-catenin (zolucatetide), TEAD (VT3989), or MTA-cooperative PRMT5 inhibition, or pairing a masked TCE (JANX007) with a CD28 Signal-2 co-stimulator (JANX013).',
-      'Conversely, combining overlapping mechanisms without biomarker discipline or non-overlapping toxicity ceilings repeatedly fails Phase 3 (as seen with several Wave-1 TIGIT + PD-L1 trials).',
+      'Conversely, combining overlapping mechanisms without biomarker discipline or non-overlapping toxicity ceilings repeatedly fails Phase 3 (as seen with several first-generation anti-TIGIT + anti-PD-L1 trials).',
     ],
   },
 ];
@@ -325,7 +325,7 @@ export const INDUSTRY_BATTLEFIELD = [
     lesson: 'Trial design beat molecule similarity: disciplined PD-L1 ≥50% stratification and chemo combinations prevailed over ≥5% broad enrollment with arm imbalance.',
   },
   {
-    era: 'IL-2 Wave 1 (2018–22)',
+    era: 'Hydrolysable PEG-IL-2 (2018–22)',
     drug: 'NKTR-214 (Bempegaldesleukin)',
     category: 'Cytokine',
     strategy: 'Releasable PEG chains masking IL-2Rα binding + nivolumab',
@@ -334,7 +334,7 @@ export const INDUSTRY_BATTLEFIELD = [
     lesson: 'Small single-arm Phase 1 mirages collapse in randomized Phase 3; hydrolysable PEG released native-like IL-2 in blood, boosting Tregs and CLS.',
   },
   {
-    era: 'IL-2 Wave 2 (2019–25)',
+    era: 'Site-Specific Non-α IL-2 (2019–25)',
     drug: 'THOR-707 (SAR444245)',
     category: 'Cytokine',
     strategy: 'Permanent synthetic-amino-acid non-α PEGylated IL-2',
@@ -343,16 +343,16 @@ export const INDUSTRY_BATTLEFIELD = [
     lesson: 'Eliminating IL-2Rα (CD25) binding fixed PEG leakage but starved activated CD25+ intratumoral CD8+ T-cells while feeding the peripheral NK-cell sink.',
   },
   {
-    era: 'IL-2 Wave 2 (2025–26)',
+    era: 'αβ-Biased IL-2 (2025–26)',
     drug: 'STK-012 (Synthekine)',
     category: 'Cytokine',
     strategy: 'αβ-biased IL-2 mutein (retains CD25 + β, weakens γ to spare NK cells)',
     status: 'Active Clinical',
     outcome: '50–61% ORR in PD-L1-negative and STK11/KEAP1-mutant NSCLC cohorts; advancing in Phase 2 combinations.',
-    lesson: 'Reversed Wave-1 non-α dogma: keeping CD25 selectively expands antigen-experienced intratumoral CD8+ T-cells while sparing NK cells.',
+    lesson: 'Overturned earlier non-α IL-2 dogma after NKTR-214 and THOR-707 fell short: keeping CD25 selectively expands antigen-experienced intratumoral CD8+ T-cells while weakening γ spares NK cells.',
   },
   {
-    era: 'IL-2 Wave 2 (2025–26)',
+    era: 'Caged & Cis-Targeted IL-2 (2025–26)',
     drug: 'WTX-124 (Werewolf) & AB248 (Asher)',
     category: 'Cytokine',
     strategy: 'Protease-caged WT IL-2 (WTX-124); CD8β-cis-targeted attenuated IL-2 (AB248)',
@@ -421,7 +421,7 @@ export const INDUSTRY_BATTLEFIELD = [
     strategy: 'MTA-cooperative PRMT5 inhibitors for MTAP-deleted tumors',
     status: 'Active Clinical',
     outcome: 'Robust single-agent responses across MTAP-deleted pancreatic, lung, and CNS tumors with clean bone-marrow safety.',
-    lesson: 'Wave-1 PRMT5 inhibitors caused severe cytopenias; Wave-2 drugs bind only in the presence of accumulated MTA unique to MTAP-deleted cancer cells.',
+    lesson: 'Early non-cooperative PRMT5 inhibitors caused severe bone-marrow cytopenias; learning from that toxicity ceiling, chemists engineered MTA-cooperative inhibitors that bind PRMT5 only in the presence of accumulated MTA unique to MTAP-deleted cancer cells.',
   },
   {
     era: 'Radiopharma & Schedule (2026)',
@@ -434,21 +434,21 @@ export const INDUSTRY_BATTLEFIELD = [
   },
 ];
 
-export const WAVE2_LESSONS = [
+export const NEXTGEN_LESSONS = [
   {
     num: '01',
     title: 'Single-Payload TOP1i ADCs → Dual-Payload & Non-TOP1i ADCs',
-    text: 'Because most Wave-1 ADCs share topoisomerase-I (TOP1i) warheads, resistance to one causes cross-resistance to others while leaky linkers risk lung ILD. First-in-human dual-payload ADCs (such as KH815 combining TOP1i with an RNA Pol II inhibitor) address clonal resistance simultaneously.',
+    text: 'Because most first-generation clinical ADCs share topoisomerase-I (TOP1i) warheads, resistance to one triggers cross-resistance to others while leaky linkers risk lung ILD. Learning from those limits, first-in-human dual-payload ADCs (such as KH815 pairing TOP1i with an RNA Pol II inhibitor) hit clonal resistance with two orthogonal mechanisms simultaneously.',
   },
   {
     num: '02',
     title: 'Solo Truncal Inhibitors → Mechanistic Truncal + Escape Combos',
-    text: 'With pan-RAS(ON) inhibition (daraxonrasib) now approved in pancreatic cancer, solid tumors escape via YAP/TEAD (VT3989), β-catenin (zolucatetide), and MTAP/PRMT5 pathways—making mechanistically orthogonal combinations with non-overlapping toxicity the next major frontier.',
+    text: 'With pan-RAS(ON) inhibition (daraxonrasib) now approved in pancreatic cancer, solid tumors escape via parallel YAP/TEAD (VT3989), β-catenin (zolucatetide), and MTAP/PRMT5 circuits—making mechanistically orthogonal combinations with non-overlapping toxicity the next major frontier.',
   },
   {
     num: '03',
     title: 'Single-Masked Dirty Surface Targets → Intracellular pMHC & Double-Masked AND-Gates',
-    text: 'Single-arm masking cannot salvage antigens plastered across normal skin or gut (EGFR TCEs, mesothelin CAR-T). Wave-2 immunotherapies move either inside the cell onto HLA/MHC-I (PRAME TCR-T) or enforce dual-lock protease masking paired with CD28 co-stimulation.',
+    text: 'Single-arm masking cannot salvage antigens plastered across normal skin or gut (EGFR TCEs, mesothelin CAR-T). Informed by those target-hygiene ceilings, next-generation immunotherapies move either inside the cell onto HLA/MHC-I (PRAME TCR-T) or enforce dual-lock protease masking paired with CD28 co-stimulation.',
   },
   {
     num: '04',

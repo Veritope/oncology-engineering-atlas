@@ -14,6 +14,8 @@ export const DRIVERS_18_TO_25 = [
     proteinName: "KEAP1 E3 Ligase Adaptor & NRF2 (NFE2L2) Redox Transcription Factor",
     roleType: "brake",
     roleLabel: "Missing Brake → Constitutive Redox Shield (KEAP1 Loss / NFE2L2 Gain)",
+    familyAndPathwayContext:
+      "KEAP1 (1 of ~600 human E3 ubiquitin-ligase substrate adaptors; CUL3-RING complex) & NRF2/NFE2L2 (CNC-bZIP TF family with NRF1/NRF3, among ~1,600 human TFs) · Oxidative-stress defense hub running alongside FOXO, NF-κB & DNA-repair circuits",
     subcellularLocation: "Cytoplasm (KEAP1–CUL3–RBX1) → Nucleus (NRF2–sMAF on DNA AREs)",
     molecularWeightKda: "69.7 (KEAP1) / 67.8 (NRF2)",
     oligomerState: "KEAP1 homodimer bound to CUL3–RBX1; NRF2 forms DNA-binding heterodimer with sMAF (MAFG/F/K)",
@@ -21,7 +23,7 @@ export const DRIVERS_18_TO_25 = [
     druggabilityRating: "Very Hard (Indirect / Emerging Allosteric Glues)",
     oneLineHook: "Ripping off the KEAP1 ubiquitin brake permanently locks on the NRF2 antioxidant bunker—shielding tumors from chemo, radiation, and immunotherapy while creating sneaky 3rd-degree glutamine and mTOR dependencies.",
     overview:
-      "Every healthy cell faces constant oxidative stress from oxygen metabolism and environmental toxins. KEAP1 (Kelch-like ECH-associated protein 1) is the cell's molecular redox fire-alarm and trash-tagger: under quiet conditions, a KEAP1 homodimer grabs the master antioxidant transcription factor NRF2 (encoded by NFE2L2) by two docking peptides—a high-affinity ETGE hinge and a low-affinity DLG latch—and feeds it to the CUL3–RBX1 ubiquitin ligase for immediate proteasomal destruction (half-life ~15–20 minutes). When reactive oxygen species (ROS) or electrophiles oxidize reactive cysteines on KEAP1 (especially Cys151, Cys273, and Cys288), the latch pops open, NRF2 escapes into the nucleus, and switches on hundreds of cytoprotective genes (glutathione synthesis via GCLC/GCLM, cystine uptake via SLC7A11/xCT, thioredoxin reductase TXNRD1, quinone detoxifier NQO1, and NADPH-generating pentose phosphate enzymes). Cancers hijack this emergency survival bunker permanently—either by mutating/deleting the KEAP1 brake (~15–20% of lung adenocarcinomas, often co-mutated with STK11 and KRAS) or by mutating NFE2L2's ETGE/DLG degron motifs (~15–25% of lung squamous cell carcinomas and esophageal/head-and-neck squamous cancers). The clinical result is brutal pan-resistance to platinum chemotherapy, radiotherapy, and PD-1/PD-L1 checkpoint inhibitors—yet hyper-active NRF2 also imposes steep metabolic tolls (massive glutamate export via SLC7A11, NR0B1/mTOR reliance, and NQO1 enzyme overload) that drug engineers are now exploiting.",
+      "Every healthy cell faces constant oxidative stress from oxygen metabolism and environmental toxins. KEAP1 (Kelch-like ECH-associated protein 1, one of ~600 human E3 ubiquitin-ligase substrate adaptors) serves as a primary molecular redox sensor and CUL3 adaptor: under quiet conditions, a KEAP1 homodimer grabs the principal antioxidant transcription factor NRF2 (encoded by NFE2L2) by two docking peptides—a high-affinity ETGE hinge and a low-affinity DLG latch—and feeds it to the CUL3–RBX1 ubiquitin ligase for immediate proteasomal destruction (half-life ~15–20 minutes). When reactive oxygen species (ROS) or electrophiles oxidize reactive cysteines on KEAP1 (especially Cys151, Cys273, and Cys288), the latch pops open, NRF2 escapes into the nucleus, and switches on hundreds of cytoprotective genes (glutathione synthesis via GCLC/GCLM, cystine uptake via SLC7A11/xCT, thioredoxin reductase TXNRD1, quinone detoxifier NQO1, and NADPH-generating pentose phosphate enzymes). Cancers hijack this emergency survival bunker permanently—either by mutating/deleting the KEAP1 brake (~15–20% of lung adenocarcinomas, often co-mutated with STK11 and KRAS) or by mutating NFE2L2's ETGE/DLG degron motifs (~15–25% of lung squamous cell carcinomas and esophageal/head-and-neck squamous cancers). The clinical result is brutal pan-resistance to platinum chemotherapy, radiotherapy, and PD-1/PD-L1 checkpoint inhibitors—yet hyper-active NRF2 also imposes steep metabolic tolls (massive glutamate export via SLC7A11, NR0B1/mTOR reliance, and NQO1 enzyme overload) that drug engineers are now exploiting.",
     normalLifecycle: {
       summary: "In healthy cells, KEAP1 acts as a rapid-response redox sensor that keeps NRF2 constitutively destroyed at baseline and releases it only during transient oxidative threats.",
       steps: [
@@ -331,7 +333,9 @@ export const DRIVERS_18_TO_25 = [
     symbol: "ESR1",
     proteinName: "Estrogen Receptor Alpha (ERα)",
     roleType: "gas_pedal",
-    roleLabel: "Stuck Gas Pedal (Nuclear Hormone Receptor)",
+    roleLabel: "Oncogene (Stuck Nuclear Hormone Receptor)",
+    familyAndPathwayContext:
+      "Estrogen receptor family (ERα/ESR1, ERβ/ESR2 — 2 of 48 human nuclear receptors among ~1,600 TFs) · Ligand-activated steroid transcription factor coordinating breast/uterine programs alongside parallel PI3K/AKT, CDK4/6 & HER2/RTK pathways",
     subcellularLocation: "Nucleus (ligand-gated DNA transcription factor; minor membrane pool)",
     molecularWeightKda: 66.2,
     oligomerState: "Homodimer (ERα:ERα) bound to palindromic Estrogen Response Elements (EREs) + SRC/p300 coactivators",
@@ -652,7 +656,9 @@ export const DRIVERS_18_TO_25 = [
     symbol: "AR",
     proteinName: "Androgen Receptor (NR3C4)",
     roleType: "gas_pedal",
-    roleLabel: "Stuck Gas Pedal (Nuclear Steroid Receptor)",
+    roleLabel: "Oncogene (Stuck Nuclear Steroid Receptor)",
+    familyAndPathwayContext:
+      "Androgen receptor (AR — 1 of 48 human nuclear hormone receptors alongside ER, PR, GR & MR, among ~1,600 TFs) · Lineage-survival steroid transcription factor running alongside parallel PI3K/PTEN, MAPK & DNA-repair circuits in prostate epithelium",
     subcellularLocation: "Cytoplasm (HSP90-chaperoned) → Nucleus (DHT-activated homodimer on DNA AREs)",
     molecularWeightKda: 99.2,
     oligomerState: "Homodimer (head-to-head N/C-terminal interaction) bound to Androgen Response Elements",
@@ -660,7 +666,7 @@ export const DRIVERS_18_TO_25 = [
     druggabilityRating: "High (LBD Drugged; BBB-Excluded Antagonists, PROTACs & PSMA Radiopharma Bypass Resistance)",
     oneLineHook: "Over 95% of prostate cancers remain addicted to AR even after castration—evolving gene amplification, promiscuous steroid-pocket mutations, and the ligandless AR-V7 splice variant that forces drug engineers beyond the pocket to PROTACs and PSMA radioligands.",
     overview:
-      "The androgen receptor (AR) is the master lineage-survival engine of the prostate gland and drives >95% of human prostate cancers. Unlike typical oncogenes that mutate at initiation, prostate cancer begins addicted to wild-type AR activated by dihydrotestosterone (DHT). Chemical castration (ADT) starves tumors of testicular testosterone, producing dramatic initial regressions—yet almost all metastatic tumors inevitably return as 'castration-resistant prostate cancer' (mCRPC). Crucially, mCRPC is almost never AR-independent at first: instead, tumors obsessively reactivate AR under near-zero androgen levels via four classic Darwinian escapes: (1) massive AR gene and upstream enhancer amplification (~50–60% of mCRPC), making cells hypersensitive to trace adrenal/intratumoral androgens; (2) ligand-binding domain (LBD) point mutations (T878A, H875Y, L702H, F877L) that turn progesterone, cortisol, prednisone, or even antagonist drugs into AR agonists; (3) the C-terminally truncated AR-V7 splice variant, which completely deletes the drug-binding LBD while keeping the DNA-binding and N-terminal activation domains permanently ON; and (4) glucocorticoid receptor (GR) substitution or neuroendocrine (NEPC) lineage transformation. Modern prostate oncology showcases four masterclasses in drug engineering: CYP17A1 synthesis blockade (abiraterone), blood-brain barrier exclusion chemistry (darolutamide avoiding enzalutamide's GABA-A seizure/fatigue wall), pan-mutant oral PROTAC degraders (luxdegalutamide / ARV-766), and orthogonal surface radioligands targeting AR-regulated PSMA (Pluvicto Lu-177 and next-gen Ac-225 alpha-emitting antibodies).",
+      "The androgen receptor (AR, one of 48 human nuclear hormone receptors) is the principal lineage-survival transcription factor of the prostate gland and drives >95% of human prostate cancers. Unlike typical oncogenes that mutate at initiation, prostate cancer begins addicted to wild-type AR activated by dihydrotestosterone (DHT). Chemical castration (ADT) starves tumors of testicular testosterone, producing dramatic initial regressions—yet almost all metastatic tumors inevitably return as 'castration-resistant prostate cancer' (mCRPC). Crucially, mCRPC is almost never AR-independent at first: instead, tumors obsessively reactivate AR under near-zero androgen levels via four classic Darwinian escapes: (1) massive AR gene and upstream enhancer amplification (~50–60% of mCRPC), making cells hypersensitive to trace adrenal/intratumoral androgens; (2) ligand-binding domain (LBD) point mutations (T878A, H875Y, L702H, F877L) that turn progesterone, cortisol, prednisone, or even antagonist drugs into AR agonists; (3) the C-terminally truncated AR-V7 splice variant, which completely deletes the drug-binding LBD while keeping the DNA-binding and N-terminal activation domains permanently ON; and (4) glucocorticoid receptor (GR) substitution or neuroendocrine (NEPC) lineage transformation. Modern prostate oncology showcases four masterclasses in drug engineering: CYP17A1 synthesis blockade (abiraterone), blood-brain barrier exclusion chemistry (darolutamide avoiding enzalutamide's GABA-A seizure/fatigue wall), pan-mutant oral PROTAC degraders (luxdegalutamide / ARV-766), and orthogonal surface radioligands targeting AR-regulated PSMA (Pluvicto Lu-177 and next-gen Ac-225 alpha-emitting antibodies).",
     normalLifecycle: {
       summary: "In healthy prostate epithelium, cytoplasmic AR waits silently in an HSP90 chaperone complex until 5α-dihydrotestosterone (DHT) triggers nuclear translocation, dimerization, and differentiation/secretory gene expression.",
       steps: [
@@ -961,7 +967,9 @@ export const DRIVERS_18_TO_25 = [
     symbol: "BCR-ABL",
     proteinName: "BCR-ABL1 Chimeric Non-Receptor Tyrosine Kinase (p210 / p190)",
     roleType: "gas_pedal",
-    roleLabel: "Stuck Gas Pedal (Chromosomal Translocation Fusion Kinase)",
+    roleLabel: "Oncogene (Chromosomal Translocation Fusion Kinase)",
+    familyAndPathwayContext:
+      "ABL non-receptor tyrosine kinase family (ABL1, ABL2/ARG — 2 of ~32 human non-receptor TKs and ~518 total kinases) · Translocation-activated fusion kinase driving STAT5, RAS/MAPK & PI3K/AKT in hematopoietic progenitors",
     subcellularLocation: "Cytoplasm (retains BCR coiled-coil oligomerization; loses ABL1 nuclear shuttling control)",
     molecularWeightKda: "210.0 (p210 CML fusion; WT ABL1 122.9 / BCR 142.8)",
     oligomerState: "Constitutive homotetramer driven by BCR N-terminal coiled-coil domain",
@@ -1214,7 +1222,9 @@ export const DRIVERS_18_TO_25 = [
     symbol: "NF2/YAP/TEAD",
     proteinName: "Merlin (NF2) Tumor Suppressor & YAP1/TAZ–TEAD1–4 Transcriptional Switch",
     roleType: "brake_to_gas",
-    roleLabel: "Missing Brake → Transcriptional Gas Pedal (NF2 Loss → YAP1/TEAD)",
+    roleLabel: "Missing Hippo Brake → Transcriptional Activation (NF2 Loss → YAP1/TEAD)",
+    familyAndPathwayContext:
+      "Hippo mechanosensing & organ-size pathway (NF2/Merlin scaffold → MST1/2 → LATS1/2 kinases restraining 2 paralogous co-activators YAP1/TAZ & 4 TEAD1–4 TFs) · Parallel growth-restraint network alongside WNT, MAPK, PI3K/AKT & RB1/TP53",
     subcellularLocation: "Cell Cortex (NF2/Merlin) → Cytoplasm (LATS1/2–14-3-3) → Nucleus (YAP1/TAZ–TEAD1–4)",
     molecularWeightKda: "69.7 (NF2) / 54.5 (YAP1) / 47.9 (TEAD1)",
     oligomerState: "Monomeric TEAD1–4 bound 1:1 to intrinsically disordered YAP1 or TAZ on enhancer DNA",
@@ -1412,7 +1422,7 @@ export const DRIVERS_18_TO_25 = [
           parentIds: ["dtp_dormancy"],
           direction: "up",
           therapeuticHook: "Pairing TEAD inhibitors (VT3989 or IAG933) with osimertinib (EGFR) or pan-RAS(ON) daraxonrasib prevents YAP-driven BMF repression—converting cytostatic persisters into deep apoptotic remissions.",
-          detail: "Major Wave-2 combination arena emerging in 2026 now that RAS(ON) inhibitors are FDA-approved."
+          detail: "Major next-generation combination arena emerging in 2026 now that RAS(ON) inhibitors are FDA-approved."
         }
       ]
     },
@@ -1483,7 +1493,7 @@ export const DRIVERS_18_TO_25 = [
         status: "Active Clinical",
         mechanism: "Dual vertical/escape blockade: primary RTK/RAS inhibitor shuts down MAPK proliferation while TEAD inhibitor abolishes YAP/SLUG-mediated drug-tolerant persister (DTP) survival.",
         clinicalOutcome: "Active clinical expansion arms (NCT04665206 / NCT04857372) following landmark preclinical proof that YAP/TEAD blockade eradicates osimertinib and KRAS-inhibitor persisters (Kurppa et al., Cancer Cell 2020; Chapeau et al., Nat Cancer 2024).",
-        whySucceededOrFailed: "Directly attacks the biggest Wave-1 wall in EGFR and KRAS oncology—non-genetic drug-tolerant dormancy—requiring careful monitoring of overlapping GI/fatigue/renal toxicity.",
+        whySucceededOrFailed: "Directly attacks the biggest first-generation targeted-therapy wall in EGFR and KRAS oncology—non-genetic drug-tolerant dormancy—requiring careful monitoring of overlapping GI/fatigue/renal toxicity.",
         sideEffects: "Combined profiles of partner TKIs (rash, diarrhea) plus monitored UACR/proteinuria and fatigue.",
         refs: ["PMID:31935369", "PMID:38565920", "NCT04665206"]
       }
@@ -1507,7 +1517,9 @@ export const DRIVERS_18_TO_25 = [
     symbol: "KIT/PDGFRA",
     proteinName: "Mast/Stem Cell Growth Factor Receptor (KIT / CD117) & PDGFRα",
     roleType: "gas_pedal",
-    roleLabel: "Stuck Gas Pedal (Type III Receptor Tyrosine Kinases)",
+    roleLabel: "Oncogene (Stuck Type III Receptor Tyrosine Kinases)",
+    familyAndPathwayContext:
+      "Type III receptor tyrosine kinase family (KIT, PDGFRA, PDGFRB, CSF1R, FLT3 — 5 of ~58 human RTKs) · Lineage-specific surface kinases feeding MAPK, PI3K/AKT & STAT circuits alongside ~53 other human RTKs",
     subcellularLocation: "Plasma Membrane (Transmembrane RTK; mutant forms also signal actively from Golgi/ER)",
     molecularWeightKda: "109.9 (KIT) / 122.7 (PDGFRA)",
     oligomerState: "Ligand-induced (or mutationally forced) transmembrane homodimer",
@@ -1572,7 +1584,7 @@ export const DRIVERS_18_TO_25 = [
       steps: [
         {
           title: "1. Ligand-Independent Signaling (Including Intracellular Golgi Pool)",
-          actor: "Mutant KIT / PDGFRA + ETV1 Master TF",
+          actor: "Mutant KIT / PDGFRA + ETV1 Lineage TF",
           detail: "Mutant KIT signals relentlessly from both the plasma membrane and ER/Golgi compartments, activating ERK to stabilize ETV1—the lineage-specific transcription factor defining GIST identity."
         },
         {
@@ -1636,7 +1648,7 @@ export const DRIVERS_18_TO_25 = [
         {
           id: "kit_mapk_etv1",
           label: "RAS–RAF–MEK–ERK → ETV1",
-          relation: "Direct SHC/GRB2 recruitment stabilizing the lineage master TF ETV1",
+          relation: "Direct SHC/GRB2 recruitment stabilizing the ICC lineage TF ETV1",
           direction: "up",
           detail: "ERK phosphorylates and protects ETV1 from COP1 ubiquitin degradation—forming a positive feedback loop where ETV1 directly transcribes more KIT!"
         },
@@ -1771,7 +1783,7 @@ export const DRIVERS_18_TO_25 = [
         status: "FDA Approved",
         mechanism: "Selective, minimally brain-penetrant Type-I KIT inhibitor potently targeting exon 17/18 activation-loop mutants (D816V/N822K) paired with sunitinib (covering exon 13/14 V654A/T670I).",
         clinicalOutcome: "**FDA approved November 2026** as new 2L therapy for imatinib-resistant/intolerant GIST based on Phase 3 PEAK (NCT05208047): cut progression/death risk in half (**mPFS 16.5 vs 9.2 months, HR 0.50; ORR 46% vs 26%**; estimated mean treatment duration 21.4 mo)!",
-        whySucceededOrFailed: "Textbook Wave-2 translational engineering: combining minimal CNS penetration (eliminating avapritinib's cognitive/ICH wall) with mechanistically complementary exon-13/14 + exon-17/18 coverage finally crushed polyclonal 2L GIST resistance.",
+        whySucceededOrFailed: "Textbook next-generation translational engineering: combining minimal CNS penetration (eliminating avapritinib's cognitive/ICH wall) with mechanistically complementary exon-13/14 + exon-17/18 coverage finally crushed polyclonal 2L GIST resistance.",
         sideEffects: "Manageable sunitinib-like profile plus reversible hair color changes and mild transaminase elevations; **minimal CNS cognitive toxicity or intracranial hemorrhage** thanks to low BBB penetration.",
         refs: ["NCT05208047", "PMID:42690334"]
       },
@@ -1809,6 +1821,8 @@ export const DRIVERS_18_TO_25 = [
     proteinName: "Isocitrate Dehydrogenase 1 (Cytosolic) & 2 (Mitochondrial)",
     roleType: "neo_enzyme",
     roleLabel: "Neo-Enzyme (Oncometabolite 2-HG Factory)",
+    familyAndPathwayContext:
+      "Isocitrate dehydrogenase family (cytosolic IDH1 & mitochondrial IDH2 — 2 of 3 human IDH isoforms alongside NAD+-dependent IDH3) · TCA/NADPH metabolic enzymes supplying α-KG to ~60–70 dioxygenases (TET1–3, JmjC demethylases, PHDs)",
     subcellularLocation: "Cytoplasm & Peroxisomes (IDH1) / Mitochondrial Matrix (IDH2)",
     molecularWeightKda: "46.7 (IDH1) / 50.9 (IDH2)",
     oligomerState: "Homodimer (mutants function as WT:Mutant heterodimer feeding α-KG directly into mutant active site)",
@@ -1889,7 +1903,7 @@ export const DRIVERS_18_TO_25 = [
     },
     structuralChallenge: {
       shapeAnalogy: "Trying to block an enzyme whose active site handles a tiny 5-carbon sugar (α-KG) identical in healthy cells—solved by wedging a molecular doorstop into a mutant-exposed allosteric tunnel right between the two halves of the dimer.",
-      pocketDetails: "Blocking the catalytic active site of mutant IDH1/2 directly would risk cross-inhibiting wild-type IDH1/2 across normal mitochondria and cytoplasm. Structural biologists uncovered a remarkable conformational gift: mutant IDH1/2 spends far more time in an open, Mg2+-free conformation that opens a deep **allosteric pocket right along the homodimer interface**! Small molecules like ivosidenib (mIDH1), enasidenib (mIDH2), and vorasidenib (dual mIDH1/2) bind that allosteric dimer-interface pocket, locking the mutant enzyme into an open, catalytically dead conformation that cannot bind Mg2+ or produce 2-HG—while sparing wild-type IDH1/2 cleanly! The decisive Wave-2 medicinal-chemistry hurdle was **blood-brain barrier penetration**: 1st-gen ivosidenib barely enters intact brain parenchyma (fine for blood AML and liver cholangiocarcinoma, weak for low-grade glioma). Servier/Agios explicitly engineered **vorasidenib (AG-881)** with optimal brain-to-plasma exposure (~1.3:1 in preclinical models, >90% intratumoral 2-HG suppression in surgical glioma trials) to unlock the brain!",
+      pocketDetails: "Blocking the catalytic active site of mutant IDH1/2 directly would risk cross-inhibiting wild-type IDH1/2 across normal mitochondria and cytoplasm. Structural biologists uncovered a remarkable conformational gift: mutant IDH1/2 spends far more time in an open, Mg2+-free conformation that opens a deep **allosteric pocket right along the homodimer interface**! Small molecules like ivosidenib (mIDH1), enasidenib (mIDH2), and vorasidenib (dual mIDH1/2) bind that allosteric dimer-interface pocket, locking the mutant enzyme into an open, catalytically dead conformation that cannot bind Mg2+ or produce 2-HG—while sparing wild-type IDH1/2 cleanly! The decisive next-generation medicinal-chemistry hurdle was **blood-brain barrier penetration**: 1st-gen ivosidenib barely enters intact brain parenchyma (fine for blood AML and liver cholangiocarcinoma, weak for low-grade glioma). Servier/Agios explicitly engineered **vorasidenib (AG-881)** with optimal brain-to-plasma exposure (~1.3:1 in preclinical models, >90% intratumoral 2-HG suppression in surgical glioma trials) to unlock the brain!",
       defaultStructureKey: "idh1_ivosidenib",
       additionalStructureKeys: []
     },
@@ -2067,7 +2081,9 @@ export const DRIVERS_18_TO_25 = [
     symbol: "NTRK",
     proteinName: "Tropomyosin Receptor Kinases A, B & C (TRKA / TRKB / TRKC Fusions)",
     roleType: "gas_pedal",
-    roleLabel: "Stuck Gas Pedal (Tissue-Agnostic Fusion Receptor Tyrosine Kinases)",
+    roleLabel: "Oncogene (Tissue-Agnostic Fusion Receptor Tyrosine Kinases)",
+    familyAndPathwayContext:
+      "Neurotrophin receptor tyrosine kinase family (TRKA/NTRK1, TRKB/NTRK2, TRKC/NTRK3 — 3 of ~58 human RTKs) · Neural-survival surface kinases that drive MAPK, PI3K/AKT & PLCγ across diverse tissues when fused",
     subcellularLocation: "Cytoplasm / Membrane (Chimeric Fusion Kinases)",
     molecularWeightKda: "87.5 (TRKA) / 92.0 (TRKB) / 94.4 (TRKC)",
     oligomerState: "Constitutive homodimer/oligomer forced by N-terminal fusion partner (ETV6, TPM3, LMNA)",

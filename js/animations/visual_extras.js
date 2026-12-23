@@ -66,9 +66,16 @@ const DRIVER_SLUG_MAP = {
   'BRCA1/2': 'brca1_2',
   FGFR3: 'fgfr3',
   ERBB2: 'erbb2',
+  'ERBB2/HER2': 'erbb2',
+  'ALK/ROS1/RET': 'alk_ros1_ret',
   SMAD4: 'smad4',
   'CDKN2A+MTAP': 'cdkn2a_mtap',
+  CDKN2A: 'cdkn2a_mtap',
+  MTAP: 'cdkn2a_mtap',
   STK11: 'stk11',
+  'KEAP1/NFE2L2': 'keap1_nfe2l2',
+  ESR1: 'esr1',
+  AR: 'ar',
   'BCR-ABL': 'bcr_abl',
   'NF2/YAP/TEAD': 'nf2_yap_tead',
   'KIT/PDGFRA': 'kit_pdgfra',
@@ -77,11 +84,225 @@ const DRIVER_SLUG_MAP = {
 };
 
 // ============================================================================
-// 1. Ch. 1 Beat 1: Tumor Types, Truncal vs. Branch Evolution & Metastasis
+// 1. Ch. 1 Beat 1: Whole-Cell Multi-Pathway Ecosystem & Tumor Lineages / Metastasis
 // ============================================================================
 
+const WHOLE_CELL_CIRCUITS = [
+  {
+    id: 'rtks',
+    short: '~58 Surface RTKs',
+    label: 'Surface Receptor Tyrosine Kinases (~58 RTKs)',
+    compartment: 'Plasma Membrane',
+    familyScale: '58 human RTKs across 20 subfamilies (+ ~800 GPCRs)',
+    color: '#1D4ED8',
+    fill: '#EFF6FF',
+    x: 340,
+    y: 44,
+    w: 274,
+    h: 42,
+    line1: '~58 SURFACE RTKs (20 FAMILIES)',
+    line2: 'EGFR · HER2 · FGFR3 · ALK · KIT · NTRK',
+    flowTo: [148, 126],
+    desc: 'Every human cell studs its outer membrane with dozens of distinct receptor tyrosine kinases (RTKs) and ~800 GPCRs listening simultaneously for tissue-specific growth cues. EGFR, HER2, FGFR3, ALK/ROS1/RET, KIT/PDGFRA, and NTRK are prominent clinical hubs—never a lone receptor.',
+    crosstalk: 'When a drug blocks one RTK (for example EGFR), tumor cells frequently amplify a parallel neighbor (MET or HER2) to re-ignite the same downstream cascades.',
+    drivers: ['EGFR', 'ERBB2/HER2', 'FGFR3', 'ALK/ROS1/RET', 'KIT/PDGFRA', 'NTRK'],
+  },
+  {
+    id: 'mapk',
+    short: 'MAPK (KRAS/BRAF)',
+    label: 'RAS–RAF–MEK–ERK (MAPK) Signaling Relay',
+    compartment: 'Inner Membrane → Cytosol',
+    familyScale: '3 RAS paralogs (KRAS/NRAS/HRAS) among ~150 small GTPases + 3 RAFs',
+    color: '#B91C1C',
+    fill: '#FEF2F2',
+    x: 140,
+    y: 126,
+    w: 158,
+    h: 46,
+    line1: 'MAPK RELAY',
+    line2: 'KRAS · NRAS · BRAF',
+    flowTo: [262, 232],
+    desc: 'One of several parallel growth-relay modules tethered beneath the membrane. KRAS works alongside cousins NRAS and HRAS and three RAF kinases (ARAF/BRAF/CRAF) to translate receptor signals into controlled ERK bursts.',
+    crosstalk: 'KRAS directly cross-activates PI3Kα (p110α), and inhibiting BRAF in colorectal cancer releases negative feedback on EGFR—forcing combination therapy.',
+    drivers: ['KRAS', 'BRAF', 'BCR-ABL'],
+  },
+  {
+    id: 'pi3k',
+    short: 'PI3K–AKT–mTOR',
+    label: 'PI3K–AKT–mTOR Nutrient & Survival Axis',
+    compartment: 'Inner Membrane → Cytosol',
+    familyScale: '4 Class-I PI3K catalytic isoforms (p110α/β/γ/δ) opposed by PTEN',
+    color: '#DC2626',
+    fill: '#FEF2F2',
+    x: 318,
+    y: 126,
+    w: 158,
+    h: 46,
+    line1: 'PI3K–AKT–mTOR',
+    line2: 'PIK3CA · PTEN · AKT',
+    flowTo: [338, 224],
+    desc: 'Runs in parallel to MAPK, converting membrane lipid PIP2 into PIP3 to coordinate insulin sensing, protein synthesis, and survival. PTEN constantly removes that phosphate to restrain AKT.',
+    crosstalk: 'Blocking PI3Kα triggers systemic insulin spikes (via liver/muscle feedback) that re-stimulate tumor insulin receptors—a classic whole-body feedback loop.',
+    drivers: ['PIK3CA', 'PTEN'],
+  },
+  {
+    id: 'wnt',
+    short: 'WNT / β-Catenin',
+    label: 'WNT / APC / β-Catenin Stem-Cell Circuit',
+    compartment: 'Cytosol → Nucleus',
+    familyScale: '19 WNT ligands · 10 Frizzled receptors · APC/AXIN/GSK3β complex',
+    color: '#B45309',
+    fill: '#FFFBEB',
+    x: 492,
+    y: 126,
+    w: 148,
+    h: 46,
+    line1: 'WNT / β-CATENIN',
+    line2: 'APC · CTNNB1',
+    flowTo: [414, 232],
+    desc: 'Controls epithelial stem-cell renewal (especially in colonic crypts) independently of MAPK. In healthy cells, the multi-protein APC–Axin–GSK3β destruction complex tags excess β-catenin for proteasomal disposal.',
+    crosstalk: 'Constitutive WNT signaling cooperates with KRAS and TP53 loss in colorectal cancer and actively excludes dendritic cells from the tumor microenvironment.',
+    drivers: ['APC', 'CTNNB1'],
+  },
+  {
+    id: 'hippo',
+    short: 'Hippo (NF2/YAP)',
+    label: 'Hippo Organ-Size & Mechanosensing Pathway',
+    compartment: 'Membrane Cortex → Nucleus',
+    familyScale: 'NF2/Merlin · MST1/2 · LATS1/2 · 2 co-activators (YAP/TAZ) · 4 TEADs',
+    color: '#7C3AED',
+    fill: '#F5F3FF',
+    x: 576,
+    y: 204,
+    w: 142,
+    h: 44,
+    line1: 'HIPPO / CORTEX',
+    line2: 'NF2 · YAP · TEAD1–4',
+    flowTo: [478, 250],
+    desc: 'Senses cell crowding and tissue stiffness to halt organ overgrowth. When NF2 or LATS1/2 fail, YAP/TAZ enter the nucleus and pair with TEAD1–4 to drive survival and plasticity.',
+    crosstalk: 'YAP/TEAD activation is a major bypass escape route when tumors are treated with KRAS or EGFR inhibitors.',
+    drivers: ['NF2/YAP/TEAD'],
+  },
+  {
+    id: 'tgfb',
+    short: 'TGF-β (SMAD4)',
+    label: 'TGF-β / BMP Cytostatic & Stroma Circuit',
+    compartment: 'Surface → Nucleus',
+    familyScale: '33 TGF-β/BMP ligands · 8 human SMAD proteins (SMAD4 is the shared Co-SMAD)',
+    color: '#0F766E',
+    fill: '#F0FDFA',
+    x: 576,
+    y: 282,
+    w: 142,
+    h: 44,
+    line1: 'TGF-β ARREST',
+    line2: 'TGFβR · SMAD4',
+    flowTo: [478, 286],
+    desc: 'In healthy epithelia, TGF-β signals through SMAD2/3 paired with shared partner SMAD4 to enforce growth arrest. Losing SMAD4 disables that cytostatic arm while leaving tumor-secreted TGF-β free to stiffen stroma and suppress T-cells.',
+    crosstalk: 'Late-stage pancreatic and colorectal tumors pair SMAD4 loss with KRAS activation to turn stromal TGF-β into an immune shield.',
+    drivers: ['SMAD4'],
+  },
+  {
+    id: 'nuclear_rec',
+    short: 'Nuclear Receptors',
+    label: 'Nuclear Hormone Receptors (ESR1 & AR)',
+    compartment: 'Cytosol → Nucleus',
+    familyScale: '48 human nuclear hormone receptors (ERα/β, AR, GR, PR, etc.)',
+    color: '#4338CA',
+    fill: '#EEF2FF',
+    x: 102,
+    y: 206,
+    w: 144,
+    h: 44,
+    line1: 'NUCLEAR RECEPTORS',
+    line2: 'ESR1 (ERα) · AR',
+    flowTo: [204, 248],
+    desc: 'Lipid-soluble hormones (estrogen, dihydrotestosterone) slip straight across the cell membrane to bind ligand-activated transcription factors inside breast, uterine, and prostate cells.',
+    crosstalk: 'ER+ breast cancers routinely wire ESR1 in parallel with CDK4/6 and PI3K/AKT—explaining why endocrine + CDK4/6 or PI3K combinations outperform single agents.',
+    drivers: ['ESR1', 'AR'],
+  },
+  {
+    id: 'metabolism',
+    short: 'Metabolism & Redox',
+    label: 'Energy Sensing, Redox Defense & Salvage Metabolism',
+    compartment: 'Cytosol & Mitochondria',
+    familyScale: '~518 kinases (STK11/AMPK) · ~600 E3 adaptors (KEAP1) · ~2,000 metabolic enzymes',
+    color: '#0369A1',
+    fill: '#F0F9FF',
+    x: 102,
+    y: 284,
+    w: 144,
+    h: 48,
+    line1: 'METABOLISM & REDOX',
+    line2: 'STK11 · KEAP1 · IDH · MTAP',
+    flowTo: [204, 294],
+    desc: 'Thousands of metabolic and stress enzymes balance ATP (STK11/LKB1→AMPK), reactive oxygen detoxification (KEAP1–NRF2), epigenetics-linked TCA metabolites (IDH1/2), and adenine salvage (MTAP).',
+    crosstalk: 'STK11 or KEAP1 co-mutations rewire metabolism and STING/antioxidant defenses, driving resistance to PD-1 immunotherapy in KRAS-mutant lung cancer.',
+    drivers: ['STK11', 'KEAP1/NFE2L2', 'IDH1/2', 'MTAP'],
+  },
+  {
+    id: 'checkpoints',
+    short: 'Checkpoints (TP53/RB1)',
+    label: 'Cell-Cycle & Oncogenic-Stress Checkpoints',
+    compartment: 'Nucleus (Chromatin)',
+    familyScale: 'Dozens of redundant gates: p53/p63/p73 · RB1/p107/p130 · INK4 (p16) · CIP/KIP (p21/p27)',
+    color: '#B45309',
+    fill: '#FFFBEB',
+    x: 274,
+    y: 242,
+    w: 144,
+    h: 46,
+    line1: 'CELL-CYCLE GATES',
+    line2: 'TP53 · RB1 · CDKN2A',
+    flowTo: null,
+    desc: 'Multiple layered checkpoint hubs—not a single lone brake—police DNA replication and mitosis. p53–p21 and RB1–p16 guard the G1/S gate, while ATR–CHK1–WEE1 guard G2/M.',
+    crosstalk: 'When TP53 is lost, tumor cells survive by leaning heavily on the parallel G2/M (ATR/CHK1/WEE1) checkpoint—creating a druggable vulnerability.',
+    drivers: ['TP53', 'RB1', 'CDKN2A'],
+  },
+  {
+    id: 'dna_repair',
+    short: 'DNA Repair (BRCA1/2)',
+    label: 'Homologous Recombination & Backup DNA Repair',
+    compartment: 'Nucleus (Chromatin)',
+    familyScale: '>450 DNA-damage-response proteins across HR, NHEJ, BER, MMR & NER',
+    color: '#0F766E',
+    fill: '#F0FDFA',
+    x: 416,
+    y: 242,
+    w: 126,
+    h: 46,
+    line1: 'DNA REPAIR',
+    line2: 'BRCA1/2 · PARP1/2',
+    flowTo: null,
+    desc: 'Human cells run overlapping DNA repair crews simultaneously: error-free homologous recombination (BRCA1/2, PALB2, RAD51) alongside single-strand break repair (PARP1/2) and non-homologous end joining.',
+    crosstalk: 'Losing BRCA1/2 forces tumors onto PARP1-dependent backup repair—the clinical foundation of synthetic lethality.',
+    drivers: ['BRCA1/2'],
+  },
+  {
+    id: 'transcription',
+    short: 'Transcription (MYC)',
+    label: 'Transcriptional Amplifiers & Chromatin Regulators',
+    compartment: 'Nucleus (DNA)',
+    familyScale: '~1,600 human transcription factors (MYC/MYCN/MYCL + MAX/MXD network)',
+    color: '#991B1B',
+    fill: '#FEF2F2',
+    x: 344,
+    y: 306,
+    w: 198,
+    h: 42,
+    line1: 'TRANSCRIPTION (~1,600 TFs)',
+    line2: 'MYC : MAX · Chromatin Control',
+    flowTo: null,
+    desc: 'Roughly 1,600 transcription factors read chromatin simultaneously. MYC (with paralogs MYCN and MYCL) acts as a transcriptional pause-release amplifier downstream of MAPK, WNT, and RTK convergence.',
+    crosstalk: 'Because MAPK, WNT, and PI3K all converge on MYC stability and transcription, MYC amplification frequently mediates cross-resistance to upstream kinase inhibitors.',
+    drivers: ['MYC'],
+  },
+];
+
 export function mountTumorTypesVisual(container) {
-  let activeTab = 'lineages'; // 'lineages' | 'tree' | 'metastasis'
+  let activeTab = 'whole_cell'; // 'whole_cell' | 'tumor_types'
+  let selectedCircuitId = 'mapk';
+  let tumorSubTab = 'lineages'; // 'lineages' | 'tree' | 'metastasis'
   let selectedLineageIdx = 0;
   let treeDrugMode = 'none'; // 'none' | 'truncal' | 'branch'
   let selectedMetStage = 0;
@@ -131,13 +352,12 @@ export function mountTumorTypesVisual(container) {
     <div class="figure-plate">
       <div class="figure-head">
         <div>
-          <div class="figure-label">FIGURE 1.1 · TUMOR LINEAGES, CLONAL TREES &amp; METASTASIS</div>
-          <div class="figure-title">What Cancer Is: Tissue Lineages, Truncal Evolution &amp; Distant Spread</div>
+          <div class="figure-label" data-tt="fig-label">FIGURE 1.1 · WHOLE-CELL MULTI-PATHWAY ECOSYSTEM</div>
+          <div class="figure-title" data-tt="fig-title">Inside a Human Cell: ~10,000 Active Proteins &amp; Parallel Signaling Circuits</div>
         </div>
-        <div class="segmented" role="tablist" aria-label="Tumor biology views">
-          <button type="button" class="ctrl-btn active" data-tt-tab="lineages">5 Lineages</button>
-          <button type="button" class="ctrl-btn" data-tt-tab="tree">Truncal vs. Branch</button>
-          <button type="button" class="ctrl-btn" data-tt-tab="metastasis">Metastasis Cascade</button>
+        <div class="segmented" role="tablist" aria-label="Chapter 1 Beat 1 views">
+          <button type="button" class="ctrl-btn active" data-tt-tab="whole_cell">Whole-Cell Network (~20,000 Genes)</button>
+          <button type="button" class="ctrl-btn" data-tt-tab="tumor_types">Tumor Types &amp; Metastasis</button>
         </div>
       </div>
 
@@ -147,14 +367,151 @@ export function mountTumorTypesVisual(container) {
     </div>
   `;
 
+  const figLabelEl = container.querySelector('[data-tt="fig-label"]');
+  const figTitleEl = container.querySelector('[data-tt="fig-title"]');
   const bodyEl = container.querySelector('[data-tt="body"]');
   const captionEl = container.querySelector('[data-tt="caption"]');
 
-  function renderLineagesTab() {
+  function renderWholeCellTab() {
+    figLabelEl.textContent = 'FIGURE 1.1 · WHOLE-CELL MULTI-PATHWAY ECOSYSTEM';
+    figTitleEl.textContent = 'Inside a Human Cell: ~10,000 Active Proteins & Parallel Signaling Circuits';
+
+    const sel = WHOLE_CELL_CIRCUITS.find((c) => c.id === selectedCircuitId) || WHOLE_CELL_CIRCUITS[0];
+
+    const arrowsSvg = WHOLE_CELL_CIRCUITS.filter((c) => c.flowTo)
+      .map((c) => {
+        const isSel = c.id === sel.id;
+        const x1 = c.x;
+        const y1 = c.y + c.h / 2;
+        const [x2, y2] = c.flowTo;
+        return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${isSel ? c.color : '#CBD5E1'}" stroke-width="${isSel ? 2.6 : 1.3}" stroke-dasharray="${isSel ? 'none' : '4 3'}" opacity="${isSel ? 0.95 : 0.8}" />`;
+      })
+      .join('');
+
+    const nodesSvg = WHOLE_CELL_CIRCUITS.map((c) => {
+      const isSel = c.id === sel.id;
+      const rx = c.x - c.w / 2;
+      const ry = c.y - c.h / 2;
+      return `
+        <g data-wc-circuit="${c.id}" style="cursor:pointer;">
+          <title>${esc(c.label)} — Click to inspect</title>
+          ${isSel ? `<rect x="${rx - 4}" y="${ry - 4}" width="${c.w + 8}" height="${c.h + 8}" rx="10" fill="${c.color}" fill-opacity="0.12" />` : ''}
+          <rect x="${rx}" y="${ry}" width="${c.w}" height="${c.h}" rx="7" fill="${isSel ? c.fill : '#FFFFFF'}" stroke="${isSel ? c.color : '#CBD5E1'}" stroke-width="${isSel ? 2.3 : 1.3}" />
+          <circle cx="${rx + 10}" cy="${ry + 11}" r="3.4" fill="${c.color}" opacity="${isSel ? 1 : 0.72}" />
+          <text x="${c.x + 3}" y="${c.y - 3}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.6" font-weight="700" fill="${isSel ? c.color : '#18181B'}">${esc(c.line1)}</text>
+          <text x="${c.x}" y="${c.y + 12}" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.2" font-weight="${isSel ? 600 : 500}" fill="${isSel ? '#18181B' : '#52525B'}">${esc(c.line2)}</text>
+        </g>
+      `;
+    }).join('');
+
+    bodyEl.innerHTML = `
+      <div class="wc-scale-banner">
+        <span><strong>~20,000</strong> Human Genes</span>
+        <span class="wc-dot">·</span>
+        <span><strong>~10,000</strong> Proteins Active at Once</span>
+        <span class="wc-dot">·</span>
+        <span><strong>~300–500</strong> Known Cancer Drivers</span>
+        <span class="wc-dot">·</span>
+        <span><strong>25</strong> Spotlight Hubs in Part II</span>
+      </div>
+
+      <div class="pathway-svg-wrap" style="padding:8px;margin-bottom:10px;">
+        <svg viewBox="0 0 680 374" width="100%" role="img" aria-label="Anatomical cross-section of a human cell showing 11 parallel signaling and maintenance circuits operating simultaneously">
+          <rect x="0" y="0" width="680" height="374" fill="#FFFFFF" />
+
+          <!-- Extracellular space label -->
+          <text x="16" y="16" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#71717A">EXTRACELLULAR MICROENVIRONMENT (GROWTH FACTORS, HORMONES, CYTOKINES, STROMA)</text>
+
+          <!-- Plasma Membrane Cross-Section (Double Ring) -->
+          <rect x="16" y="42" width="648" height="318" rx="74" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+          <rect x="26" y="52" width="628" height="298" rx="66" fill="#FAF9F6" stroke="#F59E0B" stroke-width="1.2" />
+          <text x="58" y="72" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" fill="#92400E">PLASMA MEMBRANE (4.5 nm BILAYER)</text>
+          <text x="614" y="72" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600" fill="#71717A">CYTOPLASM (~10,000 PROTEINS)</text>
+
+          <!-- Nuclear Envelope -->
+          <rect x="188" y="190" width="308" height="150" rx="46" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.8" stroke-dasharray="6 4" />
+          <text x="342" y="208" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.4" font-weight="700" fill="#1D4ED8">NUCLEUS (~20,000 GENES · CHROMATIN)</text>
+
+          <!-- Subtle cross-talk connectors between MAPK <-> PI3K -->
+          <line x1="219" y1="126" x2="239" y2="126" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="3 2" />
+          <text x="229" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#71717A">cross</text>
+
+          <!-- Signal Flow Arrows -->
+          ${arrowsSvg}
+
+          <!-- 11 Parallel Circuits -->
+          ${nodesSvg}
+        </svg>
+      </div>
+
+      <div class="vx-chip-row" style="margin-bottom:10px;">
+        ${WHOLE_CELL_CIRCUITS.map(
+          (c) => `
+          <button type="button" class="ctrl-btn ${c.id === sel.id ? 'active' : ''}" data-wc-circuit="${c.id}" style="font-size:0.74rem;padding:4px 8px;">
+            ${esc(c.short)}
+          </button>`
+        ).join('')}
+      </div>
+
+      <div class="vx-inspector-card" style="border-left:3px solid ${sel.color};">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:6px;">
+          <strong style="font-family:var(--font-serif);font-size:1.08rem;color:var(--ink);">${esc(sel.label)}</strong>
+          <span class="badge" style="color:${sel.color};border-color:${sel.color};background:#FFFFFF;">${esc(sel.compartment)}</span>
+        </div>
+        <div class="mono" style="font-size:0.73rem;color:var(--ink-secondary);margin-bottom:7px;"><strong>Protein Family Scale:</strong> ${esc(sel.familyScale)}</div>
+        <p style="margin:0 0 7px;font-size:0.84rem;color:var(--ink);">${esc(sel.desc)}</p>
+        <p style="margin:0 0 10px;font-size:0.82rem;color:var(--ink-secondary);"><strong>Parallel Crosstalk &amp; Drug-Bypass Note:</strong> ${esc(sel.crosstalk)}</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+          <span class="mono" style="font-size:0.68rem;text-transform:uppercase;color:var(--ink-muted);">Part II Spotlight Hubs in This Circuit:</span>
+          ${sel.drivers
+            .map((g) => {
+              const slug = DRIVER_SLUG_MAP[g];
+              return slug
+                ? `<a href="#driver/${slug}" class="badge badge-mut" style="text-decoration:none;">${esc(g)} ↗</a>`
+                : `<span class="badge">${esc(g)}</span>`;
+            })
+            .join('')}
+        </div>
+      </div>
+    `;
+
+    captionEl.innerHTML =
+      '<strong>Whole-cell pluralism:</strong> Never picture a cancer driver acting alone—every human cell runs <strong>~10,000 expressed proteins</strong> across a dozen parallel signaling, checkpoint, DNA-repair, and metabolic circuits simultaneously. Click any circuit above to inspect its protein family size and Part II drivers.';
+
+    bodyEl.querySelectorAll('[data-wc-circuit]').forEach((el) => {
+      el.addEventListener('click', () => {
+        selectedCircuitId = el.dataset.wcCircuit;
+        renderWholeCellTab();
+      });
+    });
+  }
+
+  function renderTumorSubNav() {
+    return `
+      <div class="vx-chip-row" style="margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--hairline);">
+        <span class="mono" style="font-size:0.68rem;text-transform:uppercase;color:var(--ink-muted);align-self:center;margin-right:4px;">Explore:</span>
+        <button type="button" class="ctrl-btn ${tumorSubTab === 'lineages' ? 'active' : ''}" data-tt-sub="lineages">5 Tumor Lineages</button>
+        <button type="button" class="ctrl-btn ${tumorSubTab === 'tree' ? 'active' : ''}" data-tt-sub="tree">Truncal vs. Branch Trees</button>
+        <button type="button" class="ctrl-btn ${tumorSubTab === 'metastasis' ? 'active' : ''}" data-tt-sub="metastasis">5-Stage Metastasis Cascade</button>
+      </div>
+    `;
+  }
+
+  function wireTumorSubNav() {
+    bodyEl.querySelectorAll('[data-tt-sub]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tumorSubTab = btn.dataset.ttSub;
+        renderTumorTypesTab();
+      });
+    });
+  }
+
+  function renderLineagesSub() {
     const item = TUMOR_TYPES[selectedLineageIdx] || TUMOR_TYPES[0];
     const color = LINEAGE_COLORS[selectedLineageIdx % LINEAGE_COLORS.length];
 
     bodyEl.innerHTML = `
+      ${renderTumorSubNav()}
       <div class="vx-prop-bar" role="group" aria-label="Approximate share of human cancers">
         ${TUMOR_TYPES.map((t, i) => {
           const pct = SHARE_PCTS[i] || 5;
@@ -198,19 +555,21 @@ export function mountTumorTypesVisual(container) {
     captionEl.innerHTML =
       '<strong>Lineage architecture:</strong> Roughly <strong>80–85%</strong> of adult malignancies are epithelial <em>carcinomas</em>, while smaller lineages (hematologic, sarcomas, gliomas, neuroendocrine SCLC) obey distinct driver rules and drug-delivery physics.';
 
+    wireTumorSubNav();
     bodyEl.querySelectorAll('[data-tt-lin]').forEach((btn) => {
       btn.addEventListener('click', () => {
         selectedLineageIdx = Number(btn.dataset.ttLin);
-        renderLineagesTab();
+        renderLineagesSub();
       });
     });
   }
 
-  function renderTreeTab() {
+  function renderTreeSub() {
     const truncalHit = treeDrugMode === 'truncal';
     const branchHit = treeDrugMode === 'branch';
 
     bodyEl.innerHTML = `
+      ${renderTumorSubNav()}
       <div class="vx-chip-row" style="margin-bottom:12px;">
         <button type="button" class="ctrl-btn ${treeDrugMode === 'none' ? 'active' : ''}" data-tree-mode="none">Untreated Tumor Tree</button>
         <button type="button" class="ctrl-btn ${truncalHit ? 'active-rx' : ''}" data-tree-mode="truncal">Drug Hits Truncal Driver</button>
@@ -272,17 +631,19 @@ export function mountTumorTypesVisual(container) {
           : '<strong>Clonal architecture:</strong> Click the buttons above to compare hitting the founding <em>truncal</em> driver versus pruning a late <em>branch</em> subclone.';
     captionEl.innerHTML = msg;
 
+    wireTumorSubNav();
     bodyEl.querySelectorAll('[data-tree-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
         treeDrugMode = btn.dataset.treeMode;
-        renderTreeTab();
+        renderTreeSub();
       });
     });
   }
 
-  function renderMetastasisTab() {
+  function renderMetastasisSub() {
     const st = MET_STAGES[selectedMetStage] || MET_STAGES[0];
     bodyEl.innerHTML = `
+      ${renderTumorSubNav()}
       <div class="pathway-svg-wrap" style="padding:10px;margin-bottom:12px;">
         <svg viewBox="0 0 640 168" width="100%" role="img" aria-label="Five-stage metastatic cascade">
           <rect x="0" y="0" width="640" height="168" fill="#FFFFFF" />
@@ -327,21 +688,29 @@ export function mountTumorTypesVisual(container) {
     captionEl.innerHTML =
       '<strong>Why Stage IV changes the engineering problem:</strong> Localized tumors are cured physically; metastatic spread demands systemic medicines that reach liver, lung, bone, and brain while sparing healthy organs.';
 
+    wireTumorSubNav();
     bodyEl.querySelectorAll('[data-met-node], [data-met-btn]').forEach((el) => {
       el.addEventListener('click', () => {
         selectedMetStage = Number(el.dataset.metNode ?? el.dataset.metBtn);
-        renderMetastasisTab();
+        renderMetastasisSub();
       });
     });
+  }
+
+  function renderTumorTypesTab() {
+    figLabelEl.textContent = 'FIGURE 1.1 · TUMOR LINEAGES, CLONAL TREES & METASTASIS';
+    figTitleEl.textContent = 'What Cancer Is: Tissue Lineages, Truncal Evolution & Distant Spread';
+    if (tumorSubTab === 'lineages') renderLineagesSub();
+    else if (tumorSubTab === 'tree') renderTreeSub();
+    else renderMetastasisSub();
   }
 
   function render() {
     container.querySelectorAll('[data-tt-tab]').forEach((b) =>
       b.classList.toggle('active', b.dataset.ttTab === activeTab)
     );
-    if (activeTab === 'lineages') renderLineagesTab();
-    else if (activeTab === 'tree') renderTreeTab();
-    else renderMetastasisTab();
+    if (activeTab === 'whole_cell') renderWholeCellTab();
+    else renderTumorTypesTab();
   }
 
   container.querySelectorAll('[data-tt-tab]').forEach((btn) => {
@@ -453,7 +822,7 @@ export function mountPhysicsWallsVisual(container) {
       idx: 3,
       short: 'Wall 4 · Synergy vs. IDA',
       accent: '#0F766E',
-      failed: ['Wave-1 TIGIT + PD-L1 SKYSCRAPER Phase 3 misses (failed to beat IDA / stacked irAEs)'],
+      failed: ['Early anti-TIGIT + PD-L1 SKYSCRAPER Phase 3 misses (failed to beat Independent Drug Action while stacking irAEs)'],
       fixed: ['Daraxonrasib RAS(ON) + Zolucatetide (β-catenin) or VT3989 (TEAD)', 'JANX007 (PSMA TCE) + JANX013 (CD28 Signal 2)'],
       svg: `
         <svg viewBox="0 0 600 185" width="100%" role="img" aria-label="Independent drug action versus true mechanistic synergy">

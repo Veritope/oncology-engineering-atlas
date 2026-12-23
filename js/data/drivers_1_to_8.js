@@ -11,13 +11,15 @@ export const DRIVERS_1_TO_8 = [
     symbol: "TP53",
     proteinName: "Cellular tumor antigen p53",
     roleType: "brake",
-    roleLabel: "Tumor Suppressor (Missing Brake)",
+    roleLabel: "Tumor Suppressor (Missing Stress-Checkpoint Brake)",
+    familyAndPathwayContext:
+      "p53 transcription-factor family (TP53, TP63, TP73 — 3 of ~1,600 human TFs) · Central DNA-damage & stress-checkpoint hub operating alongside ~300+ tumor-suppressor and repair genes (RB1, ATM, ATR, BRCA1/2, CDKN2A, PTEN)",
     subcellularLocation: "Nucleus (active homotetramer on DNA) / Cytoplasm (constitutive MDM2 degradation)",
     molecularWeightKda: 43.7,
     oligomerState: "Homotetramer (4 × 43.7 kDa ≈ 175 kDa active transcription factor complex)",
     physicalSizeNm: 8.5,
     druggabilityRating: "Hard / Niche Reactivation (~1% Y220C allele; otherwise indirect or pMHC)",
-    oneLineHook: "The genome's emergency brake — mutated in half of all human cancers, where ripping out the brake pedal also poisons any remaining wild-type tetramer and forces cells onto G2/M life support.",
+    oneLineHook: "A central genomic stress-checkpoint hub (one of many overlapping tumor suppressors) — mutated in half of all human cancers, where mutant p53 also poisons remaining wild-type tetramers and forces cells onto G2/M checkpoint dependence.",
     overview:
       "TP53 encodes p53, the most frequently mutated gene in human cancer (~50% of all solid tumors and >90% of high-grade serous ovarian and small-cell lung cancers). In unstressed cells, p53 is synthesized continuously and destroyed within ~20 minutes by the E3 ubiquitin ligase MDM2. DNA double-strand breaks, replication fork collapse, hypoxia, or oncogenic stress (RAS/MYC hyperactivation) sever the MDM2 tether, allowing p53 monomers to assemble into a symmetric homotetramer that binds consensus DNA response elements and launches either reversible G1/S cell-cycle arrest (p21/CDKN1A), DNA repair (GADD45A, XPC, DDB2), metabolic antioxidant defense (TIGAR), ferroptosis (SLC7A11 repression), or irreversible mitochondrial apoptosis (PUMA, NOXA, BAX). Unlike classical tumor suppressors that only suffer simple deletions, ~75% of cancer-associated TP53 alterations are missense mutations clustered in the central DNA-binding domain (DBD) — producing stable, abundant mutant proteins that lose wild-type tumor suppression, exert dominant-negative poisoning over any remaining wild-type allele inside mixed tetramers, and frequently trigger amyloid-like aggregation or neomorphic transcriptional rewiring.",
     normalLifecycle: {
@@ -369,7 +371,7 @@ export const DRIVERS_1_TO_8 = [
         modality: "Small-Molecule Structural Folding Corrector",
         drugName: "Rezatapopt (PC14586)",
         company: "PMV Pharmaceuticals",
-        era: "2020–2026 (Wave 2)",
+        era: "2020–2026 (Allele-Specific Structural Corrector)",
         status: "Active Clinical",
         mechanism:
           "First-in-class oral small molecule engineered specifically to bind the ~150 Å³ hydrophobic cavity carved by the TP53 Y220C mutation, thermally stabilizing mutant p53 back into its wild-type tetramer fold to restore p21/PUMA transcription.",
@@ -516,15 +518,17 @@ export const DRIVERS_1_TO_8 = [
     symbol: "KRAS / NRAS",
     proteinName: "GTPase KRas / NRas (RAS family binary molecular switch)",
     roleType: "gas_pedal",
-    roleLabel: "Oncogene (Stuck Gas Pedal)",
+    roleLabel: "Oncogene (Stuck MAPK Signaling Relay)",
+    familyAndPathwayContext:
+      "RAS small-GTPase family (KRAS, NRAS, HRAS — 3 of ~150+ RAS-superfamily GTPases) · RTK–RAS–RAF–MEK–ERK (MAPK) cascade, running in parallel with PI3K/AKT, WNT, Hippo, JAK/STAT & nuclear-receptor pathways",
     subcellularLocation: "Inner leaflet of the plasma membrane (anchored via farnesylated C-terminal hypervariable tail)",
     molecularWeightKda: 21.7,
     oligomerState: "Monomer (forms functional nanoclusters & RAF-bound dimers at plasma membrane)",
     physicalSizeNm: 4.2,
-    druggabilityRating: "Cracked! (Wave-1 G12C OFF-pills → Wave-2 FDA-Approved pan-RAS(ON) Glue)",
+    druggabilityRating: "Cracked! (GDP-Bound G12C(OFF) Inhibitors → FDA-Approved GTP-Bound pan-RAS(ON) Glue)",
     oneLineHook: "Forty years of 'undruggable smooth billiard ball' dogma shattered twice — first by covalent G12C sulfur-hook pills, and in 2026 by cyclophilin-A tri-complex pan-RAS(ON) molecular glues.",
     overview:
-      "KRAS (and its closely related isoform NRAS, mutated in ~20% of melanomas and ~15% of AML) is the central binary molecular switch sitting right beneath growth-factor receptors on the inner plasma membrane. Mutated in ~90% of pancreatic ductal adenocarcinomas (PDAC), ~45% of colorectal cancers, and ~30% of lung adenocarcinomas, KRAS toggles between an inactive GDP-bound state (OFF) and an active GTP-bound state (ON) that recruits RAF kinases, PI3Kα, and RALGDS. For four decades KRAS defeated classical medicinal chemistry because its surface lacks deep pockets and its nucleotide site grips GTP with picomolar affinity (Kd ~10–50 pM) against millimolar intracellular GTP. That wall fell in two historic waves: Wave 1 (2013–2022) exploited the reactive cysteine sulfur hook of KRAS G12C to lock the protein OFF in a cryptic Switch-II pocket (sotorasib, adagrasib), and Wave 2 (2024–2026) deployed an oral tri-complex 'molecular glue' (Revolution Medicines' daraxonrasib / RMC-6236 / RASONQUE, FDA approved Aug 26, 2026) that recruits abundant intracellular cyclophilin A (CypA) to clamp directly onto active GTP-bound RAS(ON) across G12D, G12V, G12R, G12C, and NRAS mutations.",
+      "KRAS (alongside paralogs NRAS, mutated in ~20% of melanomas and ~15% of AML, and HRAS — 3 of ~150+ RAS-superfamily GTPases) is a major binary molecular switch inside the MAPK cascade beneath ~58 cell-surface growth-factor receptors, operating in parallel with PI3K/AKT, WNT, and Hippo pathways. Mutated in ~90% of pancreatic ductal adenocarcinomas (PDAC), ~45% of colorectal cancers, and ~30% of lung adenocarcinomas, KRAS toggles between an inactive GDP-bound state (OFF) and an active GTP-bound state (ON) that recruits RAF kinases, PI3Kα, and RALGDS. For four decades KRAS defeated classical medicinal chemistry because its surface lacks deep pockets and its nucleotide site grips GTP with picomolar affinity (Kd ~10–50 pM) against millimolar intracellular GTP. Researchers first cracked KRAS G12C (2013–2022) with GDP-bound OFF-state covalent inhibitors (sotorasib, adagrasib) that exploit the reactive Cys12 sulfur hook in a cryptic Switch-II pocket; learning that tumors escape via active GTP-bound RAS and that major alleles (G12D/G12V/G12R) lack a cysteine hook, teams then engineered oral GTP-bound ON-state tri-complex pan-RAS molecular glues (2024–2026; Revolution Medicines' daraxonrasib / RMC-6236 / RASONQUE, FDA approved Aug 26, 2026) that recruit abundant intracellular cyclophilin A (CypA) to clamp directly onto active RAS(ON) across G12D, G12V, G12R, G12C, and NRAS mutations.",
     normalLifecycle: {
       summary:
         "Wild-type KRAS acts as a tightly timed membrane relay: receptor tyrosine kinases turn it ON via SOS1/2 guanine-nucleotide exchange factors, and NF1/p120RASGAP promptly turn it OFF by accelerating GTP hydrolysis 100,000-fold.",
@@ -582,7 +586,7 @@ export const DRIVERS_1_TO_8 = [
           class: "Reactive-cysteine smoker-associated allele (rapid cycling)",
           freqNote: "~13% of all lung adenocarcinomas (~40% of KRAS-mut NSCLC), ~3% CRC, ~1% PDAC",
           effect:
-            "Blocks GAP binding yet retains near-wild-type intrinsic GTPase cycling — meaning KRAS G12C transiently visits the GDP-bound OFF state, exposing the reactive Cys12 thiol hook targeted by Wave-1 covalent pills."
+            "Blocks GAP binding yet retains near-wild-type intrinsic GTPase cycling — meaning KRAS G12C transiently visits the GDP-bound OFF state, exposing the reactive Cys12 thiol hook targeted by GDP-bound OFF-state KRAS G12C covalent inhibitors."
         },
         {
           variant: "G12R",
@@ -603,7 +607,7 @@ export const DRIVERS_1_TO_8 = [
           class: "Switch-II pocket remodeling mutations",
           freqNote: "Emergent on sotorasib / adagrasib therapy",
           effect:
-            "Specifically destroys hydrophobic/hydrogen-bond contacts inside the Switch-II pocket to block Wave-1 G12C OFF-inhibitors (Y96D confers cross-resistance to both sotorasib and adagrasib)."
+            "Specifically destroys hydrophobic/hydrogen-bond contacts inside the Switch-II pocket to block GDP-bound OFF-state KRAS G12C covalent inhibitors (Y96D confers cross-resistance to both sotorasib and adagrasib)."
         }
       ],
       summary:
@@ -789,7 +793,7 @@ export const DRIVERS_1_TO_8 = [
           parentIds: ["mek_erk_myc", "rtk_rebound"],
           direction: "activates",
           therapeuticHook:
-            "Wave-2 combination frontier (2026): pairing pan-RAS(ON) daraxonrasib with TEAD blockers (Vivace VT3989), β-catenin Helicons (Parabilis zolucatetide), or MTA-cooperative PRMT5 inhibitors (in MTAP-del PDAC) shuts down the dominant escape routes.",
+            "Next-generation combination frontier (2026): pairing pan-RAS(ON) daraxonrasib with TEAD blockers (Vivace VT3989), β-catenin Helicons (Parabilis zolucatetide), or MTA-cooperative PRMT5 inhibitors (in MTAP-del PDAC) shuts down the dominant escape routes.",
           detail:
             "YAP1/TEAD amplification or WNT/β-catenin activation can fully substitute for KRAS signaling to maintain proliferation after RAS blockade."
         },
@@ -833,26 +837,26 @@ export const DRIVERS_1_TO_8 = [
     ],
     biotechBattlefield: [
       {
-        modality: "Wave-2 Pan-RAS(ON) Tri-Complex Molecular Glue",
+        modality: "GTP-Bound ON-State Pan-RAS Tri-Complex Molecular Glue",
         drugName: "Daraxonrasib (RMC-6236 / RASONQUE)",
         company: "Revolution Medicines",
-        era: "2022–2026 (Wave 2)",
+        era: "2022–2026 (ON-State Tri-Complex)",
         status: "FDA Approved",
         mechanism:
           "Oral macrocyclic molecular glue that binds abundant intracellular cyclophilin A (CypA), creating a neo-composite surface that sterically clamps active GTP-bound RAS(ON) across KRAS/NRAS/HRAS (G12D, G12V, G12R, G12C, Q61X) and blocks RAF effector binding.",
         clinicalOutcome:
-          "FDA approved August 26, 2026 for previously treated metastatic pancreatic ductal adenocarcinoma after Phase 3 RASolute 302 (NCT06625320) doubled median overall survival vs. chemotherapy; now advancing into 1L PDAC Phase 3 (NCT07491445), NSCLC, CRC, and Wave-2 combos (+ zolucatetide, + TNG462, + TEADi).",
+          "FDA approved August 26, 2026 for previously treated metastatic pancreatic ductal adenocarcinoma after Phase 3 RASolute 302 (NCT06625320) doubled median overall survival vs. chemotherapy; now advancing into 1L PDAC Phase 3 (NCT07491445), NSCLC, CRC, and rational combination regimens (+ zolucatetide, + TNG462, + TEADi).",
         whySucceededOrFailed:
-          "Solved the two fatal flaws of Wave-1 G12C pills simultaneously: hits active RAS(ON) across non-cysteine alleles (G12D/G12V/G12R covering >85% of PDAC) AND suppresses adaptive WT HRAS/NRAS rebound in one oral pill.",
+          "Solved the two fatal flaws of GDP-bound OFF-state KRAS G12C covalent inhibitors simultaneously: hits active RAS(ON) across non-cysteine alleles (G12D/G12V/G12R covering >85% of PDAC) AND suppresses adaptive WT HRAS/NRAS rebound in one oral pill.",
         sideEffects:
           "On-target WT RAS epithelial toxicities: acneiform/maculopapular rash (very common, manageable with prophylaxis), stomatitis/mucositis, diarrhea, nausea, vomiting, and fatigue.",
         refs: ["PMID:38589574", "PMID:38593348", "NCT06625320", "NCT05379985", "NCT07491445"]
       },
       {
-        modality: "Wave-1 Covalent KRAS G12C(OFF) Small-Molecule Inhibitor",
+        modality: "GDP-Bound OFF-State Covalent KRAS G12C Inhibitor (1st-Gen)",
         drugName: "Sotorasib (AMG 510 / Lumakras)",
         company: "Amgen",
-        era: "2018–2026 (Wave 1)",
+        era: "2018–2026 (1st-Gen OFF-State)",
         status: "FDA Approved",
         mechanism:
           "First-in-class oral acrylamide electrophile wedging into the cryptic Switch-II pocket of GDP-bound KRAS G12C and covalently bonding Cys12, locking KRAS G12C permanently OFF.",
@@ -865,10 +869,10 @@ export const DRIVERS_1_TO_8 = [
         refs: ["PMID:24256730", "PMID:34096690", "PMID:36764316", "NCT03600883", "NCT04303780"]
       },
       {
-        modality: "Wave-1 Covalent KRAS G12C(OFF) Small-Molecule Inhibitor",
+        modality: "GDP-Bound OFF-State Covalent KRAS G12C Inhibitor (1st-Gen)",
         drugName: "Adagrasib (MRTX849 / Krazati)",
         company: "Mirati Therapeutics / Bristol Myers Squibb",
-        era: "2019–2026 (Wave 1)",
+        era: "2019–2026 (1st-Gen OFF-State)",
         status: "FDA Approved",
         mechanism:
           "Oral irreversible covalent KRAS G12C(OFF) Switch-II pocket inhibitor with longer half-life (~23 h) and verified CNS penetration across the blood-brain barrier.",
@@ -967,13 +971,15 @@ export const DRIVERS_1_TO_8 = [
     symbol: "APC",
     proteinName: "Adenomatous polyposis coli protein (WNT destruction-complex scaffold)",
     roleType: "brake",
-    roleLabel: "Tumor Suppressor (Missing Brake)",
+    roleLabel: "Tumor Suppressor (Missing WNT Destruction-Complex Brake)",
+    familyAndPathwayContext:
+      "Adenomatous Polyposis Coli scaffold family (APC, APC2) · Core β-catenin destruction-complex scaffold in the canonical WNT pathway, operating alongside parallel MAPK, PI3K/AKT, TGF-β & Hippo epithelial-homeostasis circuits",
     subcellularLocation: "Cytoplasm (β-catenin destruction complex) & microtubule plus-ends",
     molecularWeightKda: 311.6,
     oligomerState: "Homodimer / giant multiprotein scaffold with Axin, GSK3β, CK1α, and β-catenin",
     physicalSizeNm: 22.0,
     druggabilityRating: "Undruggable Directly — Bypassed Downstream via β-Catenin:TCF Helicon",
-    oneLineHook: "The giant 312 kDa molecular trash-tagger lost truncally in ~80% of colorectal cancers — ripping it out floods the nucleus with β-catenin, locks crypt stemness ON, and silences dendritic-cell alarms.",
+    oneLineHook: "A giant 312 kDa WNT destruction-complex scaffold lost truncally in ~80% of colorectal cancers — ripping it out floods the nucleus with β-catenin, locks crypt stemness ON, and silences dendritic-cell alarms.",
     overview:
       "APC (Adenomatous Polyposis Coli) is the founding truncal tumor suppressor in ~80% of sporadic colorectal cancers and 100% of Familial Adenomatous Polyposis (FAP) patients, who develop hundreds to thousands of colonic polyps by young adulthood. Rather than an enzyme, APC is a gigantic ~312 kDa scaffolding protein that physically anchors β-catenin inside the cytoplasmic 'destruction complex' alongside Axin, CK1α, and GSK3β so β-catenin can be sequentially phosphorylated and sent to the proteasome. Truncating nonsense/frameshift mutations clustered in APC's Mutation Cluster Region (MCR, codons ~1280–1580) chop off the Axin-binding SAMP repeats and part of the 20-amino-acid β-catenin repeats — disabling the destruction complex while often retaining just enough residual binding ('just-right' WNT signaling) to maximize stem-cell proliferation without triggering toxicity. Because a truncated scaffold cannot be directly glued back together, oncology spent 20 years trying upstream WNT/Porcupine and Tankyrase drugs (which stalled on bone/gut stem-cell toxicity) before finally bypassing APC cleanly downstream at the nuclear β-catenin:TCF complex.",
     normalLifecycle: {
@@ -1229,7 +1235,7 @@ export const DRIVERS_1_TO_8 = [
         modality: "Downstream Stapled Helicon (β-Catenin:TCF PPI Blocker)",
         drugName: "Zolucatetide (FOG-001)",
         company: "Parabilis Medicines (formerly FogPharma)",
-        era: "2023–2026 (Wave 2)",
+        era: "2023–2026 (Direct PPI Helicon)",
         status: "Active Clinical",
         mechanism:
           "Cell-penetrating α-helical stapled peptide that bypasses broken APC entirely, entering the nucleus to grip the flat Armadillo-repeat groove of β-catenin and physically block TCF4/LEF1 transcription.",
@@ -1310,7 +1316,9 @@ export const DRIVERS_1_TO_8 = [
     symbol: "CTNNB1",
     proteinName: "Catenin beta-1 (β-catenin)",
     roleType: "gas_pedal",
-    roleLabel: "Oncogene (Stuck Gas Pedal)",
+    roleLabel: "Oncogene (Stuck WNT Transcriptional Co-Activator)",
+    familyAndPathwayContext:
+      "Armadillo-repeat catenin family (β-catenin/CTNNB1, plakoglobin/JUP, p120-catenin) · Canonical WNT transcriptional co-activator and adherens-junction linker, running in parallel with MAPK, PI3K/AKT, Hippo & Notch signaling",
     subcellularLocation: "Plasma membrane (E-cadherin adherens junctions), Cytoplasm, and Nucleus (TCF/LEF complex)",
     molecularWeightKda: 85.5,
     oligomerState: "Monomeric elongated superhelix binding TCF4/LEF1, E-cadherin, or APC in mutually exclusive 1:1 complexes",
@@ -1318,7 +1326,7 @@ export const DRIVERS_1_TO_8 = [
     druggabilityRating: "Cracked (2026 Stapled Helicon PPI — Zolucatetide Ph3!)",
     oneLineHook: "A flat, 12-Armadillo-repeat 'basketball surface' that defied small molecules for 30 years — finally cracked in 2026 by a cell-penetrating stapled Helicon hitting 72–74% ORR in desmoid tumors.",
     overview:
-      "CTNNB1 encodes β-catenin, a moonlighting 85.5 kDa protein with two completely distinct day jobs: gluing epithelial cells together at E-cadherin adherens junctions, and acting as the master nuclear transcriptional co-activator of the canonical WNT pathway. Activating exon 3 mutations (at Ser45, Thr41, Ser37, or Ser33) erase the CK1α/GSK3β phosphorylation sites that normally flag β-catenin for destruction — driving ~85% of desmoid fibromatosis tumors, >90% of adamantinomatous craniopharyngiomas (ACP), ~30% of hepatocellular carcinomas (HCC), and ~25% of endometrioid uterine cancers (while upstream APC loss activates wild-type β-catenin in ~80% of CRC!). Because β-catenin lacks any enzymatic pocket and instead binds TCF/LEF across a massive, smooth, positively charged ~4,800 Å² groove formed by 12 Armadillo repeats, traditional small-molecule pills could not gain traction. In 2026, Parabilis Medicines cracked this archetypal 'undruggable' protein-protein interaction with zolucatetide (FOG-001), an IV cell-penetrating stapled α-helical peptide (Helicon) that palms the flat β-catenin:TCF interface — achieving 72–74% ORR in desmoid tumors and launching a registrational Phase 3 trial in December 2026.",
+      "CTNNB1 encodes β-catenin, a moonlighting 85.5 kDa protein with two completely distinct day jobs: gluing epithelial cells together at E-cadherin adherens junctions, and acting as the principal nuclear transcriptional co-activator of the canonical WNT pathway (one of several parallel developmental and growth-signaling circuits). Activating exon 3 mutations (at Ser45, Thr41, Ser37, or Ser33) erase the CK1α/GSK3β phosphorylation sites that normally flag β-catenin for destruction — driving ~85% of desmoid fibromatosis tumors, >90% of adamantinomatous craniopharyngiomas (ACP), ~30% of hepatocellular carcinomas (HCC), and ~25% of endometrioid uterine cancers (while upstream APC loss activates wild-type β-catenin in ~80% of CRC!). Because β-catenin lacks any enzymatic pocket and instead binds TCF/LEF across a massive, smooth, positively charged ~4,800 Å² groove formed by 12 Armadillo repeats, traditional small-molecule pills could not gain traction. In 2026, Parabilis Medicines cracked this archetypal 'undruggable' protein-protein interaction with zolucatetide (FOG-001), an IV cell-penetrating stapled α-helical peptide (Helicon) that palms the flat β-catenin:TCF interface — achieving 72–74% ORR in desmoid tumors and launching a registrational Phase 3 trial in December 2026.",
     normalLifecycle: {
       summary:
         "Healthy cells partition β-catenin tightly: one structural pool is locked at E-cadherin cell-cell junctions, while any excess free cytoplasmic β-catenin is phosphorylated on exon 3 and destroyed unless a local WNT signal briefly pauses degradation.",
@@ -1411,7 +1419,7 @@ export const DRIVERS_1_TO_8 = [
           title: "4. Lineage-Specific Tumorigenesis (Clean Single-Driver Beachheads vs. Messy Carcinomas)",
           actor: "Desmoid Fibroblasts, Pituitary ACP, Hepatocytes",
           detail:
-            "In desmoid tumors (~85% CTNNB1) and adamantinomatous craniopharyngiomas (>90%), mutant β-catenin is virtually the SOLE genetic driver (ultra-clean clinical beachheads). In HCC (~30%) and endometrial cancer (~25%), it synergizes with TERT, TP53, or PIK3CA."
+            "In desmoid tumors (~85% CTNNB1) and adamantinomatous craniopharyngiomas (>90%), mutant β-catenin is frequently the primary recurrent somatic driver mutation (ultra-clean clinical beachheads). In HCC (~30%) and endometrial cancer (~25%), it synergizes with TERT, TP53, or PIK3CA."
         },
         {
           title: "5. Immune-Desert Conversion via CCL4 Silencing",
@@ -1584,7 +1592,7 @@ export const DRIVERS_1_TO_8 = [
         modality: "Cell-Penetrating Stapled Helicon (Direct β-Catenin:TCF Blocker)",
         drugName: "Zolucatetide (FOG-001)",
         company: "Parabilis Medicines (formerly FogPharma)",
-        era: "2023–2026 (Wave 2)",
+        era: "2023–2026 (Direct PPI Helicon)",
         status: "Active Clinical",
         mechanism:
           "First-in-class IV hydrocarbon-stapled α-helical peptide engineered over a decade for intracellular entry and endosomal escape; directly palms the flat Armadillo-repeat groove of β-catenin to block TCF4/LEF1 binding while sparing E-cadherin.",
@@ -1664,15 +1672,17 @@ export const DRIVERS_1_TO_8 = [
     symbol: "PIK3CA",
     proteinName: "Phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit alpha (p110α)",
     roleType: "gas_pedal",
-    roleLabel: "Oncogene (Stuck Gas Pedal)",
+    roleLabel: "Oncogene (Stuck PI3K–AKT–mTOR Lipid Kinase)",
+    familyAndPathwayContext:
+      "Class I PI3K catalytic family (p110α/PIK3CA, p110β, p110γ, p110δ) · PI3K–AKT–mTOR lipid-signaling pathway running in parallel with MAPK, WNT, Hippo & nuclear-receptor circuits inside a ~10,000-protein human cell",
     subcellularLocation: "Cytoplasmic face of the plasma membrane (obligate heterodimer with p85α regulatory subunit)",
     molecularWeightKda: 124.3,
     oligomerState: "Obligate heterodimer (p110α 124.3 kDa + p85α 83.6 kDa ≈ 208 kDa)",
     physicalSizeNm: 11.0,
-    druggabilityRating: "Drugged (Wave-1 Alpelisib/Inavolisib → Wave-2 Mutant-Selective Allosteric Pills)",
-    oneLineHook: "The master insulin-and-growth lipid kinase mutated in ~40% of HR+ breast cancers — where Wave-1 pills triggered a massive 5–20× hepatic insulin surge that literally rescued the tumor, now solved by mutant-selective allosteric inhibitors.",
+    druggabilityRating: "Drugged (1st-Gen Orthosteric Alpelisib/Inavolisib → Mutant-Selective Allosteric Inhibitors)",
+    oneLineHook: "A key insulin-and-growth lipid kinase (one of four Class I PI3K isoforms) mutated in ~40% of HR+ breast cancers — where first-generation orthosteric inhibitors triggered a massive 5–20× hepatic insulin surge that rescued the tumor, now solved by mutant-selective allosteric inhibitors.",
     overview:
-      "PIK3CA encodes p110α, the catalytic subunit of Class IA phosphatidylinositol 3-kinase (PI3Kα), mutated in ~35–40% of hormone-receptor-positive (HR+) breast cancers, ~30–40% of endometrial cancers, and ~20% of head and neck squamous carcinomas. PI3Kα phosphorylates membrane lipid PIP2 into PIP3, launching the AKT → mTORC1 growth, glucose-uptake, and survival cascade. Its two iconic hotspot clusters hijack completely different structural physics: helical-domain mutations (E542K, E545K) break an inhibitory electrostatic clamp from the regulatory p85α subunit, whereas kinase-domain mutations (H1047R) remodel the activation loop to super-charge plasma membrane lipid binding. Because wild-type PI3Kα is ALSO the mandatory engine of normal insulin signaling in human liver, muscle, and fat, Wave-1 ATP-competitive inhibitors (pan-PI3K buparlisib, α-selective alpelisib) slammed into an astonishing physiological boomerang: blocking WT PI3Kα in the liver blocks GLUT4 glucose uptake, causing severe hyperglycemia and a 5–20× pancreatic insulin surge that reactivates insulin receptors right on the tumor! Wave-2 mutant-selective allosteric pills (RLY-2608, Lilly's STX-478/tersolisib) finally bypass WT hepatic PI3Kα to crack this metabolic wall.",
+      "PIK3CA encodes p110α, the catalytic subunit of Class IA phosphatidylinositol 3-kinase (PI3Kα), mutated in ~35–40% of hormone-receptor-positive (HR+) breast cancers, ~30–40% of endometrial cancers, and ~20% of head and neck squamous carcinomas. PI3Kα phosphorylates membrane lipid PIP2 into PIP3, launching the AKT → mTORC1 growth, glucose-uptake, and survival cascade. Its two iconic hotspot clusters hijack completely different structural physics: helical-domain mutations (E542K, E545K) break an inhibitory electrostatic clamp from the regulatory p85α subunit, whereas kinase-domain mutations (H1047R) remodel the activation loop to super-charge plasma membrane lipid binding. Because wild-type PI3Kα is ALSO a core transducer of normal insulin signaling in human liver, muscle, and fat, early ATP-competitive orthosteric inhibitors (pan-PI3K buparlisib, α-selective alpelisib) exposed an astonishing physiological boomerang: blocking WT PI3Kα in the liver blocks GLUT4 glucose uptake, causing severe hyperglycemia and a 5–20× pancreatic insulin surge that reactivates insulin receptors right on the tumor! Learning from that metabolic bottleneck, chemists engineered mutant-selective allosteric inhibitors (RLY-2608, Lilly's STX-478/tersolisib) that bind mutant-exposed cryptic pockets while sparing WT hepatic PI3Kα.",
     normalLifecycle: {
       summary:
         "Wild-type PI3Kα stays tightly clamped OFF in the cytoplasm by its p85α regulatory subunit until phosphorylated growth-factor or insulin receptors recruit the heterodimer to the plasma membrane.",
@@ -1881,7 +1891,7 @@ export const DRIVERS_1_TO_8 = [
           parentIds: ["glut4_hepatic", "foxo_rtk_feedback"],
           direction: "activates",
           therapeuticHook:
-            "Wave-2 mutant-selective allosteric inhibitors (RLY-2608, STX-478/tersolisib) spare WT hepatic PI3Kα, slashing Grade 3+ hyperglycemia from ~36% (alpelisib) to low single digits while ketogenic/SGLT2i strategies mitigate Wave-1 insulin surges.",
+            "Next-generation mutant-selective allosteric inhibitors (RLY-2608, STX-478/tersolisib) spare WT hepatic PI3Kα, slashing Grade 3+ hyperglycemia from ~36% (alpelisib) to low single digits while ketogenic/SGLT2i strategies mitigate first-generation orthosteric insulin surges.",
           detail:
             "Blocking WT PI3Kα causes systemic hyperglycemia → massive pancreatic insulin release → insulin binds tumor INSR and restores PIP3/AKT signaling."
         },
@@ -1929,10 +1939,10 @@ export const DRIVERS_1_TO_8 = [
     ],
     biotechBattlefield: [
       {
-        modality: "Wave-1 Isoform-Selective Orthosteric PI3Kα Inhibitor",
+        modality: "First-Generation Isoform-Selective Orthosteric PI3Kα Inhibitor",
         drugName: "Alpelisib (BYL719 / Piqray)",
         company: "Novartis",
-        era: "2014–2026 (Wave 1)",
+        era: "2014–2026 (1st-Gen Orthosteric)",
         status: "FDA Approved",
         mechanism:
           "Oral ATP-competitive inhibitor selective for p110α over β/γ/δ (~50×), avoiding pan-PI3K neuropsychiatric and δ-driven autoimmune colitis toxicities — but hitting BOTH mutant and wild-type p110α equally.",
@@ -1961,10 +1971,10 @@ export const DRIVERS_1_TO_8 = [
         refs: ["PMID:39476340", "PMID:40454641", "NCT04191499"]
       },
       {
-        modality: "Wave-2 Pan-Mutant-Selective Allosteric PI3Kα Inhibitor",
+        modality: "Pan-Mutant-Selective Allosteric PI3Kα Inhibitor (Next-Gen)",
         drugName: "RLY-2608 (Zovegalisib)",
         company: "Relay Therapeutics",
-        era: "2022–2026 (Wave 2)",
+        era: "2022–2026 (Mutant-Selective Allosteric)",
         status: "Active Clinical",
         mechanism:
           "First-in-class oral allosteric inhibitor designed via long-timescale molecular dynamics to bind a cryptic pocket adjacent to the kinase domain selectively in mutant PI3Kα (both helical E542K/E545K and kinase H1047R) while sparing wild-type hepatic PI3Kα.",
@@ -1977,10 +1987,10 @@ export const DRIVERS_1_TO_8 = [
         refs: ["PMID:37916956", "NCT05216432", "NCT06982521"]
       },
       {
-        modality: "Wave-2 H1047X Mutant-Selective Allosteric PI3Kα Inhibitor",
+        modality: "H1047X Mutant-Selective Allosteric PI3Kα Inhibitor (Next-Gen)",
         drugName: "Tersolisib (STX-478 / LY4064809)",
         company: "Scorpion Therapeutics / Eli Lilly",
-        era: "2023–2026 (Wave 2)",
+        era: "2023–2026 (Mutant-Selective Allosteric)",
         status: "Active Clinical",
         mechanism:
           "Oral CNS-penetrant allosteric inhibitor binding a mutant-selective pocket created by kinase-domain (H1047R/L) mutations (>14× selectivity over WT p110α), completely sparing WT insulin/GLUT4 physiology.",
@@ -1993,7 +2003,7 @@ export const DRIVERS_1_TO_8 = [
         refs: ["PMID:37623743", "NCT07174336"]
       },
       {
-        modality: "Wave-0 Pan-Class-I PI3K Inhibitor (α/β/γ/δ)",
+        modality: "Early Pan-Class-I PI3K Inhibitor (α/β/γ/δ)",
         drugName: "Buparlisib (BKM120)",
         company: "Novartis",
         era: "2011–2018",
@@ -2030,7 +2040,9 @@ export const DRIVERS_1_TO_8 = [
     symbol: "EGFR",
     proteinName: "Epidermal growth factor receptor (ERBB1 / HER1)",
     roleType: "gas_pedal",
-    roleLabel: "Oncogene (Stuck Gas Pedal)",
+    roleLabel: "Oncogene (Stuck ERBB Receptor Tyrosine Kinase)",
+    familyAndPathwayContext:
+      "ERBB receptor tyrosine kinase family (EGFR/ERBB1, HER2/ERBB2, HER3/ERBB3, HER4/ERBB4 — 4 of ~58 human RTKs) · Upstream cell-surface activator feeding MAPK, PI3K/AKT & STAT circuits alongside ~54 other human RTKs",
     subcellularLocation: "Plasma membrane (Type-I transmembrane receptor tyrosine kinase)",
     molecularWeightKda: 134.3,
     oligomerState: "Ligand-induced homodimer or asymmetric heterodimer (with HER2 / HER3)",
@@ -2394,7 +2406,7 @@ export const DRIVERS_1_TO_8 = [
         modality: "Bifunctional EGFR × TGF-β Trap Fusion Antibody",
         drugName: "Ficerafusp alfa (BCA101)",
         company: "Bicara Therapeutics",
-        era: "2022–2026 (Wave 2)",
+        era: "2022–2026 (Tumor-Anchored Bifunctional)",
         status: "Active Clinical",
         mechanism:
           "First-in-class bifunctional antibody fusing an anti-EGFR IgG1 (cetuximab backbone) to the extracellular domain of TGF-βRII, anchoring a TGF-β cytokine sponge directly onto EGFR+ tumor cells to dissolve CAF collagen walls locally.",
@@ -2461,15 +2473,17 @@ export const DRIVERS_1_TO_8 = [
     symbol: "MYC",
     proteinName: "Myc proto-oncogene protein (c-MYC; paralogs MYCN, MYCL)",
     roleType: "gas_pedal",
-    roleLabel: "Oncogene (Stuck Gas Pedal — Master Transcriptional Amplifier)",
+    roleLabel: "Oncogene (Broad Transcriptional Amplifier)",
+    familyAndPathwayContext:
+      "MYC bHLH-LZ transcription-factor family (MYC, MYCN, MYCL — 3 of ~1,600 human TFs) · Downstream transcriptional amplifier integrating MAPK, WNT, PI3K/AKT & Notch signals alongside hundreds of lineage-specific TFs",
     subcellularLocation: "Nucleus (chromatin-bound heterodimer with MAX)",
     molecularWeightKda: 48.8,
     oligomerState: "Obligate bHLH-LZ heterodimer with MAX (MYC 48.8 kDa + MAX 18.3 kDa ≈ 67 kDa)",
     physicalSizeNm: 7.5,
     druggabilityRating: "Mostly Undrugged (Intrinsically Disordered PPI; Early Mini-Protein OMO-103)",
-    oneLineHook: "Cancer's universal transcriptional amplifier sitting downstream of KRAS, WNT, and EGFR — an intrinsically disordered spaghetti-like heterodimer that turns on ribosomes, glutamine addiction, and both CD47 and PD-L1 simultaneously.",
+    oneLineHook: "A broad downstream transcriptional amplifier (1 of 3 MYC paralogs among ~1,600 human transcription factors) integrating KRAS, WNT, and EGFR signals — an intrinsically disordered heterodimer driving ribosome biogenesis, glutamine metabolism, and CD47/PD-L1 expression.",
     overview:
-      "MYC (along with its paralogs MYCN in neuroblastoma/SCLC and MYCL in SCLC) is the master convergence node of oncology: dysregulated in >50–70% of human cancers through chromosomal translocation (Burkitt lymphoma t(8;14)), focal gene amplification (SCLC, breast, ovarian, HCC), or relentless upstream activation by KRAS/ERK and APC/β-catenin. Unlike narrow transcription factors that toggle a handful of genes, MYC binds active promoters and enhancers genome-wide as a basic helix-loop-helix leucine zipper (bHLH-LZ) heterodimer with MAX, acting as a 'universal transcriptional amplifier' that cranks up RNA Polymerase II pause-release across ribosome biogenesis, nucleotide synthesis, glycolysis, glutaminolysis, and direct immune-checkpoint transcription (CD47 and PD-L1). Yet MYC remains one of the toughest unsolved targets in medicine: as a monomer it is an intrinsically disordered protein (IDP) with zero stable pockets, and even folded onto MAX it forms a sleek, smooth pair of coiled-coil chopsticks. After indirect epigenetic (BET/BRD4) and transcriptional (CDK7/9) inhibitors ran into bone-marrow/GI toxicity walls, the first direct clinical toe-hold arrived with OMO-103 (Omomyc), a cell-penetrating 91-amino-acid dominant-negative mini-protein that cleared Phase 1 safely in 2024.",
+      "MYC (along with its paralogs MYCN in neuroblastoma/SCLC and MYCL in SCLC — 3 of ~1,600 human transcription factors) is a major downstream transcriptional convergence node across oncology: dysregulated in >50–70% of human cancers through chromosomal translocation (Burkitt lymphoma t(8;14)), focal gene amplification (SCLC, breast, ovarian, HCC), or relentless upstream activation by KRAS/ERK and APC/β-catenin. Unlike narrow lineage transcription factors that toggle a handful of genes, MYC binds active promoters and enhancers genome-wide as a basic helix-loop-helix leucine zipper (bHLH-LZ) heterodimer with MAX, acting as a broad transcriptional amplifier that cranks up RNA Polymerase II pause-release across ribosome biogenesis, nucleotide synthesis, glycolysis, glutaminolysis, and direct immune-checkpoint transcription (CD47 and PD-L1). Yet MYC remains one of the toughest unsolved targets in medicine: as a monomer it is an intrinsically disordered protein (IDP) with zero stable pockets, and even folded onto MAX it forms a sleek, smooth pair of coiled-coil chopsticks. After indirect epigenetic (BET/BRD4) and transcriptional (CDK7/9) inhibitors ran into bone-marrow/GI toxicity walls, the first direct clinical toe-hold arrived with OMO-103 (Omomyc), a cell-penetrating 91-amino-acid dominant-negative mini-protein that cleared Phase 1 safely in 2024.",
     normalLifecycle: {
       summary:
         "In healthy cells, MYC is a tightly rationed, ultra-short-lived (~20–30 min) mitogen pulse that couples growth-factor signals to ribosome production and S-phase entry — while triggering p14ARF → p53 apoptosis if ever over-expressed.",
@@ -2741,7 +2755,7 @@ export const DRIVERS_1_TO_8 = [
         modality: "Cell-Penetrating Dominant-Negative Mini-Protein (bHLH-LZ)",
         drugName: "OMO-103 (Omomyc)",
         company: "Peptomyc S.L.",
-        era: "2021–2026 (Wave 2)",
+        era: "2021–2026 (Direct Mini-Protein PPI)",
         status: "Active Clinical",
         mechanism:
           "91-amino-acid recombinant mini-protein carrying four mutations in MYC's leucine zipper; enters nuclei directly, homodimerizes or heterodimerizes with MYC and MAX, and displaces active MYC:MAX off E-box DNA globally.",
@@ -2839,7 +2853,9 @@ export const DRIVERS_1_TO_8 = [
     symbol: "BRAF",
     proteinName: "Serine/threonine-protein kinase B-raf",
     roleType: "gas_pedal",
-    roleLabel: "Oncogene (Stuck Gas Pedal — Monomer vs. Dimer Switch)",
+    roleLabel: "Oncogene (MAPK Kinase — Monomer vs. Dimer Switch)",
+    familyAndPathwayContext:
+      "RAF serine/threonine kinase family (ARAF, BRAF, CRAF/RAF1 — 3 of ~518 human protein kinases) · MAPK (RAS–RAF–MEK–ERK) relay node running in parallel with PI3K/AKT, WNT, Hippo & JAK/STAT pathways",
     subcellularLocation: "Cytoplasm (resting autoinhibited monomer) / Plasma membrane (active RAS-bound RAF dimer)",
     molecularWeightKda: 84.4,
     oligomerState: "Physiologically obligate homodimer/heterodimer (BRAF:CRAF); Class I V600E signals as a rogue monomer!",
@@ -2847,7 +2863,7 @@ export const DRIVERS_1_TO_8 = [
     druggabilityRating: "Drugged (Class I V600E Monomers + Combos; Type-II Dimer & Paradox Breakers Live!)",
     oneLineHook: "The kinase that taught oncology dimer physics the hard way: 1st-gen pills shrank V600E melanomas in days — yet paradoxically sparked secondary skin cancers via RAF dimer transactivation and failed in colon cancer until paired with anti-EGFR.",
     overview:
-      "BRAF is the central serine/threonine kinase sitting immediately downstream of RAS in the MAPK (RAS→RAF→MEK→ERK) pathway, mutated in ~50% of cutaneous melanomas, ~45% of papillary thyroid cancers, ~10% of colorectal cancers, and ~60–70% of pediatric pilocytic astrocytomas (via KIAA1549–BRAF fusions). Crucially, BRAF mutations split into three mechanistically distinct classes (Yao et al.): Class I (V600E/K) signals as a RAS-independent active MONOMER; Class II (K601E, L597Q, fusions) signals as a RAS-independent constitutive DIMER; and Class III (D594G, G466V) is kinase-dead yet hyper-activates CRAF in a RAS-dependent dimer! First-generation ATP-competitive BRAF inhibitors (vemurafenib, dabrafenib, encorafenib) delivered dramatic remissions in V600E melanoma — while exposing two legendary systems-biology surprises: (1) in RAS-wild-type/RAS-mutant normal keratinocytes, binding ONE monomer inside a BRAF:CRAF dimer allosterically transactivates the unbound partner, paradoxically triggering rapid cutaneous squamous cell carcinomas/keratoacanthomas; and (2) in BRAF V600E colorectal cancer, blocking BRAF alone unleashes massive EGFR feedback rebound, causing ~5% monotherapy ORR until vertical blockade with cetuximab (BEACON / BREAKWATER) cracked CRC. Today, vertical BRAF+MEK combos, tissue-agnostic approvals, Type-II pan-RAF dimer inhibitors (tovorafenib), and paradox breakers (plixorafenib) have conquered both monomers and dimers.",
+      "BRAF is one of three RAF serine/threonine kinases (ARAF, BRAF, CRAF) sitting immediately downstream of RAS in the MAPK (RAS→RAF→MEK→ERK) pathway, mutated in ~50% of cutaneous melanomas, ~45% of papillary thyroid cancers, ~10% of colorectal cancers, and ~60–70% of pediatric pilocytic astrocytomas (via KIAA1549–BRAF fusions). Crucially, BRAF mutations split into three mechanistically distinct classes (Yao et al.): Class I (V600E/K) signals as a RAS-independent active MONOMER; Class II (K601E, L597Q, fusions) signals as a RAS-independent constitutive DIMER; and Class III (D594G, G466V) is kinase-dead yet hyper-activates CRAF in a RAS-dependent dimer! First-generation ATP-competitive BRAF inhibitors (vemurafenib, dabrafenib, encorafenib) delivered dramatic remissions in V600E melanoma — while exposing two legendary systems-biology surprises: (1) in RAS-wild-type/RAS-mutant normal keratinocytes, binding ONE monomer inside a BRAF:CRAF dimer allosterically transactivates the unbound partner, paradoxically triggering rapid cutaneous squamous cell carcinomas/keratoacanthomas; and (2) in BRAF V600E colorectal cancer, blocking BRAF alone unleashes massive EGFR feedback rebound, causing ~5% monotherapy ORR until vertical blockade with cetuximab (BEACON / BREAKWATER) cracked CRC. Today, vertical BRAF+MEK combos, tissue-agnostic approvals, Type-II pan-RAF dimer inhibitors (tovorafenib), and paradox breakers (plixorafenib) have conquered both monomers and dimers.",
     normalLifecycle: {
       summary:
         "Wild-type BRAF requires RAS·GTP-driven membrane recruitment and side-to-side dimerization (BRAF:CRAF or BRAF:BRAF) to unlock its kinase domain and phosphorylate MEK1/2.",
@@ -2995,7 +3011,7 @@ export const DRIVERS_1_TO_8 = [
         {
           id: "mek1_mek2",
           label: "MEK1 / MEK2 Dual-Specificity Kinases",
-          relation: "Sole canonical catalytic substrates",
+          relation: "Canonical catalytic substrates in the MAPK relay",
           direction: "activates",
           detail:
             "BRAF phosphorylates MEK1/2 directly; pairing BRAF + MEK inhibitors vertically suppresses both tumor ERK and paradoxical skin-keratinocyte ERK."
@@ -3149,7 +3165,7 @@ export const DRIVERS_1_TO_8 = [
         modality: "Type-II Pan-RAF Dimer Inhibitor (CNS-Penetrant)",
         drugName: "Tovorafenib (DAY101 / Ojemda)",
         company: "Day One Biopharmaceuticals",
-        era: "2021–2026 (Wave 2)",
+        era: "2021–2026 (Type-II Pan-RAF Dimer)",
         status: "FDA Approved",
         mechanism:
           "Oral CNS-penetrant Type-II (αC-in, DFG-out) pan-RAF kinase inhibitor that binds BOTH protomers of RAF dimers without negative allostery or paradoxical ERK activation — conquering Class II KIAA1549–BRAF fusions as well as V600E.",
@@ -3165,7 +3181,7 @@ export const DRIVERS_1_TO_8 = [
         modality: "Paradox-Breaker BRAF Dimer Disruptor & Pan-RAF Combos",
         drugName: "Plixorafenib (PLX8394 / FORE8394) & Naporafenib (LXH254)",
         company: "Fore Biotherapeutics (Plexxikon); Erasca (Novartis)",
-        era: "2019–2026 (Wave 2)",
+        era: "2019–2026 (Paradox-Breaker / Pan-RAF)",
         status: "Active Clinical",
         mechanism:
           "Plixorafenib is an oral 'paradox breaker' that specifically disrupts BRAF homodimers and BRAF:CRAF heterodimers (inhibiting Class I V600E, Class II dimers/fusions, and p61 splice variants) without transactivating CRAF; naporafenib is a Type-II pan-RAF inhibitor paired with trametinib in NRAS-mutant melanoma.",

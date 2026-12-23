@@ -14,13 +14,15 @@ export const DRIVERS_9_TO_17 = [
     proteinName: 'Retinoblastoma Transcriptional Corepressor 1 (pRB)',
     roleType: 'brake',
     roleLabel: 'Tumor Suppressor (Missing G1/S Restriction-Point Brake)',
+    familyAndPathwayContext:
+      'Retinoblastoma pocket-protein family (RB1/pRB, RBL1/p107, RBL2/p130) · G1/S cell-cycle restriction-point repressor operating alongside parallel checkpoint and repair networks (TP53, CDKN2A/p16, p21, p27, ATM/ATR)',
     subcellularLocation: 'Nucleus (chromatin-bound pocket protein)',
     molecularWeightKda: '106.2',
     oligomerState: 'Monomer (928 aa; bipartite A/B pocket domain complexed with E2F1–3/DP1)',
     physicalSizeNm: '7.5',
     druggabilityRating: 'Undrugged Directly (Synthetic Lethality & Surfaceome Bypass)',
     oneLineHook:
-      'The master G1/S gatekeeper whose loss removes the ceiling on E2F-driven DNA replication, breaks CDK4/6 inhibitors, and unleashes neuroendocrine lineage plasticity in >90% of SCLC.',
+      'A foundational G1/S restriction-point gatekeeper (leading the RB1/p107/p130 pocket-protein family) whose loss removes the ceiling on E2F-driven DNA replication, breaks CDK4/6 inhibitors, and unleashes neuroendocrine lineage plasticity in >90% of SCLC.',
     overview:
       'RB1 was the first human tumor suppressor gene ever cloned, discovered through Knudson’s two-hit model of hereditary retinoblastoma. In healthy cells, hypophosphorylated pRB acts as the physical latch on the G1/S restriction point: its central A/B pocket clamps directly onto E2F1–3 transcription factors and recruits HDAC/SWI-SNF chromatin repressors so cells cannot copy DNA without a legitimate growth signal. When growth factors activate Cyclin D–CDK4/6 and Cyclin E–CDK2, sequential phosphorylation forces pRB’s C-terminus to fold over its own pocket, releasing E2F to fire S-phase genes. In cancer—most dramatically in >90% of Small Cell Lung Cancer (SCLC) where RB1 and TP53 are co-deleted truncally—loss of RB1 destroys the restriction point permanently. Because CDK4/6 inhibitors (palbociclib, ribociclib, abemaciclib) work only by keeping intact pRB hypophosphorylated, RB1-null tumors are completely blind to them. Worse, RB1 loss unlocks EZH2/PRC2 epigenetic plasticity that both silences MHC-I and lets tumors transdifferentiate into therapy-resistant neuroendocrine lineages—forcing drug engineers to attack RB1-null cancers indirectly via mitotic/replication-stress synthetic lethality (AURKB/AURKA, PLK1, CHK1/WEE1) or MHC-independent surfaceome T-cell engagers such as DLL3-targeted tarlatamab.',
     normalLifecycle: {
@@ -286,7 +288,7 @@ export const DRIVERS_9_TO_17 = [
         clinicalOutcome:
           'Blockbuster standard of care in RB1-intact HR+/HER2- breast cancer (PALOMA-3), yet completely inactive in RB1-null SCLC and defeated by emergent polyclonal RB1 loss-of-function mutations in metastatic breast cancer.',
         whySucceededOrFailed:
-          'Canonical proof of pathway epistatic logic: inhibiting an upstream kinase (CDK4/6) cannot restore arrest when its sole downstream substrate brake (RB1) has been deleted.',
+          'Canonical proof of pathway epistatic logic: inhibiting an upstream kinase (CDK4/6) cannot restore arrest when its primary downstream pocket-protein substrate brake (RB1) has been deleted.',
         sideEffects:
           'Grade 3–4 neutropenia (~65% palbociclib, on-target hematopoietic G1 arrest), diarrhea (abemaciclib), and fatigue.',
         refs: ['PMID:26947331', 'PMID:29236940', 'NCT01942135']
@@ -316,7 +318,7 @@ export const DRIVERS_9_TO_17 = [
         mechanism:
           'Exploits RB1/TP53-null hyper-dependence on Aurora B chromosome-alignment control (Oser et al., 2019) and CHK1/WEE1 G2/M replication-stress checkpoints to drive lethal mitotic catastrophe.',
         clinicalOutcome:
-          'Preclinical synthetic lethality in RB1-null SCLC is among the cleanest in DepMap; however, Wave-1 clinical monotherapies (adavosertib, prexasertib) delivered narrow response windows (~10–20% ORR) due to hematopoietic dose ceilings, prompting biomarker-selected and nanoparticle/intermittent schedules.',
+          'Preclinical synthetic lethality in RB1-null SCLC is among the cleanest in DepMap; however, first-generation clinical monotherapies (adavosertib, prexasertib) delivered narrow response windows (~10–20% ORR) due to hematopoietic dose ceilings, prompting biomarker-selected and nanoparticle/intermittent schedules.',
         whySucceededOrFailed:
           'Healthy rapidly dividing bone marrow progenitors share the exact same mitotic/replication kinases, creating a brutal narrow therapeutic index unless selectively dosed or tumor-targeted.',
         sideEffects:
@@ -359,15 +361,17 @@ export const DRIVERS_9_TO_17 = [
     proteinName: 'Phosphatase and Tensin Homolog (PIP3 3-Phosphatase)',
     roleType: 'brake',
     roleLabel: 'Tumor Suppressor (Missing Lipid-Phosphatase Brake on PI3K/AKT)',
+    familyAndPathwayContext:
+      'Dual-specificity phosphoinositide phosphatase (PTEN, primary PIP3 3-phosphatase alongside 5-phosphatases SHIP1/SHIP2 & 4-phosphatase INPP4B) · Key negative regulator of PI3K–AKT–mTOR lipid signaling running alongside parallel MAPK, WNT & Hippo brakes',
     subcellularLocation: 'Cytoplasm & inner plasma membrane (minor nuclear pool)',
     molecularWeightKda: '47.2',
     oligomerState: 'Monomer / active homodimer (403 aa; N-terminal phosphatase + C2 membrane-binding domain)',
     physicalSizeNm: '5.5',
     druggabilityRating: 'Bypassed Downstream (AKT Inhibitors; PI3Kβ Feedback Challenge)',
     oneLineHook:
-      'The lone lipid phosphatase erasing PIP3 back to PIP2—when lost, PI3K/AKT/mTOR locks permanently ON while VEGF and CCL2 wall off killer T-cells.',
+      'The primary PIP3 3-phosphatase erasing PIP3 back to PIP2 (alongside 5-phosphatases SHIP1/SHIP2)—when lost, PI3K/AKT/mTOR signaling surges while VEGF and CCL2 wall off killer T-cells.',
     overview:
-      'PTEN is the single dominant biochemical brake on the PI3K–AKT–mTOR growth and survival cascade. While multiple Class I PI3K isoforms (p110α, p110β, p110δ, p110γ) phosphorylate membrane lipid PI(4,5)P2 into the potent second messenger PI(3,4,5)P3 (PIP3), PTEN alone hydrolyzes the D3 phosphate right back off to extinguish the signal. Even a subtle 20–30% drop in PTEN dosage—via monoallelic 10q23 loss, promoter methylation, or dominant-negative dimer-poisoning missense mutants (C124S, G129E, R130G)—lets PIP3 flood the inner plasma membrane, recruiting PDK1 and AKT to drive relentless proliferation, metabolic rewiring, and apoptosis resistance across endometrial, glioblastoma, prostate, breast, and melanoma tumors. Beyond tumor-intrinsic survival, PTEN loss is a potent immune-evasion driver: hyperactive AKT/mTOR cranks out VEGF and CCL2, recruiting suppressive macrophages/MDSCs and physically excluding CD8+ T-cells. Because missing PTEN cannot be restored with a pill, drug engineers bypass it downstream—delivering an FDA-approved win with intermittent pan-AKT blockade (capivasertib in CAPItello-291 and rPFS benefit in prostate CAPItello-281), while learning hard translational lessons from ipatasertib’s Phase 3 OS miss and adaptive PI3Kβ→PI3Kα isoform rebound.',
+      'PTEN is the primary lipid-phosphatase brake on the PI3K–AKT–mTOR growth and survival cascade (operating alongside parallel TP53, RB1, and Hippo growth restraints). While multiple Class I PI3K isoforms (p110α, p110β, p110δ, p110γ) phosphorylate membrane lipid PI(4,5)P2 into the potent second messenger PI(3,4,5)P3 (PIP3), PTEN is the principal D3 phosphatase hydrolyzing that phosphate right back off to extinguish the signal (complemented by 5-phosphatases SHIP1/2). Even a subtle 20–30% drop in PTEN dosage—via monoallelic 10q23 loss, promoter methylation, or dominant-negative dimer-poisoning missense mutants (C124S, G129E, R130G)—lets PIP3 flood the inner plasma membrane, recruiting PDK1 and AKT to drive relentless proliferation, metabolic rewiring, and apoptosis resistance across endometrial, glioblastoma, prostate, breast, and melanoma tumors. Beyond tumor-intrinsic survival, PTEN loss is a potent immune-evasion driver: hyperactive AKT/mTOR cranks out VEGF and CCL2, recruiting suppressive macrophages/MDSCs and physically excluding CD8+ T-cells. Because missing PTEN cannot be restored with a pill, drug engineers bypass it downstream—delivering an FDA-approved win with intermittent pan-AKT blockade (capivasertib in CAPItello-291 and rPFS benefit in prostate CAPItello-281), while learning hard translational lessons from ipatasertib’s Phase 3 OS miss and adaptive PI3Kβ→PI3Kα isoform rebound.',
     normalLifecycle: {
       summary:
         'PTEN transiently docks onto the inner plasma membrane via its C2 and PIP2-binding domains to strip the 3-phosphate from PIP3, immediately extinguishing PI3K-driven AKT/mTORC1 signaling.',
@@ -688,15 +692,17 @@ export const DRIVERS_9_TO_17 = [
     proteinName: 'Breast Cancer Type 1 & 2 Homologous Recombination Scaffolds',
     roleType: 'brake',
     roleLabel: 'Tumor Suppressor (Missing Homologous Recombination DNA-Repair Brake)',
+    familyAndPathwayContext:
+      'Homologous Recombination (HR) DNA-repair scaffolds (BRCA1, BRCA2, partnering with PALB2, RAD51 & BARD1) · High-fidelity DSB repair pathway operating alongside parallel NHEJ, MMEJ (POLQ), BER (PARP1) & MMR genome-maintenance circuits',
     subcellularLocation: 'Nucleus (DNA double-strand break repair foci)',
     molecularWeightKda: '207.7 / 384.2',
     oligomerState: 'Multi-protein nuclear scaffolds (BRCA1:BARD1 heterodimer; BRCA2:PALB2:RAD51 complex)',
     physicalSizeNm: '14.0',
-    druggabilityRating: 'Cracked via Synthetic Lethality (PARP1/2 & Wave-2 PARP1-Selective)',
+    druggabilityRating: 'Cracked via Synthetic Lethality (Dual PARP1/2 & PARP1-Selective Inhibitors)',
     oneLineHook:
       'The gold-standard proof of synthetic lethality: destroying Bridge A (BRCA1/2) makes tumors collapse when PARP1 trappers or POLQ inhibitors close Bridge B—until BRCA reversion mutations rebuild the bridge.',
     overview:
-      'BRCA1 (1,863 aa) and BRCA2 (3,418 aa) are giant nuclear scaffold tumor suppressors that safeguard the genome via error-free Homologous Recombination (HR) repair of DNA double-strand breaks (DSBs) during S and G2 phases. BRCA1 acts early—forming an obligate heterodimer with BARD1 to promote 5′-to-3′ DNA end resection (countering 53BP1) and recruit PALB2—while BRCA2 directly loads RAD51 recombinase filaments onto resected single-stranded DNA so the cell can copy an exact undamaged sequence from the sister chromatid. Germline or somatic biallelic inactivation of BRCA1/2 causes catastrophic chromosomal instability in ovarian, breast, prostate, and pancreatic cancers. Because these gigantic scaffolds are missing in tumors, oncology pioneered its greatest indirect triumph: Synthetic Lethality ("the Two-Bridge Trick"). Blocking and physically trapping PARP1 onto single-strand DNA breaks with Wave-1 PARP inhibitors (olaparib, niraparib, rucaparib, talazoparib) collapses replication forks into lethal DSBs that BRCA-null cells cannot mend—delivering multi-year cures in ovarian cancer (SOLO1). Yet Wave-1 dual PARP1/2 inhibitors hit two walls: PARP2-mediated bone marrow suppression (anemia/thrombocytopenia/MDS) and Darwinian BRCA reversion mutations that restore the reading frame. Wave-2 engineering is cracking both walls with >500× PARP1-selective saruparib (AZD5305, sparing PARP2 marrow toxicity) and DNA Polymerase θ (POLQ) inhibitors (ART4215/ART6043, novobiocin) that sever the microhomology-mediated end-joining (MMEJ) backup bridge.',
+      'BRCA1 (1,863 aa) and BRCA2 (3,418 aa) are giant nuclear scaffold tumor suppressors that safeguard the genome via error-free Homologous Recombination (HR) repair of DNA double-strand breaks (DSBs) during S and G2 phases. BRCA1 acts early—forming an obligate heterodimer with BARD1 to promote 5′-to-3′ DNA end resection (countering 53BP1) and recruit PALB2—while BRCA2 directly loads RAD51 recombinase filaments onto resected single-stranded DNA so the cell can copy an exact undamaged sequence from the sister chromatid. Germline or somatic biallelic inactivation of BRCA1/2 causes catastrophic chromosomal instability in ovarian, breast, prostate, and pancreatic cancers. Because these gigantic scaffolds are missing in tumors, oncology pioneered its greatest indirect triumph: Synthetic Lethality ("the Two-Bridge Trick"). Blocking and physically trapping PARP1 onto single-strand DNA breaks with first-generation dual PARP1/2 inhibitors (olaparib, niraparib, rucaparib, talazoparib) collapses replication forks into lethal DSBs that BRCA-null cells cannot mend—delivering multi-year cures in ovarian cancer (SOLO1). Yet early clinical dual PARP1/2 inhibitors hit two walls: PARP2-mediated bone marrow suppression (anemia/thrombocytopenia/MDS) and Darwinian BRCA reversion mutations that restore the reading frame. Learning that PARP2 blockade drives healthy marrow toxicity while PARP1 trapping alone drives BRCA synthetic lethality, teams engineered >500× PARP1-selective inhibitors (saruparib/AZD5305, sparing PARP2) alongside DNA Polymerase θ (POLQ) inhibitors (ART4215/ART6043, novobiocin) that sever the microhomology-mediated end-joining (MMEJ) backup bridge.',
     normalLifecycle: {
       summary:
         'When replication forks collide with DNA damage in S/G2, BRCA1 licenses end resection and recruits PALB2–BRCA2 to load RAD51 filaments for high-fidelity sister-chromatid repair.',
@@ -787,7 +793,7 @@ export const DRIVERS_9_TO_17 = [
       shapeAnalogy:
         'Two bridges across a canyon: healthy cells keep both Bridge A (BRCA1/2) and Bridge B (PARP1/POLQ) open; BRCA-null tumors already blew up Bridge A, so drugging the deep NAD+ enzymatic pocket of PARP1 collapses the tumor while leaving healthy cells standing.',
       pocketDetails:
-        'BRCA1 (207.7 kDa) and BRCA2 (384.2 kDa) are massive, largely disordered nuclear scaffolds that are deleted or truncated in tumors—making direct reactivation impossible. Instead, synthetic lethality redirects medicinal chemistry to two crisp enzymatic pockets: (1) the catalytic NAD+-binding pocket of PARP1 (7KK4), where inhibitors both block PARylation and allosterically lock PARP1’s helical domain (HD) onto DNA; and (2) the polymerase and helicase-ATPase domains of POLQ. The Wave-1 medicinal chemistry breakthrough of 2022–2026 was exploiting subtle loop differences between PARP1 and PARP2 (saruparib/AZD5305, >500× selective for PARP1) because PARP2—not PARP1—is essential for normal red-blood-cell maturation in bone marrow.',
+        'BRCA1 (207.7 kDa) and BRCA2 (384.2 kDa) are massive, largely disordered nuclear scaffolds that are deleted or truncated in tumors—making direct reactivation impossible. Instead, synthetic lethality redirects medicinal chemistry to two crisp enzymatic pockets: (1) the catalytic NAD+-binding pocket of PARP1 (7KK4), where inhibitors both block PARylation and allosterically lock PARP1’s helical domain (HD) onto DNA; and (2) the polymerase and helicase-ATPase domains of POLQ. The next-generation medicinal chemistry breakthrough of 2022–2026 was exploiting subtle loop differences between PARP1 and PARP2 (saruparib/AZD5305, >500× selective for PARP1) because PARP2—not PARP1—is essential for normal red-blood-cell maturation in bone marrow.',
       defaultStructureKey: 'parp1_olaparib',
       additionalStructureKeys: ['brca1_brct']
     },
@@ -859,7 +865,7 @@ export const DRIVERS_9_TO_17 = [
           parentIds: ['parp1_trap'],
           direction: 'down',
           detail:
-            'In healthy bone marrow, PARP2 is essential for erythroid and hematopoietic progenitor survival—causing Wave-1 dual PARP1/2 myelosuppression.'
+            'In healthy bone marrow, PARP2 is essential for erythroid and hematopoietic progenitor survival—causing first-generation dual PARP1/2 myelosuppression.'
         },
         {
           id: 'reversion_escape',
@@ -922,7 +928,7 @@ export const DRIVERS_9_TO_17 = [
     ],
     biotechBattlefield: [
       {
-        modality: 'Small-Molecule Dual PARP1/2 Trapper (Wave 1)',
+        modality: 'Small-Molecule Dual PARP1/2 Trapper (First-Generation)',
         drugName: 'Olaparib (Lynparza)',
         company: 'AstraZeneca / Merck',
         era: '2014–2026',
@@ -938,13 +944,13 @@ export const DRIVERS_9_TO_17 = [
         refs: ['PMID:15829967', 'PMID:36082969', 'PMID:32343890', 'PMID:31157963', 'NCT01844986', 'NCT02987543']
       },
       {
-        modality: 'Small-Molecule Dual PARP1/2 Trappers (Wave 1 Class)',
+        modality: 'Small-Molecule Dual PARP1/2 Trappers (First-Generation Class)',
         drugName: 'Niraparib (Zejula) / Rucaparib (Rubraca) / Talazoparib (Talzenna)',
         company: 'GSK / pharma& / Pfizer',
         era: '2016–2026',
         status: 'FDA Approved',
         mechanism:
-          'Oral Wave-1 PARP1/2 trappers spanning a trapping-potency gradient—talazoparib is the most potent PARP1/2 trapper in the clinic, requiring sub-milligram dosing.',
+          'Oral first-generation dual PARP1/2 trappers spanning a trapping-potency gradient—talazoparib is the most potent PARP1/2 trapper in the clinic, requiring sub-milligram dosing.',
         clinicalOutcome:
           'FDA approved across ovarian maintenance (PRIMA, ARIEL3), germline BRCA breast cancer (EMBRACA), and HRR-mutant mCRPC (+ enzalutamide, TALAPRO-2); late-line non-BRCA ovarian indications were voluntarily narrowed after OS detriments in heavily pretreated non-BRCA subgroups.',
         whySucceededOrFailed:
@@ -954,7 +960,7 @@ export const DRIVERS_9_TO_17 = [
         refs: ['PMID:31562799', 'PMID:28916367', 'PMID:30110579']
       },
       {
-        modality: 'Small-Molecule PARP1-Selective Trapper (Wave 2)',
+        modality: 'Small-Molecule PARP1-Selective Trapper (Next-Generation)',
         drugName: 'Saruparib (AZD5305)',
         company: 'AstraZeneca',
         era: '2022–2026',
@@ -962,15 +968,15 @@ export const DRIVERS_9_TO_17 = [
         mechanism:
           'First-in-class >500-fold PARP1-selective inhibitor and trapper engineered to spare PARP2 completely, preserving normal bone marrow erythropoiesis.',
         clinicalOutcome:
-          'Phase 1/2 PETRA trial demonstrated robust clinical responses in BRCA1/2/PALB2/RAD51C/D breast, ovarian, prostate, and pancreatic cancers with markedly reduced Grade ≥3 hematologic toxicity vs Wave-1 PARP1/2 drugs; advancing into Phase 3 trials (EvoPAR) and TOP1i ADC combinations.',
+          'Phase 1/2 PETRA trial demonstrated robust clinical responses in BRCA1/2/PALB2/RAD51C/D breast, ovarian, prostate, and pancreatic cancers with markedly reduced Grade ≥3 hematologic toxicity vs first-generation dual PARP1/2 inhibitors; advancing into Phase 3 trials (EvoPAR) and TOP1i ADC combinations.',
         whySucceededOrFailed:
-          'Solved the exact mechanistic root of Wave-1 myelosuppression by proving PARP1 trapping alone drives BRCA synthetic lethality while PARP2 inhibition was pure bystander marrow toxicity.',
+          'Solved the exact mechanistic root of first-generation dual PARP1/2 myelosuppression by proving PARP1 trapping alone drives BRCA synthetic lethality while PARP2 inhibition was pure bystander marrow toxicity.',
         sideEffects:
-          'Markedly lower severe anemia/thrombocytopenia than Wave-1 PARPi; manageable nausea, mild fatigue, and low-grade cytopenias.',
+          'Markedly lower severe anemia/thrombocytopenia than first-generation dual PARP1/2 inhibitors; manageable nausea, mild fatigue, and low-grade cytopenias.',
         refs: ['PMID:35929986', 'PMID:39187844', 'NCT04644068']
       },
       {
-        modality: 'Small-Molecule POLQ (DNA Polymerase θ) Inhibitor (Wave 2)',
+        modality: 'Small-Molecule POLQ (DNA Polymerase θ) Inhibitor (Next-Generation)',
         drugName: 'ART4215 → ART6043 (POLKA) / Novobiocin',
         company: 'Artios Pharma / Dana-Farber',
         era: '2021–2026',
@@ -982,7 +988,7 @@ export const DRIVERS_9_TO_17 = [
         whySucceededOrFailed:
           'Directly addresses the two Achilles’ heels of PARP inhibitors—53BP1-loss escape and POLQ-generated BRCA reversion mutations—with minimal overlapping healthy-tissue toxicity since normal HR-proficient cells rarely need MMEJ.',
         sideEffects:
-          'Generally favorable single-agent GI/fatigue profile in Phase 1; combination myelosuppression monitored closely when paired with Wave-1 dual PARP1/2 trappers.',
+          'Generally favorable single-agent GI/fatigue profile in Phase 1; combination myelosuppression monitored closely when paired with first-generation dual PARP1/2 trappers.',
         refs: ['PMID:25642963', 'PMID:34179826', 'PMID:37665033', 'NCT04991480', 'NCT05898399']
       }
     ],
@@ -1020,16 +1026,18 @@ export const DRIVERS_9_TO_17 = [
     symbol: 'FGFR3',
     proteinName: 'Fibroblast Growth Factor Receptor 3',
     roleType: 'gas_pedal',
-    roleLabel: 'Oncogene in Bladder Cancer (Stuck RTK Gas Pedal) / Physiological Growth-Plate Brake in Bone',
+    roleLabel: 'Oncogene in Bladder Cancer (Stuck FGFR3 RTK) / Physiological Growth-Plate Brake in Bone',
+    familyAndPathwayContext:
+      'Fibroblast Growth Factor Receptor family (FGFR1, FGFR2, FGFR3, FGFR4 — 4 of ~58 human RTKs) · Tissue-context surface RTK feeding MAPK, PI3K/AKT & PLCγ circuits alongside ~54 other human RTKs',
     subcellularLocation: 'Plasma membrane (transmembrane receptor tyrosine kinase)',
     molecularWeightKda: '87.7',
     oligomerState: 'Ligand- or disulfide-driven homodimer (806 aa; Ig-like ECD + split tyrosine kinase ICD)',
     physicalSizeNm: '11.0',
-    druggabilityRating: 'Cleanly Cracked (Wave-2 Isoform-Selective Oral FGFR3 Pills)',
+    druggabilityRating: 'Cleanly Cracked (FGFR3-Selective Oral Inhibitors Sparing FGFR1)',
     oneLineHook:
-      'Unpaired extracellular cysteines (S249C/Y373C) staple FGFR3 dimers permanently ON in ~70% of low-grade bladder cancer—now cleanly cracked by Wave-2 FGFR3-selective pills sparing FGFR1 phosphate toxicity.',
+      'Unpaired extracellular cysteines (S249C/Y373C) staple FGFR3 dimers permanently ON in ~70% of low-grade bladder cancer—now cleanly cracked by FGFR3-selective inhibitors sparing FGFR1 phosphate toxicity.',
     overview:
-      'FGFR3 is one of biology’s sharpest tissue-context paradoxes: in developing bone growth plates, FGFR3 signaling acts as a physiological brake on chondrocyte proliferation (so germline activating G380R mutations cause achondroplasia), whereas in epithelial urothelium, FGFR3 is a ferocious oncogenic gas pedal altered in ~70% of low-grade non-muscle-invasive bladder cancer (NMIBC), ~35–50% of upper-tract urothelial carcinoma (UTUC), and ~15–20% of metastatic urothelial carcinoma (mUC). Strikingly, most bladder mutations do not even touch the kinase pocket—instead, hotspot substitutions S249C and Y373C plant unpaired cysteines on the outer extracellular stalk that weld two FGFR3 receptors together via constitutive disulfide bonds, while FGFR3–TACC3 chromosomal fusions force cytoplasmic coiled-coil dimerization and delete a 3′-UTR miR-99a brake. Wave-1 pan-FGFR1–4 pills like erdafitinib proved clinical survival benefit (THOR), yet hitting cousin isoform FGFR1 in kidney tubules broke FGF23 phosphate excretion—causing brutal hyperphosphatemia (~75–80%), nail loss, and retinal toxicity that made chronic NMIBC dosing intolerable. In 2025–2026, Wave-2 medicinal chemistry cleanly solved this cousin-isoform wall: Tyra’s dabogratinib (TYRA-300) and Eli Lilly’s vepugratinib (LOXO-435) achieve >14–20× selectivity for FGFR3 over FGFR1/2/4 while conquering the V555M gatekeeper resistance mutation—delivering oral NMIBC/mUC potency with near-zero FGFR1 phosphate toxicity.',
+      'FGFR3 is one of biology’s sharpest tissue-context paradoxes: in developing bone growth plates, FGFR3 signaling acts as a physiological brake on chondrocyte proliferation (so germline activating G380R mutations cause achondroplasia), whereas in epithelial urothelium, FGFR3 is a ferocious oncogenic driver altered in ~70% of low-grade non-muscle-invasive bladder cancer (NMIBC), ~35–50% of upper-tract urothelial carcinoma (UTUC), and ~15–20% of metastatic urothelial carcinoma (mUC). Strikingly, most bladder mutations do not even touch the kinase pocket—instead, hotspot substitutions S249C and Y373C plant unpaired cysteines on the outer extracellular stalk that weld two FGFR3 receptors together via constitutive disulfide bonds, while FGFR3–TACC3 chromosomal fusions force cytoplasmic coiled-coil dimerization and delete a 3′-UTR miR-99a brake. Clinicians first tried pan-FGFR1–4 inhibitors like erdafitinib—proving clinical survival benefit (THOR), yet revealing that hitting cousin isoform FGFR1 in kidney tubules breaks FGF23 phosphate excretion and causes brutal hyperphosphatemia (~75–80%), nail loss, and retinal toxicity that make chronic NMIBC dosing intolerable. Learning from that cousin-isoform toxicity wall, medicinal chemists in 2025–2026 engineered FGFR3-selective inhibitors—Tyra’s dabogratinib (TYRA-300) and Eli Lilly’s vepugratinib (LOXO-435)—achieving >14–20× selectivity for FGFR3 over FGFR1/2/4 while conquering the V555M gatekeeper resistance mutation with near-zero FGFR1 phosphate toxicity.',
     normalLifecycle: {
       summary:
         'Secreted FGF ligands plus cell-surface heparan sulfate proteoglycans bridge two FGFR3 monomers, triggering trans-autophosphorylation and balanced MAPK/PI3K/STAT signaling.',
@@ -1084,7 +1092,7 @@ export const DRIVERS_9_TO_17 = [
           variant: 'V555M / V555L (Kinase Gatekeeper)',
           class: 'Acquired Pan-FGFR TKI Resistance',
           freqNote: 'Dominant on-target resistance mutation emerging on erdafitinib',
-          effect: 'Bulky methionine side chain sterically blocks Wave-1 pan-FGFR ATP-pocket inhibitors while preserving ATP binding.'
+          effect: 'Bulky methionine side chain sterically blocks first-generation pan-FGFR1–4 ATP-pocket inhibitors while preserving ATP binding.'
         }
       ],
       summary:
@@ -1112,15 +1120,15 @@ export const DRIVERS_9_TO_17 = [
           title: 'Gatekeeper Steric Escape (V555M)',
           actor: 'Mutated Gatekeeper Residue → Pan-FGFR Failure',
           detail:
-            'Under Wave-1 erdafitinib pressure, clones acquire V555M/L gatekeeper or N540K molecular-brake mutations—demanding Wave-2 selective inhibitors engineered around V555M.'
+            'Under pan-FGFR erdafitinib pressure, clones acquire V555M/L gatekeeper or N540K molecular-brake mutations—demanding FGFR3-selective inhibitors engineered around V555M.'
         }
       ]
     },
     structuralChallenge: {
       shapeAnalogy:
-        'Four nearly identical locks on four different doors (FGFR1, FGFR2, FGFR3, FGFR4): Wave-1 master keys jammed the FGFR1 kidney-phosphate door, whereas Wave-2 precision keys exploit single-atom hinge/P-loop differences to open ONLY FGFR3.',
+        'Four nearly identical locks on four different doors (FGFR1, FGFR2, FGFR3, FGFR4): pan-FGFR1–4 inhibitors jammed the FGFR1 kidney-phosphate door, whereas FGFR3-selective inhibitors exploit single-atom hinge/P-loop differences to target ONLY FGFR3.',
       pocketDetails:
-        'The cytoplasmic tyrosine kinase domains of FGFR1, FGFR2, and FGFR3 share ~88–92% sequence identity around the ATP-binding cleft. Because bone-derived hormone FGF23 signals through renal FGFR1/α-Klotho to excrete dietary phosphate—and FGFR4 regulates hepatic bile-acid synthesis—Wave-1 pan-FGFR inhibitors (erdafitinib, infigratinib) inevitably cause severe hyperphosphatemia, nail dystrophy, central serous retinopathy, and diarrhea. Wave-2 isoform-selective pills (dabogratinib/TYRA-300 and vepugratinib/LOXO-435) exploit subtle conformational flexibility in the glycine-rich P-loop and hinge region to achieve >14–20× selectivity for FGFR3 over FGFR1 while maintaining a compact hinge geometry that accommodates the bulky V555M gatekeeper mutation.',
+        'The cytoplasmic tyrosine kinase domains of FGFR1, FGFR2, and FGFR3 share ~88–92% sequence identity around the ATP-binding cleft. Because bone-derived hormone FGF23 signals through renal FGFR1/α-Klotho to excrete dietary phosphate—and FGFR4 regulates hepatic bile-acid synthesis—first-generation pan-FGFR1–4 inhibitors (erdafitinib, infigratinib) inevitably cause severe hyperphosphatemia, nail dystrophy, central serous retinopathy, and diarrhea. FGFR3-selective inhibitors (dabogratinib/TYRA-300 and vepugratinib/LOXO-435) exploit subtle conformational flexibility in the glycine-rich P-loop and hinge region to achieve >14–20× selectivity for FGFR3 over FGFR1 while maintaining a compact hinge geometry that accommodates the bulky V555M gatekeeper mutation.',
       defaultStructureKey: 'fgfr3_kinase',
       additionalStructureKeys: []
     },
@@ -1180,7 +1188,7 @@ export const DRIVERS_9_TO_17 = [
           relation: 'Homologous ATP-pocket paralog',
           direction: 'down',
           detail:
-            'Healthy kidney proximal tubules depend on FGFR1/Klotho to respond to FGF23 and excrete phosphate; Wave-1 pan-FGFR pills inhibit this accidentally.'
+            'Healthy kidney proximal tubules depend on FGFR1/Klotho to respond to FGF23 and excrete phosphate; pan-FGFR1–4 inhibitors block this accidentally.'
         }
       ],
       secondDegree: [
@@ -1261,7 +1269,7 @@ export const DRIVERS_9_TO_17 = [
     ],
     biotechBattlefield: [
       {
-        modality: 'Small-Molecule Pan-FGFR1–4 Inhibitor (Wave 1)',
+        modality: 'Small-Molecule Pan-FGFR1–4 Inhibitor (First-Generation)',
         drugName: 'Erdafitinib (Balversa)',
         company: 'Janssen / Johnson & Johnson',
         era: '2019–2026',
@@ -1277,7 +1285,7 @@ export const DRIVERS_9_TO_17 = [
         refs: ['PMID:31340094', 'PMID:37870920', 'NCT03390504']
       },
       {
-        modality: 'Small-Molecule Isoform-Selective FGFR3 Inhibitor (Wave 2)',
+        modality: 'Small-Molecule FGFR3-Selective Inhibitor (Next-Generation)',
         drugName: 'Dabogratinib (TYRA-300)',
         company: 'Tyra Biosciences',
         era: '2024–2026',
@@ -1293,7 +1301,7 @@ export const DRIVERS_9_TO_17 = [
         refs: ['PMID:41084837', 'PMID:40178985', 'NCT05544552', 'NCT06995677', 'NCT07265947']
       },
       {
-        modality: 'Small-Molecule Isoform-Selective FGFR3 Inhibitor (Wave 2)',
+        modality: 'Small-Molecule FGFR3-Selective Inhibitor (Next-Generation)',
         drugName: 'Vepugratinib (LOXO-435 / LY3866288)',
         company: 'Eli Lilly (Loxo Oncology)',
         era: '2023–2026',
@@ -1303,7 +1311,7 @@ export const DRIVERS_9_TO_17 = [
         clinicalOutcome:
           'Active Phase 1/2 FORAGER-1 trial in FGFR3-altered urothelial carcinoma and solid tumors (monotherapy and pembrolizumab/EV combinations) confirming clean FGFR3-selective clinical activity and minimal phosphate toxicity.',
         whySucceededOrFailed:
-          'Validates isoform-selective medicinal chemistry as the definitive Wave-2 replacement for pan-FGFR inhibitors in FGFR3-driven urothelial oncology.',
+          'Validates isoform-selective medicinal chemistry as the definitive FGFR3-selective replacement for pan-FGFR1–4 inhibitors in FGFR3-driven urothelial oncology.',
         sideEffects:
           'Low-grade diarrhea, fatigue, and minimal hyperphosphatemia/retinopathy relative to pan-FGFR1–4 drugs.',
         refs: ['PMID:38424198', 'NCT05614739']
@@ -1339,7 +1347,9 @@ export const DRIVERS_9_TO_17 = [
     symbol: 'ERBB2',
     proteinName: 'Human Epidermal Growth Factor Receptor 2 (HER2 / Neu)',
     roleType: 'gas_pedal',
-    roleLabel: 'Oncogene (Orphan Dimerization-Amplifier RTK Gas Pedal)',
+    roleLabel: 'Oncogene (Orphan Dimerization-Amplifier ERBB RTK)',
+    familyAndPathwayContext:
+      'ERBB receptor tyrosine kinase family (EGFR/ERBB1, HER2/ERBB2, HER3/ERBB3, HER4/ERBB4 — 4 of ~58 human RTKs) · Ligandless dimerization amplifier feeding PI3K/AKT & MAPK circuits alongside ~54 other human RTKs',
     subcellularLocation: 'Plasma membrane (transmembrane receptor tyrosine kinase)',
     molecularWeightKda: '137.9',
     oligomerState: 'Constitutively extended heterodimerization partner (1,255 aa; preferred partner of HER3/EGFR)',
@@ -1348,7 +1358,7 @@ export const DRIVERS_9_TO_17 = [
     oneLineHook:
       'An orphan receptor permanently poised to dimerize—and the 25-year showcase of oncology modality evolution from Herceptin to CNS-penetrant tucatinib to HER2-low-conquering bystander ADC Enhertu (T-DXd).',
     overview:
-      'HER2 (ERBB2) is the unique "orphan" member of the four-receptor ERBB family: it has no known soluble growth-factor ligand because its extracellular Domain II dimerization arm is permanently locked in an extended, ready-to-embrace conformation. In healthy tissues, HER2 acts as the preferred signaling amplifier for ligand-bound EGFR, HER3, and HER4 (including vital neuregulin-1/HER2/HER4 survival signaling in cardiac muscle). When breast (~15–20%) or gastric (~15–20%) cancers amplify chromosome 17q12—cramming up to 2 million HER2 copies onto the membrane—or when lung cancers acquire exon 20 kinase insertions (YVMA), HER2 forms constitutive homodimers and potent HER2:HER3 heterodimers that drive relentless PI3K/AKT and RAS/MAPK firing. No target better illustrates 25 years of drug-engineering progress: naked monoclonal antibodies (trastuzumab + pertuzumab) transformed prognosis; small-molecule TKIs evolved from EGFR-toxic lapatinib to brain-penetrant HER2-selective tucatinib (HER2CLIMB); non-cleavable ADC T-DM1 proved targeted warhead delivery yet failed in heterogeneous/HER2-low tumors; and cleavable DAR-8 TOP1i bystander ADC trastuzumab deruxtecan (Enhertu / T-DXd) shattered the HER2-low and HER2-ultralow barrier by letting membrane-permeable DXd kill neighboring low-antigen cells. Yet Enhertu also exposed the defining Wave-1 ADC walls of 2025–2026: fatal interstitial lung disease (ILD) driven by alveolar macrophage FcγR/payload uptake and pan-ADC TOP1i cross-resistance—igniting the Wave-2 race toward dual-payload and non-TOP1i ADCs.',
+      'HER2 (ERBB2) is the unique "orphan" member of the four-receptor ERBB family: it has no known soluble growth-factor ligand because its extracellular Domain II dimerization arm is permanently locked in an extended, ready-to-embrace conformation. In healthy tissues, HER2 acts as the preferred signaling amplifier for ligand-bound EGFR, HER3, and HER4 (including vital neuregulin-1/HER2/HER4 survival signaling in cardiac muscle). When breast (~15–20%) or gastric (~15–20%) cancers amplify chromosome 17q12—cramming up to 2 million HER2 copies onto the membrane—or when lung cancers acquire exon 20 kinase insertions (YVMA), HER2 forms constitutive homodimers and potent HER2:HER3 heterodimers that drive relentless PI3K/AKT and RAS/MAPK firing. No target better illustrates 25 years of drug-engineering progress: naked monoclonal antibodies (trastuzumab + pertuzumab) transformed prognosis; small-molecule TKIs evolved from EGFR-toxic lapatinib to brain-penetrant HER2-selective tucatinib (HER2CLIMB); non-cleavable ADC T-DM1 proved targeted warhead delivery yet failed in heterogeneous/HER2-low tumors; and cleavable DAR-8 TOP1i bystander ADC trastuzumab deruxtecan (Enhertu / T-DXd) shattered the HER2-low and HER2-ultralow barrier by letting membrane-permeable DXd kill neighboring low-antigen cells. Yet Enhertu also exposed the defining single-payload TOP1i ADC walls of 2025–2026: fatal interstitial lung disease (ILD) driven by alveolar macrophage FcγR/payload uptake and pan-ADC TOP1i cross-resistance—igniting the next-generation race toward dual-payload and non-TOP1i ADCs.',
     normalLifecycle: {
       summary:
         'Permanently extended on the outer membrane, HER2 waits to pair with ligand-activated EGFR, HER3, or HER4—amplifying and prolonging downstream PI3K/AKT and MAPK signals.',
@@ -1540,7 +1550,7 @@ export const DRIVERS_9_TO_17 = [
           label: 'HER2-Low / Ultralow Bystander Conquest',
           parentIds: ['adc_internalization'],
           direction: 'up',
-          therapeuticHook: 'Cleavable DAR-8 bystander ADCs (T-DXd) + Wave-2 dual-payload ADCs (KH815)',
+          therapeuticHook: 'Cleavable DAR-8 bystander ADCs (T-DXd) + dual-payload ADCs (KH815)',
           detail:
             'Turns HER2 from an oncogenic driver into a universal surface mailbox—allowing T-DXd to treat ~55% of HER2-low/ultralow breast cancers, while dual-payload ADCs tackle emerging TOP1i cross-resistance.'
         },
@@ -1549,7 +1559,7 @@ export const DRIVERS_9_TO_17 = [
           label: 'Alveolar Macrophage FcγR Uptake → Fatal Lung ILD',
           parentIds: ['adc_internalization'],
           direction: 'up',
-          therapeuticHook: 'Proactive HRCT surveillance, immediate steroids & Fc-silenced/masked Wave-2 ADCs',
+          therapeuticHook: 'Proactive HRCT surveillance, immediate steroids & Fc-silenced/masked next-generation ADCs',
           detail:
             'Lung alveolar macrophages internalize intact T-DXd via FcγR independent of HER2 and release free DXd locally, triggering interstitial lung disease (~10–15% any grade, ~1–2% fatal).'
         },
@@ -1644,23 +1654,23 @@ export const DRIVERS_9_TO_17 = [
         clinicalOutcome:
           'Crushed T-DM1 in DESTINY-Breast03 (HR 0.28 PFS, long-term OS benefit); conquered HER2-low (DESTINY-Breast04 mOS 23.4 vs 16.8 mo) and HER2-ultralow (DESTINY-Breast06) breast cancer, HER2-mutant NSCLC (DESTINY-Lung02, ~49% ORR), gastric cancer, and tumor-agnostic HER2 IHC 3+ solid tumors.',
         whySucceededOrFailed:
-          'Masterpiece of linker-payload physics: high DAR + stable plasma linker + permeable bystander DXd unlocked HER2-low tumors. Now faces two Wave-1 walls: fatal lung ILD and pan-TOP1i cross-resistance (motivating Wave-2 dual-payload ADCs such as KH815).',
+          'Masterpiece of linker-payload physics: high DAR + stable plasma linker + permeable bystander DXd unlocked HER2-low tumors. Now faces two single-payload TOP1i ADC walls: fatal lung ILD and pan-TOP1i cross-resistance (motivating dual-payload ADCs such as KH815).',
         sideEffects:
           'Interstitial lung disease / pneumonitis (~10–15% any grade, ~1–2% fatal Grade 5—likely via alveolar macrophage FcγR uptake), nausea/vomiting, neutropenia, alopecia, and fatigue.',
         refs: ['PMID:35320644', 'PMID:35665782', 'PMID:39282896', 'PMID:37694347', 'PMID:35963179', 'NCT03529110', 'NCT03734029', 'NCT04494425', 'NCT04644237']
       },
       {
-        modality: 'Dual-Payload ADC (Wave 2 Anti-Cross-Resistance)',
+        modality: 'Dual-Payload ADC (Next-Generation Anti-Cross-Resistance)',
         drugName: 'KH815 (TOP1i + RNA Pol II Dual-Payload ADC Class)',
-        company: 'Kanghong / Wave-2 ADC Pioneers',
+        company: 'Kanghong / Dual-Payload ADC Pioneers',
         era: '2025–2026',
         status: 'Active Clinical',
         mechanism:
           'Co-delivers two orthogonal cytotoxic mechanisms (TOP1 inhibitor + transcriptional RNA Pol II inhibitor) on a single antibody backbone to eradicate TOP1i-resistant clones simultaneously.',
         clinicalOutcome:
-          'First human dual-payload ADCs entered Phase 1 solid-tumor clinical testing in 2025–2026 specifically to overcome the TOP1i cross-resistance wave emerging after T-DXd, Dato-DXd, and sacituzumab.',
+          'First human dual-payload ADCs entered Phase 1 solid-tumor clinical testing in 2025–2026 specifically to overcome the TOP1i cross-resistance surge emerging after T-DXd, Dato-DXd, and sacituzumab.',
         whySucceededOrFailed:
-          'Directly targets the Wave-1 single-payload ADC bottleneck where sequential TOP1i ADCs lose efficacy once tumors lose SLFN11 or upregulate ABCG2 efflux pumps.',
+          'Directly targets the single-payload TOP1i ADC bottleneck where sequential TOP1i ADCs lose efficacy once tumors lose SLFN11 or upregulate ABCG2 efflux pumps.',
         sideEffects:
           'Early Phase 1 safety evaluation ongoing; key engineering hurdle is balancing dual-warhead myelosuppression and hepatotoxicity/ILD ceilings.',
         refs: ['NCT06885645']
@@ -1701,6 +1711,8 @@ export const DRIVERS_9_TO_17 = [
     proteinName: 'Oncogenic Fusion Receptor Tyrosine Kinases (ALK, ROS1, RET)',
     roleType: 'gas_pedal',
     roleLabel: 'Oncogene (Constitutively Dimerized Chromosomal Fusion Kinases)',
+    familyAndPathwayContext:
+      'Three distinct receptor tyrosine kinases (ALK, ROS1, RET — 3 of ~58 human RTKs; Insulin-receptor/ROS/RET subfamilies) · Normally tissue-restricted kinases that aberrantly activate MAPK, PI3K/AKT & JAK/STAT when fused',
     subcellularLocation: 'Cytoplasm (chimeric fusion proteins) / Plasma membrane (full-length RET)',
     molecularWeightKda: '176.4 / 263.9 / 124.3',
     oligomerState: 'Coiled-coil-driven constitutive homodimer/oligomer (e.g., EML4–ALK, CD74–ROS1, KIF5B–RET)',
@@ -1709,7 +1721,7 @@ export const DRIVERS_9_TO_17 = [
     oneLineHook:
       'Chromosomal fusions weld silent kinases into hyperactive cytoplasmic dimers in non-smoker lung and thyroid cancers—sparking a four-generation TKI arms race conquering brain metastases and solvent-front mutations (G1202R/G2032R/G810R).',
     overview:
-      'ALK, ROS1, and RET are structurally related receptor tyrosine kinases that are normally silenced or tightly restricted in adult lung epithelium. In non-smoker lung adenocarcinomas (and papillary/medullary thyroid cancers for RET), chromosomal inversions or translocations splice the intact intracellular kinase domain onto an abundantly expressed partner carrying a coiled-coil dimerization domain (EML4–ALK, CD74–ROS1, KIF5B–RET). Forced permanently together in the cytoplasm, these chimeric fusion kinases fire MAPK, PI3K/AKT, and JAK/STAT3 relentlessly—yet because tumors are 100% addicted to a single deep, druggable ATP pocket, they represent one of precision oncology’s greatest home runs. The clinical story is a breathtaking four-generation structural arms race against two recurring escape routes: central nervous system (brain) relapse and bulky "solvent-front" glycine-to-arginine resistance mutations (ALK G1202R, ROS1 G2032R, RET G810R) that physically slap bulky pills out of the ATP pocket. Evolution from crizotinib → alectinib → macrocyclic lorlatinib delivered an unprecedented >5-year median PFS in ALK+ NSCLC (CROWN: 60% progression-free at 5 years!), albeit with unique CNS neurocognitive/lipid side effects driven partly by off-target brain TRKB blockade. Wave-4 TRK-sparing macrocycles—Nuvalent/GSK’s zidesamtinib (NVL-520 / Jideytro, FDA approved July 2026 for ROS1+) and neladalkib (NVL-655, ALK)—now conquer solvent-front and lorlatinib-resistant compound double mutations while protecting the brain.',
+      'ALK, ROS1, and RET are structurally related receptor tyrosine kinases that are normally silenced or tightly restricted in adult lung epithelium. In non-smoker lung adenocarcinomas (and papillary/medullary thyroid cancers for RET), chromosomal inversions or translocations splice the intact intracellular kinase domain onto an abundantly expressed partner carrying a coiled-coil dimerization domain (EML4–ALK, CD74–ROS1, KIF5B–RET). Forced permanently together in the cytoplasm, these chimeric fusion kinases fire MAPK, PI3K/AKT, and JAK/STAT3 relentlessly—yet because tumors are 100% addicted to a single deep, druggable ATP pocket, they represent one of precision oncology’s greatest home runs. The clinical story is a breathtaking four-generation structural arms race against two recurring escape routes: central nervous system (brain) relapse and bulky "solvent-front" glycine-to-arginine resistance mutations (ALK G1202R, ROS1 G2032R, RET G810R) that physically slap bulky pills out of the ATP pocket. Evolution from crizotinib → alectinib → macrocyclic lorlatinib delivered an unprecedented >5-year median PFS in ALK+ NSCLC (CROWN: 60% progression-free at 5 years!), albeit with unique CNS neurocognitive/lipid side effects driven partly by off-target brain TRKB blockade. Fourth-generation TRK-sparing macrocycles—Nuvalent/GSK’s zidesamtinib (NVL-520 / Jideytro, FDA approved July 2026 for ROS1+) and neladalkib (NVL-655, ALK)—now conquer solvent-front and lorlatinib-resistant compound double mutations while protecting the brain.',
     normalLifecycle: {
       summary:
         'Full-length ALK, ROS1, and RET play specialized roles in embryonic neural/renal development and remain transcriptionally quiet or ligand-gated (GDNF/GFRα for RET) in healthy adult lung.',
@@ -2060,6 +2072,8 @@ export const DRIVERS_9_TO_17 = [
     proteinName: 'Mothers Against Decapentaplegic Homolog 4 (DPC4 / Co-SMAD)',
     roleType: 'brake',
     roleLabel: 'Tumor Suppressor (Missing TGF-β Cytostatic Co-SMAD Brake)',
+    familyAndPathwayContext:
+      'SMAD transcription-factor family (SMAD4 = sole Co-SMAD among 8 human SMADs: R-SMADs 1/2/3/5/8, Co-SMAD 4, I-SMADs 6/7) · Canonical TGF-β/BMP cytostatic effector operating alongside parallel RB1, TP53, CDKN2A & Hippo brakes',
     subcellularLocation: 'Cytoplasm → Nucleus (shuttles in R-SMAD2/3 heterotrimers)',
     molecularWeightKda: '60.4',
     oligomerState: 'Heterotrimer (2× SMAD2/3 + 1× SMAD4 via C-terminal MH2 domain; 552 aa)',
@@ -2068,7 +2082,7 @@ export const DRIVERS_9_TO_17 = [
     oneLineHook:
       'Deleting SMAD4 (in ~55% of pancreatic cancer) snaps off TGF-β’s growth-arrest brake while leaving TGF-β’s collagen-wall and metastasis engine roaring—and co-deletes neighboring ME2 to create collateral metabolic lethality.',
     overview:
-      'SMAD4 (originally cloned as DPC4, "Deleted in Pancreatic Carcinoma 4") is the sole Common-Mediator SMAD (Co-SMAD) of the entire TGF-β and BMP signaling superfamily. In healthy epithelium, TGF-β acts as a potent tumor suppressor: TGF-β receptor kinases phosphorylate SMAD2/3, which immediately assemble into a 2:1 heterotrimer with SMAD4, enter the nucleus, and turn ON CDK inhibitors p15INK4B/p21 while silencing c-MYC to halt cell division. Losing SMAD4—via chromosome 18q21 deletion or MH2 trimer-interface missense mutations (R361H, D351H) in ~55% of pancreatic ductal adenocarcinoma (PDAC) and ~15–20% of colorectal cancer—creates oncology’s classic "TGF-β Paradox." The cancer cell becomes completely deaf to TGF-β’s cytostatic growth brake, yet retains non-canonical SMAD4-independent pathways (ERK, JNK, PI3K, RhoA) AND pumps copious TGF-β out into surrounding fibroblasts (CAFs) and immune cells, weaving dense, rock-hard collagen walls that physically lock killer T-cells outside the tumor. Directly drugging missing SMAD4 is impossible, and Wave-1 systemic TGF-β traps (bintrafusp alfa) crashed in Phase 3 on mucosal bleeding and poor tumor localization. Today’s two sharpest Wave-2 plays are (1) tumor-anchored bifunctional traps (Bicara’s EGFR × TGF-β ficerafusp alfa) that dissolve CAF collagen walls locally while sparing systemic vasculature, and (2) 3rd-degree collateral metabolic lethality exploiting neighboring mitochondrial Malic Enzyme 2 (ME2) co-deleted alongside SMAD4 on 18q21, which makes tumors strictly dependent on paralog ME3.',
+      'SMAD4 (originally cloned as DPC4, "Deleted in Pancreatic Carcinoma 4") is the sole Common-Mediator SMAD (Co-SMAD) of the entire TGF-β and BMP signaling superfamily. In healthy epithelium, TGF-β acts as a potent tumor suppressor: TGF-β receptor kinases phosphorylate SMAD2/3, which immediately assemble into a 2:1 heterotrimer with SMAD4, enter the nucleus, and turn ON CDK inhibitors p15INK4B/p21 while silencing c-MYC to halt cell division. Losing SMAD4—via chromosome 18q21 deletion or MH2 trimer-interface missense mutations (R361H, D351H) in ~55% of pancreatic ductal adenocarcinoma (PDAC) and ~15–20% of colorectal cancer—creates oncology’s classic "TGF-β Paradox." The cancer cell becomes completely deaf to TGF-β’s cytostatic growth brake, yet retains non-canonical SMAD4-independent pathways (ERK, JNK, PI3K, RhoA) AND pumps copious TGF-β out into surrounding fibroblasts (CAFs) and immune cells, weaving dense, rock-hard collagen walls that physically lock killer T-cells outside the tumor. Directly drugging missing SMAD4 is impossible, and first-generation systemic TGF-β traps (bintrafusp alfa) crashed in Phase 3 on mucosal bleeding and poor tumor localization. Today’s two sharpest next-generation strategies are (1) tumor-anchored bifunctional traps (Bicara’s EGFR × TGF-β ficerafusp alfa) that dissolve CAF collagen walls locally while sparing systemic vasculature, and (2) 3rd-degree collateral metabolic lethality exploiting neighboring mitochondrial Malic Enzyme 2 (ME2) co-deleted alongside SMAD4 on 18q21, which makes tumors strictly dependent on paralog ME3.',
     normalLifecycle: {
       summary:
         'SMAD4 partners with phosphorylated R-SMAD2/3 to form a nuclear transcriptional trimer that enforces epithelial growth arrest (p15/p21) and suppresses c-MYC.',
@@ -2294,7 +2308,7 @@ export const DRIVERS_9_TO_17 = [
     ],
     biotechBattlefield: [
       {
-        modality: 'Bifunctional PD-L1 × TGF-βRII Trap (Wave 1 Systemic Trap)',
+        modality: 'Bifunctional PD-L1 × TGF-βRII Trap (First-Generation Systemic Trap)',
         drugName: 'Bintrafusp Alfa (M7824)',
         company: 'Merck KGaA / GSK',
         era: '2018–2023',
@@ -2310,7 +2324,7 @@ export const DRIVERS_9_TO_17 = [
         refs: ['PMID:37597750', 'PMID:32461347', 'NCT03631706']
       },
       {
-        modality: 'Tumor-Anchored EGFR × TGF-β Trap (Wave 2 Localized Trap)',
+        modality: 'Tumor-Anchored EGFR × TGF-β Trap (Localized Next-Generation Trap)',
         drugName: 'Ficerafusp Alfa (BCA101)',
         company: 'Bicara Therapeutics',
         era: '2023–2026',
@@ -2320,7 +2334,7 @@ export const DRIVERS_9_TO_17 = [
         clinicalOutcome:
           'Two-year Phase 1/1b expansion results with pembrolizumab (JCO 2026) demonstrated deep, durable responses and survival in 1L HPV-negative R/M HNSCC; now recruiting pivotal Phase 2/3 FORTIFI-HN01.',
         whySucceededOrFailed:
-          'Replaced leaky immune-cell PD-L1 tethering with high-copy solid-tumor EGFR anchoring, concentrating TGF-β depletion in the tumor stroma with reduced severe systemic bleeding compared to Wave-1 traps.',
+          'Replaced leaky immune-cell PD-L1 tethering with high-copy solid-tumor EGFR anchoring, concentrating TGF-β depletion in the tumor stroma with reduced severe systemic bleeding compared to first-generation systemic traps.',
         sideEffects:
           'EGFR-class acneiform rash, fatigue, low-grade epistaxis/bleeding (markedly more manageable than systemic traps), and hypomagnesemia.',
         refs: ['PMID:42102329', 'PMID:40643947', 'PMID:37074042', 'NCT06788990']
@@ -2389,15 +2403,17 @@ export const DRIVERS_9_TO_17 = [
     proteinName: 'p16INK4a / p14ARF Tumor Suppressors + Co-Deleted MTAP Salvage Enzyme',
     roleType: 'brake',
     roleLabel: 'Dual Cell-Cycle/p53 Brake Locus + Co-Deleted Metabolic Synthetic-Lethality Scar',
+    familyAndPathwayContext:
+      'Chromosome 9p21.3 co-deleted tumor-suppressor & metabolic locus: CDKN2A encodes p16INK4a (1 of 4 INK4 CDK4/6 inhibitors) + p14ARF (MDM2 regulator), adjacent to MTAP (methionine/adenine salvage enzyme linking to PRMT5•MTA synthetic lethality)',
     subcellularLocation: 'Nucleus (p16INK4a, p14ARF) & Cytoplasm (MTAP trimer)',
     molecularWeightKda: '16.5 / 13.9 / 31.2',
     oligomerState: 'p16INK4a (156 aa) & p14ARF (132 aa) monomers; MTAP homotrimer (283 aa/subunit)',
     physicalSizeNm: '7.5',
-    druggabilityRating: 'Cracked via Wave-2 Synthetic Lethality (MTA-Cooperative PRMT5)',
+    druggabilityRating: 'Cracked via Synthetic Lethality (MTA-Cooperative PRMT5 Inhibitors)',
     oneLineHook:
-      'One 9p21 deletion wipes out BOTH RB1’s brake (p16), p53’s bodyguard (p14ARF), AND neighboring MTAP in ~15% of all solid tumors—trapping MTA metabolite exclusively inside cancer cells to unlock marrow-sparing Wave-2 PRMT5 pills.',
+      'One 9p21 deletion wipes out BOTH RB1’s brake (p16), p53’s bodyguard (p14ARF), AND neighboring MTAP in ~15% of all solid tumors—trapping MTA metabolite exclusively inside cancer cells to unlock marrow-sparing MTA-cooperative PRMT5 inhibitors.',
     overview:
-      'Chromosome 9p21.3 is one of the most astonishing genetic architectures in human biology. The CDKN2A locus encodes TWO completely unrelated tumor-suppressor proteins from overlapping exons read in shifted reading frames: p16INK4a (16.5 kDa), which clamps CDK4/6 to keep RB1 active, and p14ARF (13.9 kDa), which sequesters MDM2 to keep p53 alive. Deleting 9p21 thus cripples both the RB1 and p53 tumor-suppressor pillars in a single blow across ~15% of ALL human solid tumors (including ~40–50% of GBM, ~30–40% of mesothelioma, ~20–25% of PDAC and bladder cancer, and ~15% of NSCLC and melanoma). Crucially, just ~100 kb away sits an innocent bystander metabolic housekeeping enzyme—MTAP (methylthioadenosine phosphorylase)—which gets homozygously co-deleted alongside CDKN2A. Losing MTAP causes its substrate, 5′-methylthioadenosine (MTA), to pile up 5–20× ONLY inside MTAP-deleted cancer cells, where MTA partially binds and poisons the essential RNA-splicing methyltransferase PRMT5. Wave-1 non-cooperative PRMT5 inhibitors (GSK3326595) hit PRMT5 equally in healthy bone marrow and crashed on severe thrombocytopenia and anemia. In 2024–2026, Wave-2 MTA-cooperative PRMT5 inhibitors (Amgen’s AMG 193/anvumetostat, BMS’s BMS-986504/MRTX1719, Tango’s TNG462/vopimetostat and brain-penetrant TNG456)—plus synergistic SAM-depleting MAT2A inhibitors (IDE397)—cracked 9p21 deletion wide open by binding ONLY the cancer-exclusive PRMT5•MTA complex while completely sparing healthy marrow.',
+      'Chromosome 9p21.3 is one of the most astonishing genetic architectures in human biology. The CDKN2A locus encodes TWO completely unrelated tumor-suppressor proteins from overlapping exons read in shifted reading frames: p16INK4a (16.5 kDa), which clamps CDK4/6 to keep RB1 active, and p14ARF (13.9 kDa), which sequesters MDM2 to keep p53 alive. Deleting 9p21 thus cripples both the RB1 and p53 tumor-suppressor pillars in a single blow across ~15% of ALL human solid tumors (including ~40–50% of GBM, ~30–40% of mesothelioma, ~20–25% of PDAC and bladder cancer, and ~15% of NSCLC and melanoma). Crucially, just ~100 kb away sits an innocent bystander metabolic housekeeping enzyme—MTAP (methylthioadenosine phosphorylase)—which gets homozygously co-deleted alongside CDKN2A. Losing MTAP causes its substrate, 5′-methylthioadenosine (MTA), to pile up 5–20× ONLY inside MTAP-deleted cancer cells, where MTA partially binds and poisons the essential RNA-splicing methyltransferase PRMT5. Early clinical non-cooperative SAM-competitive/substrate-competitive PRMT5 inhibitors (GSK3326595) inhibited PRMT5 equally in healthy bone marrow and crashed on severe thrombocytopenia and anemia. Learning from that marrow toxicity ceiling, teams in 2024–2026 engineered MTA-cooperative PRMT5 inhibitors (Amgen’s AMG 193/anvumetostat, BMS’s BMS-986504/MRTX1719, Tango’s TNG462/vopimetostat and brain-penetrant TNG456)—plus synergistic SAM-depleting MAT2A inhibitors (IDE397)—that bind ONLY the cancer-exclusive PRMT5•MTA complex while sparing healthy marrow.',
     normalLifecycle: {
       summary:
         'CDKN2A simultaneously shields RB1 (via p16INK4a) and p53 (via p14ARF), while neighboring MTAP recycles polyamine-byproduct MTA back into methionine and adenine salvage pathways.',
@@ -2465,18 +2481,18 @@ export const DRIVERS_9_TO_17 = [
             'Accumulated MTA slips into PRMT5’s SAM cofactor pocket, partially inhibiting PRMT5 and exposing a unique composite binding surface (PRMT5•MTA) absent from healthy tissues.'
         },
         {
-          title: 'Wave-2 Cooperative Trapping → Spliceosome Collapse',
+          title: 'MTA-Cooperative Trapping → Spliceosome Collapse',
           actor: 'MTA-Cooperative PRMT5 Inhibitor (AMG 193 / BMS-986504 / TNG462)',
           detail:
-            'Wave-2 pills lock onto the PRMT5•MTA complex specifically, halting Sm-protein symmetric dimethylation (SDMA), triggering catastrophic intron retention, DNA damage, and selective tumor death.'
+            'MTA-cooperative PRMT5 inhibitors lock onto the PRMT5•MTA complex specifically, halting Sm-protein symmetric dimethylation (SDMA), triggering catastrophic intron retention, DNA damage, and selective tumor death.'
         }
       ]
     },
     structuralChallenge: {
       shapeAnalogy:
-        'A two-key nuclear launch box: Wave-1 PRMT5 inhibitors forced the lock open in EVERY cell (crushing healthy bone marrow); Wave-2 inhibitors require the cancer-only MTA metabolite key to be sitting in the pocket FIRST before the drug can click shut.',
+        'A two-key nuclear launch box: non-cooperative PRMT5 inhibitors forced the lock open in EVERY cell (crushing healthy bone marrow); MTA-cooperative inhibitors require the cancer-only MTA metabolite key to be sitting in the pocket FIRST before the drug can click shut.',
       pocketDetails:
-        'The PRMT5:MEP50 octamer catalyzes symmetric dimethylation of arginines using SAM as methyl donor. Wave-1 inhibitors (GSK3326595, JNJ-64619178) bound either the SAM site directly or cooperatively with SAM—inhibiting PRMT5 potently in healthy hematopoietic stem cells and causing lethal marrow cytopenias. Cryo-EM and X-ray co-crystal structures of PRMT5•MTA bound to Wave-2 fragment-derived inhibitors (e.g., MRTX1719 / AMG 193 / TNG456) reveal a tight hydrophobic/H-bond contact directly against the uncharged thiomethyl tail of MTA (which sterically clashes with the positively charged sulfonium methyl group of SAM!). This single-atom steric discrimination produces >20–100× selectivity for MTAP-deleted tumors over healthy bone marrow. Second-wave chemistry (TNG456) further optimized low efflux and polar surface area to cross the blood–brain barrier for ~50% MTAP-deleted glioblastoma.',
+        'The PRMT5:MEP50 octamer catalyzes symmetric dimethylation of arginines using SAM as methyl donor. Non-cooperative SAM-competitive/substrate-competitive inhibitors (GSK3326595, JNJ-64619178) bound either the SAM site directly or cooperatively with SAM—inhibiting PRMT5 potently in healthy hematopoietic stem cells and causing lethal marrow cytopenias. Cryo-EM and X-ray co-crystal structures of PRMT5•MTA bound to MTA-cooperative fragment-derived inhibitors (e.g., MRTX1719 / AMG 193 / TNG456) reveal a tight hydrophobic/H-bond contact directly against the uncharged thiomethyl tail of MTA (which sterically clashes with the positively charged sulfonium methyl group of SAM!). This single-atom steric discrimination produces >20–100× selectivity for MTAP-deleted tumors over healthy bone marrow. Brain-penetrant MTA-cooperative chemistry (TNG456) further optimized low efflux and polar surface area to cross the blood–brain barrier for ~50% MTAP-deleted glioblastoma.',
       defaultStructureKey: 'prmt5_mta_inhibitor',
       additionalStructureKeys: []
     },
@@ -2552,7 +2568,7 @@ export const DRIVERS_9_TO_17 = [
           parentIds: ['mta_metabolite'],
           direction: 'up',
           detail:
-            'MTA binds PRMT5’s cofactor site, creating an exclusive composite pocket that Wave-2 cooperative inhibitors trap with >20–100× tumor selectivity.'
+            'MTA binds PRMT5’s cofactor site, creating an exclusive composite pocket that MTA-cooperative PRMT5 inhibitors trap with >20–100× tumor selectivity.'
         },
         {
           id: 'mat2a_sam_ratio',
@@ -2574,12 +2590,12 @@ export const DRIVERS_9_TO_17 = [
       thirdDegree: [
         {
           id: 'marrow_sparing_prmt5',
-          label: 'Marrow-Sparing Spliceosome Collapse (Wave-2 PRMT5)',
+          label: 'Marrow-Sparing Spliceosome Collapse (MTA-Cooperative PRMT5)',
           parentIds: ['prmt5_mta_complex'],
           direction: 'up',
           therapeuticHook: 'MTA-cooperative PRMT5 pills (AMG 193, BMS-986504, TNG462, CNS-penetrant TNG456)',
           detail:
-            'Locks PRMT5•MTA shut exclusively inside MTAP-null tumors—shattering RNA splicing (SDMA loss) while completely avoiding Wave-1 bone-marrow thrombocytopenia.'
+            'Locks PRMT5•MTA shut exclusively inside MTAP-null tumors—shattering RNA splicing (SDMA loss) while completely avoiding non-cooperative bone-marrow thrombocytopenia.'
         },
         {
           id: 'mat2a_prmt5_synergy',
@@ -2623,7 +2639,7 @@ export const DRIVERS_9_TO_17 = [
     ],
     biotechBattlefield: [
       {
-        modality: 'Small-Molecule Non-Cooperative PRMT5 Inhibitor (Wave 1)',
+        modality: 'Small-Molecule Non-Cooperative PRMT5 Inhibitor (First-Generation)',
         drugName: 'GSK3326595 (Pemrametostat) / JNJ-64619178',
         company: 'GSK (Epizyme) / Janssen',
         era: '2016–2025',
@@ -2631,7 +2647,7 @@ export const DRIVERS_9_TO_17 = [
         mechanism:
           'First-generation substrate- or SAM-competitive PRMT5 inhibitors that blocked PRMT5 identically in MTAP-deleted cancer cells and healthy MTAP-intact tissues.',
         clinicalOutcome:
-          'Phase 1/1b METEOR-1 (NCT02783300, Ann Oncol 2025) delivered modest clinical activity capped sharply by severe on-target hematologic toxicities, leading to discontinuation of Wave-1 non-cooperative PRMT5 programs.',
+          'Phase 1/1b METEOR-1 (NCT02783300, Ann Oncol 2025) delivered modest clinical activity capped sharply by severe on-target hematologic toxicities, leading to discontinuation of first-generation non-cooperative PRMT5 programs.',
         whySucceededOrFailed:
           'Classic narrow-window failure: because healthy bone marrow requires PRMT5 for normal RNA splicing, non-cooperative drugs crushed platelets and red blood cells before achieving sustained tumor eradication.',
         sideEffects:
@@ -2639,7 +2655,7 @@ export const DRIVERS_9_TO_17 = [
         refs: ['PMID:40935292', 'NCT02783300']
       },
       {
-        modality: 'Small-Molecule MTA-Cooperative PRMT5 Inhibitor (Wave 2)',
+        modality: 'Small-Molecule MTA-Cooperative PRMT5 Inhibitor',
         drugName: 'Anvumetostat (AMG 193)',
         company: 'Amgen',
         era: '2023–2026',
@@ -2655,7 +2671,7 @@ export const DRIVERS_9_TO_17 = [
         refs: ['PMID:39293516', 'PMID:39282709', 'PMID:40146197', 'NCT05094336', 'NCT05975073']
       },
       {
-        modality: 'Small-Molecule MTA-Cooperative PRMT5 Inhibitor (Wave 2)',
+        modality: 'Small-Molecule MTA-Cooperative PRMT5 Inhibitor',
         drugName: 'BMS-986504 (MRTX1719)',
         company: 'Bristol Myers Squibb (Mirati)',
         era: '2023–2026',
@@ -2667,11 +2683,11 @@ export const DRIVERS_9_TO_17 = [
         whySucceededOrFailed:
           'Validated the exact same MTA-cooperative pocket physics across a distinct chemical scaffold, confirming class-wide marrow sparing.',
         sideEffects:
-          'Mild-to-moderate fatigue, nausea, and low-grade rash without Wave-1 hematologic dose-limiting toxicity.',
+          'Mild-to-moderate fatigue, nausea, and low-grade rash without non-cooperative hematologic dose-limiting toxicity.',
         refs: ['PMID:37552839', 'PMID:35041419', 'NCT05245500']
       },
       {
-        modality: 'Small-Molecule MTA-Cooperative PRMT5 Inhibitors (Wave 2 + Brain-Penetrant)',
+        modality: 'Small-Molecule MTA-Cooperative PRMT5 Inhibitors (Selective & Brain-Penetrant)',
         drugName: 'Vopimetostat (TNG462) & Brain-Penetrant TNG456',
         company: 'Tango Therapeutics',
         era: '2024–2026',
@@ -2681,7 +2697,7 @@ export const DRIVERS_9_TO_17 = [
         clinicalOutcome:
           'TNG462 active in Phase 1/2 monotherapy and PDAC/NSCLC combinations (including RAS inhibitors); TNG456 entered Phase 1/2 (NCT06810544; J Med Chem 2026) targeting ~50% MTAP-deleted glioblastoma and CNS solid tumors.',
         whySucceededOrFailed:
-          'Pushes Wave-2 selectivity even higher while opening glioblastoma—the highest-prevalence (~48%) MTAP-deleted human tumor—via rational BBB engineering.',
+          'Pushes MTA-cooperative selectivity even higher while opening glioblastoma—the highest-prevalence (~48%) MTAP-deleted human tumor—via rational BBB engineering.',
         sideEffects:
           'Favorable marrow-sparing safety profile; low-grade GI events, fatigue, and manageable lab monitoring.',
         refs: ['PMID:42150143', 'NCT05732831', 'NCT06810544', 'NCT06922591']
@@ -2735,18 +2751,20 @@ export const DRIVERS_9_TO_17 = [
     id: 'stk11',
     rank: 17,
     symbol: 'STK11',
-    proteinName: 'Serine/Threonine Kinase 11 (LKB1 Master Energy-Sensor Kinase)',
+    proteinName: 'Serine/Threonine Kinase 11 (LKB1 Upstream Energy-Sensor Kinase)',
     roleType: 'brake',
     roleLabel: 'Tumor Suppressor (Missing Metabolic Energy-Stress & STING/Immune Brake)',
+    familyAndPathwayContext:
+      'LKB1/STK11 serine/threonine kinase (1 of ~518 human kinases; obligate STRADα/MO25α complex) · Upstream activator of 14 AMPK-related metabolic & polarity kinases (AMPKα1/2, SIK1–3, MARK1–4, NUAK1/2, BRSK1/2, SNRK) alongside mTORC1/TSC1/2',
     subcellularLocation: 'Nucleus → Cytoplasm (obligate LKB1:STRADα:MO25α heterotrimer)',
     molecularWeightKda: '48.6',
     oligomerState: 'Heterotrimer (433 aa LKB1 kinase + STRADα pseudokinase + MO25α scaffold)',
     physicalSizeNm: '9.0',
     druggabilityRating: 'Undrugged Directly (Immuno-Metabolic & Cytokine Rescue)',
     oneLineHook:
-      'The master AMPK/SIK energy-stress kinase lost in ~15–20% of lung cancer—epigenetically silencing STING and flooding the tumor with neutrophils to cause brutal primary Keytruda resistance, now being cracked by α/β-biased IL-2 (STK-012) and CTLA-4 rescue.',
+      'An upstream AMPK/SIK energy-stress kinase (activating 14 AMPK-related kinases) lost in ~15–20% of lung cancer—epigenetically silencing STING and flooding the tumor with neutrophils to cause brutal primary Keytruda resistance, now being cracked by α/β-biased IL-2 (STK-012) and CTLA-4 rescue.',
     overview:
-      'STK11 (encoding LKB1) is the cell’s master metabolic emergency-brake and epithelial-polarity kinase. Assembled in an obligate heterotrimer with pseudokinase STRADα and scaffold MO25α, LKB1 sits atop a family of 14 AMPK-related kinases—most critically AMPKα1/2 (which senses low ATP/high AMP to shut off mTORC1 anabolism and turn on ULK1 survival autophagy) and the Salt-Inducible Kinases SIK1–3 (which mediate LKB1’s primary tumor-suppressive transcriptional braking in lung epithelium). Biallelic STK11 inactivation occurs in ~15–20% of lung adenocarcinomas (often co-mutated with KRAS and KEAP1) and is the single strongest genomic driver of primary resistance to anti-PD-1 checkpoint inhibitors like Keytruda—dropping response rates in KRAS-mutant NSCLC from ~30% down to ~7% even when tumor mutational burden is high. Mechanistically, LKB1 loss executes a devastating immune triple-hit: mitochondrial/metabolic dysregulation drives DNMT1/EZH2 epigenetic silencing of STING (blinding the tumor to cytosolic DNA alarms), loss of SIK braking unleashes IL-6 and G-CSF to flood the TME with immunosuppressive neutrophils/MDSCs, and unrestrained mTORC1 pumps out lactic acid. Because missing LKB1 cannot be restored directly, 2024–2026 oncology cracked this cold-tumor wall from two angles: immune rescue via CTLA-4 + PD-(L)1 dual blockade (POSEIDON, Skoulidis Nature 2024) and Synthekine’s α/β-biased IL-2 partial agonist STK-012 (hitting 50–61% ORR in PD-L1-negative / STK11-mutant NSCLC in 2026!), alongside 3rd-degree energetic-crisis vulnerabilities (mTOR/ULK1/mitochondrial stress).',
+      'STK11 (encoding LKB1) is a central metabolic energy-stress and epithelial-polarity kinase operating alongside mTORC1/TSC1–2 and parallel tumor-suppressor networks. Assembled in an obligate heterotrimer with pseudokinase STRADα and scaffold MO25α, LKB1 sits atop a family of 14 AMPK-related kinases—most critically AMPKα1/2 (which senses low ATP/high AMP to shut off mTORC1 anabolism and turn on ULK1 survival autophagy) and the Salt-Inducible Kinases SIK1–3 (which mediate LKB1’s primary tumor-suppressive transcriptional braking in lung epithelium). Biallelic STK11 inactivation occurs in ~15–20% of lung adenocarcinomas (often co-mutated with KRAS and KEAP1) and is the single strongest genomic driver of primary resistance to anti-PD-1 checkpoint inhibitors like Keytruda—dropping response rates in KRAS-mutant NSCLC from ~30% down to ~7% even when tumor mutational burden is high. Mechanistically, LKB1 loss executes a devastating immune triple-hit: mitochondrial/metabolic dysregulation drives DNMT1/EZH2 epigenetic silencing of STING (blinding the tumor to cytosolic DNA alarms), loss of SIK braking unleashes IL-6 and G-CSF to flood the TME with immunosuppressive neutrophils/MDSCs, and unrestrained mTORC1 pumps out lactic acid. Because missing LKB1 cannot be restored directly, 2024–2026 oncology cracked this cold-tumor wall from two angles: immune rescue via CTLA-4 + PD-(L)1 dual blockade (POSEIDON, Skoulidis Nature 2024) and Synthekine’s α/β-biased IL-2 partial agonist STK-012 (hitting 50–61% ORR in PD-L1-negative / STK11-mutant NSCLC in 2026!), alongside 3rd-degree energetic-crisis vulnerabilities (mTOR/ULK1/mitochondrial stress).',
     normalLifecycle: {
       summary:
         'Assembled with STRADα and MO25α, LKB1 phosphorylates AMPK and SIK1–3 whenever cellular ATP drops, braking mTORC1 growth, inducing ULK1 autophagy, and keeping STING and epithelial polarity intact.',
@@ -2761,7 +2779,7 @@ export const DRIVERS_9_TO_17 = [
           title: 'AMPK Activation Under Energy Stress',
           actor: 'LKB1 → p-AMPKα (Thr172)',
           detail:
-            'When ATP falls and AMP rises, AMP exposes Thr172 on AMPKα for LKB1 phosphorylation—activating the cell’s master energy conservation switch.'
+            'When ATP falls and AMP rises, AMP exposes Thr172 on AMPKα for LKB1 phosphorylation—activating a central cellular energy-conservation switch.'
         },
         {
           title: 'mTORC1 Braking & ULK1 Autophagy Induction',
@@ -2817,7 +2835,7 @@ export const DRIVERS_9_TO_17 = [
           title: 'G-CSF / IL-6 Neutrophil & MDSC Flood',
           actor: 'CRTC/NF-κB → G-CSF, CXCL7, IL-6',
           detail:
-            'Hyper-secreted cytokines pull massive waves of immunosuppressive tumor-associated neutrophils (TANs) and MDSCs into the tumor while exhausting/excluding CD8+ T-cells.'
+            'Hyper-secreted cytokines pull massive influxes of immunosuppressive tumor-associated neutrophils (TANs) and MDSCs into the tumor while exhausting/excluding CD8+ T-cells.'
         },
         {
           title: 'Primary Anti-PD-1 Failure — Yet Energetic Fragility',
@@ -2966,7 +2984,7 @@ export const DRIVERS_9_TO_17 = [
     ],
     biotechBattlefield: [
       {
-        modality: 'Engineered α/β-Biased IL-2 Partial Agonist (Wave 2 IL-2 2.0)',
+        modality: 'Engineered α/β-Biased IL-2 Partial Agonist (Next-Gen Cis-Targeted IL-2)',
         drugName: 'STK-012',
         company: 'Synthekine (Phase 2 collaboration w/ Merck)',
         era: '2024–2026',
@@ -2976,7 +2994,7 @@ export const DRIVERS_9_TO_17 = [
         clinicalOutcome:
           'Breakout 2026 Phase 1a/1b clinical readout in 1L non-squamous NSCLC (+ pembrolizumab + chemo): achieved 50–61% ORR specifically in notoriously cold PD-L1-negative and STK11/KEAP1-mutant subgroups, launching Phase 2 development with Merck.',
         whySucceededOrFailed:
-          'Flipped a decade of failed Wave-1 non-α IL-2 dogma (NKTR-214, THOR-707): proving that keeping CD25 targeting is essential to reach true tumor-reactive CD8+ T-cells inside STK11-cold tumors without triggering Proleukin ICU vascular leak.',
+          'Flipped a decade of failed first-generation non-α (CD25-ablated) IL-2 dogma (NKTR-214, THOR-707): proving that keeping CD25 targeting is essential to reach true tumor-reactive CD8+ T-cells inside STK11-cold tumors without triggering Proleukin ICU vascular leak.',
         sideEffects:
           'Dramatically reduced capillary leak syndrome (CLS) and NK-mediated toxicity vs native IL-2; manageable low-grade rash, fever/chills, and reversible lymphopenia/transaminitis.',
         refs: ['NCT05098132', 'PMID:36131080']

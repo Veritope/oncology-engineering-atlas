@@ -20,7 +20,7 @@
   --wt-soft: #EFF6FF;
   --wt-border: #BFDBFE;
 
-  --mut: #B91C1C;         /* Crimson: Oncogenic mutations / gas pedals */
+  --mut: #B91C1C;         /* Crimson: Oncogenic mutations / growth accelerators */
   --mut-soft: #FEF2F2;
   --mut-border: #FECACA;
 
@@ -2244,7 +2244,135 @@ table.editorial-table tbody tr.clickable-row:hover {
   border-top: 1px solid var(--hairline);
 }
 
+/* Whole-Cell Scale Banner (Ch. 1 Beat 1) */
+.wc-scale-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  padding: 9px 14px;
+  margin-bottom: 10px;
+  background: var(--paper-tint);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+}
+
+.wc-scale-banner strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.wc-scale-banner .wc-dot {
+  color: var(--ink-muted);
+}
+
+/* Driver Header Protein Family & Parallel-Pathway Context Bar */
+.family-context-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  padding: 11px 15px;
+  margin: 0 0 14px;
+  background: var(--wt-soft);
+  border: 1px solid var(--wt-border);
+  border-left: 3px solid var(--wt);
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.family-context-label {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wt);
+  flex-shrink: 0;
+}
+
+.family-context-text {
+  color: var(--ink-secondary);
+}
+
+.driver-role-badge,
+.editorial-table .badge {
+  white-space: normal;
+  line-height: 1.32;
+}
+
+/* Pathway Network Whole-Cell Context Strip */
+.pathway-context-note {
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--wt);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+.pathway-context-note strong {
+  color: var(--ink);
+}
+
 /* Compact adjustments for sticky stage right-hand plates */
+.scrolly-grid.is-split .scrolly-stage .figure-head {
+  padding: 11px 16px 9px;
+  gap: 6px 12px;
+}
+
+.scrolly-grid.is-split .scrolly-stage .figure-title {
+  font-size: 1.06rem;
+  line-height: 1.24;
+}
+
+.scrolly-grid.is-split .scrolly-stage .figure-controls {
+  padding: 8px 16px;
+  gap: 5px;
+}
+
+.scrolly-grid.is-split .scrolly-stage .figure-controls .ctrl-btn {
+  padding: 4px 8px;
+  font-size: 0.74rem;
+}
+
+.scrolly-grid.is-split .scrolly-stage .figure-body {
+  padding: 12px 16px;
+}
+
+.scrolly-grid.is-split .scrolly-stage .figure-caption {
+  padding: 10px 16px 12px;
+}
+
+.scrolly-grid.is-split .scrolly-stage .tme-telemetry {
+  gap: 8px;
+}
+
+.scrolly-grid.is-split .scrolly-stage .telem-box {
+  min-width: 0;
+  padding: 8px 10px;
+}
+
+.scrolly-grid.is-split .scrolly-stage .telem-label {
+  overflow-wrap: anywhere;
+}
+
+.scrolly-grid.is-split .scrolly-stage .telem-val {
+  font-size: 0.8rem;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 .scrolly-grid.is-split .organ-layout {
   grid-template-columns: 205px minmax(0, 1fr);
   gap: 14px;

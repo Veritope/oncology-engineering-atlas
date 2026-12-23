@@ -830,7 +830,7 @@ export function mountModalitiesStudio(container) {
         il2Variant === 'native'
           ? 'NATIVE IL-2 (PROLEUKIN): FIRES ALL RECEPTORS IN BLOOD → ICU CAPILLARY LEAK SYNDROME'
           : il2Variant === 'nktr214'
-          ? 'NKTR-214 (WAVE-1 PEG): HYDROLYZES IN BLOODSTREAM → SLOW-DRIP TREG & ENDOTHELIAL ACTIVATION'
+          ? 'NKTR-214 (RANDOM PEG-IL-2): HYDROLYZES IN BLOODSTREAM → SLOW-DRIP TREG & ENDOTHELIAL ACTIVATION'
           : il2Variant === 'wtx124'
           ? 'WTX-124 (PROTEASE CAGE): LOCKED IN BLOOD → TUMOR PROTEASES UNMASK WT IL-2 ONLY IN TME'
           : 'STK-012 (αβ-BIASED): RETAINS CD25 (α) + β, WEAKENS γ → SELECTIVELY FIRES CD25+ TUMOR CD8+ KILLERS!',
@@ -873,7 +873,7 @@ export function mountModalitiesStudio(container) {
       ctx.font = '600 11px "Inter", sans-serif';
       ctx.fillText(
         il2Variant === 'stk012'
-          ? 'Why STK-012 broke Wave-1 dogma: activated intratumoral CD8+ killers express CD25, whereas blood NK cells lack CD25!'
+          ? 'Why STK-012 broke 1st-Gen non-α dogma: activated intratumoral CD8+ killers express CD25, whereas blood NK cells lack CD25!'
           : il2Variant === 'wtx124'
           ? 'Albumin tail keeps caged WTX-124 circulating in blood for days; any active IL-2 that leaks out flushes rapidly via kidneys (<60 kDa).'
           : il2Variant === 'nktr214'

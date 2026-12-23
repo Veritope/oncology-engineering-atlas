@@ -7,7 +7,7 @@ import {
   MODALITIES_TABLE,
   PHYSICS_WALLS,
   INDUSTRY_BATTLEFIELD,
-  WAVE2_LESSONS,
+  NEXTGEN_LESSONS,
 } from './data/foundations.js';
 import { CH_DISCOVERY_ANTIBODIES } from './data/ch_discovery_antibodies.js';
 import { CH_DRUG_ENGINEERING } from './data/ch_drug_engineering.js';
@@ -44,6 +44,12 @@ import {
   mountIndustryTimelineVisual,
   mountBattlefieldSummaryVisual,
 } from './animations/visual_extras.js';
+import { mountSignalingHighwayAtlas } from './animations/signaling_atlas.js';
+import {
+  mountImmuneCastCycle,
+  mountProteomeDruggabilityMap,
+  mountCellularDisposalLab,
+} from './animations/systems_context.js';
 
 // ============================================================================
 // DOM References & Global State
@@ -152,11 +158,11 @@ function statusBadgeClass(status) {
 }
 
 function roleLabelShort(roleType) {
-  if (roleType === 'gas_pedal') return 'Stuck Gas Pedal';
-  if (roleType === 'brake') return 'Missing Brake';
-  if (roleType === 'neo_enzyme') return 'Neo-Enzyme';
-  if (roleType === 'brake_to_gas') return 'Brake → Gas';
-  return roleType || 'Driver';
+  if (roleType === 'gas_pedal') return 'Oncogene (1 of Many Growth Accelerators)';
+  if (roleType === 'brake') return 'Tumor Suppressor (1 of Many Checkpoints)';
+  if (roleType === 'neo_enzyme') return 'Neo-Enzyme (Altered Metabolic Pathway)';
+  if (roleType === 'brake_to_gas') return 'Suppressor → Oncogene Circuit';
+  return roleType || 'Spotlight Driver Hub';
 }
 
 function levelDisplayName(lvl) {
@@ -291,6 +297,7 @@ function driverSearchBlob(d) {
     d.symbol,
     d.proteinName,
     d.roleLabel,
+    d.familyAndPathwayContext,
     d.oneLineHook,
     d.subcellularLocation,
     ...(d.cancers ?? []).map((c) => c.cancerName),
@@ -443,7 +450,7 @@ function renderSidebar(activeHash, query = '') {
     : '';
 
   const driversHtml = driversFiltered.length
-    ? `<div class="nav-section-label">Part II · 25 Master Drivers</div>` +
+    ? `<div class="nav-section-label">Part II · 25 Spotlight Drivers</div>` +
       driversFiltered
         .map((d) => {
           const h = `#driver/${d.id}`;
@@ -1071,9 +1078,9 @@ function renderHome() {
   let roleFilter = 'all';
 
   const HOME_LEADS = {
-    eli5: 'Welcome to a visual, plain-English journey inside cancer and modern medicine. Read from start to finish with live interactive animations pinned right beside the story—switching anytime between ELI5, High School, and PhD depth.',
-    hs: 'An interactive scrollytelling textbook connecting cell-cycle checkpoints, all 9 Darwinian immune-escape defenses, physical drug scale, antibody & molecular-glue engineering, clinical translation, verified 3D protein structures, and the 25 master driver genes behind human cancer.',
-    phd: 'A first-principles molecular oncology & drug-engineering monograph covering cell-cycle genetics, TME immune-escape layers, DEL/FBDD/isoTOP-ABPP & bispecific Fc/FcRn design, oral/helicon/synthetic-biology engineering, next-gen cell/TCE/LNP/alpha modalities, translational MABEL/CMC, PK/PD/resistance, RCSB 3D coordinates, and 25 master cancer drivers.',
+    eli5: 'Welcome to a visual, plain-English journey inside a ~10,000-protein human cell, how cancer hijacks parallel biological circuits, and how modern drugs fight back—with live interactive animations pinned right beside the story and instant switching between ELI5, High School, and PhD depth.',
+    hs: 'An interactive scrollytelling textbook connecting multi-pathway cell-signaling & checkpoint networks, all 9 Darwinian immune-escape defenses, physical drug scale, antibody & molecular-glue engineering, clinical translation, verified 3D protein structures, and 25 spotlight cancer driver hubs (out of ~300–500 known drivers).',
+    phd: 'A first-principles molecular oncology & drug-engineering monograph covering whole-cell signaling networks, cell-cycle genetics, TME immune-escape layers, DEL/FBDD/isoTOP-ABPP & bispecific Fc/FcRn design, oral/helicon/synthetic-biology engineering, next-gen cell/TCE/LNP/alpha modalities, translational MABEL/CMC, PK/PD/resistance, RCSB 3D coordinates, and 25 spotlight cancer driver hubs.',
   };
 
   function renderDriverDirectoryTable() {
@@ -1118,7 +1125,7 @@ function renderHome() {
       <p class="chapter-lead" data-home="lead">${escapeHtml(HOME_LEADS[currentLevel] || HOME_LEADS.hs)}</p>
       <div class="meta-strip">
         <div class="meta-cell"><span class="meta-label">Part I · Foundations</span><span class="meta-value">${ALL_FOUNDATIONS.length} Scrollytelling Chapters</span></div>
-        <div class="meta-cell"><span class="meta-label">Part II · Master Drivers</span><span class="meta-value">${ALL_DRIVERS.length} / 25 Loaded</span></div>
+        <div class="meta-cell"><span class="meta-label">Part II · Spotlight Drivers</span><span class="meta-value">${ALL_DRIVERS.length} / 25 Loaded (of ~300–500)</span></div>
         <div class="meta-cell"><span class="meta-label">Reading Depth</span><span class="meta-value" data-home="depth-val">${escapeHtml(levelDisplayName(currentLevel))} (Switch Anytime)</span></div>
         <div class="meta-cell"><span class="meta-label">Color Grammar</span><span class="meta-value"><span style="color:var(--wt);">WT</span> · <span style="color:var(--mut);">Mutant</span> · <span style="color:var(--brake);">Brake/Tox</span> · <span style="color:var(--rx);">Rescue</span></span></div>
       </div>
@@ -1137,16 +1144,16 @@ function renderHome() {
       ).join('')}
     </div>
 
-    <h2 class="section-heading">Part II · The 25 Master Cancer Drivers</h2>
+    <h2 class="section-heading">Part II · 25 Spotlight Cancer Drivers (Out of ~300–500 Known Drivers)</h2>
     <div class="prose">
-      <p>Although roughly 300–500 genes can act as cancer drivers, human oncology obeys a steep Pareto distribution: these 25 master drivers explain the majority of solid and hematologic malignancies. Select any gene to read its story beside a pinned interactive organ map, live lifecycle simulator, 3D crystal structure, 3-degrees causal network, and 20-year clinical battlefield.</p>
+      <p>Every human cell expresses ~10,000 proteins from ~20,000 genes wired into dozens of parallel signaling, checkpoint, DNA-repair, and metabolic networks. Although roughly 300–500 genes can act as recurrent cancer drivers, these 25 spotlight hubs span the highest-prevalence solid and hematologic malignancies and teach the core drug-engineering archetypes. Select any gene to inspect its protein family context, organ map, live lifecycle simulator, 3D crystal structure, time-unfolded 3-degree causal network, and 20-year clinical battlefield.</p>
     </div>
 
     <div class="filter-bar" role="group" aria-label="Filter drivers by mechanism">
       <button type="button" class="ctrl-btn active" data-home-filter="all">All 25 Drivers</button>
-      <button type="button" class="ctrl-btn" data-home-filter="gas_pedal">Stuck Gas Pedals (Oncogenes)</button>
-      <button type="button" class="ctrl-btn" data-home-filter="brake">Missing Brakes (Tumor Suppressors)</button>
-      <button type="button" class="ctrl-btn" data-home-filter="special">Neo-Enzyme / Brake→Gas</button>
+      <button type="button" class="ctrl-btn" data-home-filter="gas_pedal">Growth Accelerators (Oncogenes)</button>
+      <button type="button" class="ctrl-btn" data-home-filter="brake">Safety Checkpoints (Tumor Suppressors)</button>
+      <button type="button" class="ctrl-btn" data-home-filter="special">Neo-Enzyme / Suppressor→Oncogene</button>
     </div>
 
     <div class="table-scroll">
@@ -1258,16 +1265,16 @@ function renderFoundationCellCycle() {
   const gasBrakeHtml = `
     <div class="two-col-grid">
       <div class="info-panel">
-        <span class="badge badge-gas_pedal" style="margin-bottom:8px;">Oncogenes · Stuck Gas Pedals</span>
-        <h3>Gain-of-Function Accelerators</h3>
-        <p>A point mutation, amplification, or gene fusion locks a growth protein permanently <strong>ON</strong> (<code>KRAS</code>, <code>EGFR</code>, <code>BRAF</code>, <code>FGFR3</code>, <code>CTNNB1</code>, <code>MYC</code>). Because one stuck pedal overrides the healthy copy, mutating <strong>a single allele</strong> drives proliferation.</p>
-        <p><strong>Drug-engineering implication:</strong> Directly inhibiting, clamping, or degrading the overactive protein shuts off the oncogenic signal.</p>
+        <span class="badge badge-gas_pedal" style="margin-bottom:8px;">Oncogenes · Many Parallel Growth Accelerators</span>
+        <h3>Gain-of-Function Signaling Hubs</h3>
+        <p>Inside a cell running ~10,000 proteins across parallel signaling circuits, a point mutation, amplification, or gene fusion can lock one growth-signaling node permanently <strong>ON</strong> (such as <code>KRAS</code>, <code>EGFR</code>, <code>BRAF</code>, <code>FGFR3</code>, <code>CTNNB1</code>, or <code>MYC</code>). Because one hyperactive allele overrides normal restraint in its pathway, mutating <strong>a single copy</strong> drives proliferation.</p>
+        <p><strong>Drug-engineering implication:</strong> Directly inhibiting, clamping, or degrading the overactive protein shuts off that oncogenic highway—though parallel circuits can still mediate bypass escape.</p>
       </div>
       <div class="info-panel">
-        <span class="badge badge-brake" style="margin-bottom:8px;">Tumor Suppressors · Missing Brakes</span>
-        <h3>Loss-of-Function Safety Gates</h3>
-        <p>Mutations truncate, delete, or unfold protective checkpoints (<code>TP53</code>, <code>RB1</code>, <code>APC</code>, <code>PTEN</code>, <code>SMAD4</code>, <code>BRCA1/2</code>, <code>STK11</code>). Typically a cell must lose <strong>both copies</strong> (Knudson’s two-hit hypothesis) before the brake fails completely.</p>
-        <p><strong>Why missing brakes are hard to drug:</strong> If a brake pedal was ripped out of the DNA, a small molecule cannot weld a missing protein back into existence—forcing either <strong>downstream blockade</strong> or <strong>synthetic lethality</strong>.</p>
+        <span class="badge badge-brake" style="margin-bottom:8px;">Tumor Suppressors · Layered Safety Checkpoints</span>
+        <h3>Loss-of-Function Restraint Gates</h3>
+        <p>Mutations truncate, delete, or unfold protective checkpoint and DNA-repair proteins across multiple redundant systems (<code>TP53</code>, <code>RB1</code>, <code>APC</code>, <code>PTEN</code>, <code>SMAD4</code>, <code>BRCA1/2</code>, <code>STK11</code>). Typically a cell must lose <strong>both copies</strong> (Knudson’s two-hit hypothesis) before a given checkpoint fails completely.</p>
+        <p><strong>Why lost suppressors are hard to drug:</strong> If a tumor-suppressor gene is deleted from the DNA, a small molecule cannot weld a missing protein back into existence—forcing either <strong>downstream pathway blockade</strong> or <strong>synthetic lethality</strong>.</p>
       </div>
     </div>
   `;
@@ -1286,27 +1293,58 @@ function renderFoundationCellCycle() {
     </div>
   `;
 
+  const signalingAtlasBeatByLevel = {
+    eli5: {
+      visualId: 'signaling-highway-atlas',
+      kicker: 'Beat 02 · Interactive Map',
+      title: 'Untangling 6 Parallel Cell Highways Through Time (Without Spaghetti)',
+      bodyHtml: `<div class="prose">
+        <p>Textbook cell diagrams often dump forty overlapping arrows onto one frozen page—leaving readers lost—while oversimplified cartoons pretend a single protein runs the cell. Neither picture tells the truth.</p>
+        <p>Use the live <strong>6-Highway Signaling Atlas</strong> on the right to watch real multi-pathway biology unfold step-by-step from the outer membrane (<code>t=0</code>) through the cytoplasm (<code>t=2–3</code>) into the nucleus (<code>t=4–5</code>). Click <strong>Solo</strong> on any highway to isolate it, toggle <strong>Cross-Talk Arrows</strong> to watch signals jump between <code>MAPK</code>, <code>PI3K</code>, <code>WNT</code>, <code>Hippo</code>, and checkpoints, or inject a live mutation like <code>Mutate KRAS</code> or <code>Block BRAF in CRC</code> to see why tumors rewire around single drugs.</p>
+      </div>`,
+    },
+    hs: {
+      visualId: 'signaling-highway-atlas',
+      kicker: 'Beat 02 · Systems Biology',
+      title: 'Six Parallel Signaling Highways, Cross-Talk Feedback & Human Protein Families',
+      bodyHtml: `<div class="prose">
+        <p>Inside any human cell, roughly 58 surface receptor tyrosine kinases, 3 <code>RAS</code> paralogs, 4 Class-I <code>PI3K</code> catalytic subunits, developmental <code>WNT</code>/<code>Hippo</code>/<code>TGF-β</code> circuits, layered checkpoints, and metabolic sensors all fire simultaneously—with real biochemical cross-talk connecting them.</p>
+        <p>Step through the <strong>Time-Unfolded Signaling Atlas</strong> on the right (<code>t=0→5</code>) to watch phosphorylation, <code>GTP</code>, <code>PIP3</code>, and ubiquitin pulses propagate in real time. Toggle <strong>Cross-Talk Arrows</strong> to see why blocking <code>BRAF</code> in colorectal cancer unleashes an <code>EGFR</code> rebound or why blocking <code>PI3Kα</code> triggers <code>S6K1→IRS1</code> insulin feedback, and click any node to inspect its full human protein family tree.</p>
+      </div>`,
+    },
+    phd: {
+      visualId: 'signaling-highway-atlas',
+      kicker: 'Section 1.2 · PhD',
+      title: 'Time-Unfolded Multi-Pathway Signaling, Feedback Loops & Paralog Architecture',
+      bodyHtml: `<div class="prose">
+        <p>Static pathway diagrams obscure two defining realities of oncology pharmacology: <strong>paralog redundancy</strong> (e.g., <code>ERBB1–4</code>, <code>FGFR1–4</code>, <code>KRAS/NRAS/HRAS</code>, <code>ARAF/BRAF/CRAF</code>, <code>p110α/β/γ/δ</code>) and <strong>dynamic negative-feedback relief</strong> (such as <code>ERK/SPRY ⊣ EGFR</code> in <code>BRAF V600E</code> colorectal cancer and <code>S6K1 ⊣ IRS1</code> under <code>PI3Kα</code> inhibition).</p>
+        <p>Use the time-unfolded 6-highway simulator on the right to isolate individual signaling axes, reveal animated cross-talk edges, inject canonical clinical perturbations, and inspect human paralog family trees linked directly to Part II driver monographs.</p>
+      </div>`,
+    },
+  };
+
   const phdContent = () => ({
     leadHtml: `<p class="chapter-lead">${escapeHtml(ch.lead)}</p>`,
     beats: [
       {
         visualId: 'tumor-types-visual',
         kicker: 'Section 1.1 · PhD',
-        title: 'Major Human Tumor Lineages, Truncal Clones & Metastasis',
+        title: 'The ~20,000-Gene Cell, Major Tumor Lineages, Truncal Clones & Metastasis',
         bodyHtml: lineagesTableHtml + truncalMetHtml,
       },
+      signalingAtlasBeatByLevel.phd,
       {
         visualId: 'cell-cycle-sim',
-        kicker: 'Section 1.2 · PhD',
-        title: 'Cell-Cycle Checkpoints: Gas Pedals vs. Missing Brakes',
+        kicker: 'Section 1.3 · PhD',
+        title: 'Cell-Cycle Checkpoints: Growth Accelerators vs. Layered Safety Brakes',
         bodyHtml:
-          `<div class="prose"><p>Proliferation is policed by the <code>G1/S</code> restriction point (<code>CDK4/6–Cyclin D → RB1 → E2F</code>) and the <code>p14ARF → MDM2 → p53 → p21</code> oncogenic-stress and DNA-damage surveillance circuit. Use the live simulator on the right to mutate <code>KRAS</code>, delete <code>TP53</code> or <code>RB1</code>, and deploy targeted rescue.</p></div>` +
+          `<div class="prose"><p>Proliferation is policed by multiple parallel checkpoint circuits—including the <code>G1/S</code> restriction point (<code>CDK4/6–Cyclin D → RB1 → E2F</code>), the <code>p14ARF → MDM2 → p53 → p21</code> stress-surveillance hub, and the backup <code>ATR → CHK1 → WEE1</code> G2/M gate. Use the live simulator on the right to perturb <code>KRAS</code>, <code>TP53</code>, or <code>RB1</code> and test targeted rescue.</p></div>` +
           gasBrakeHtml,
       },
       {
         visualId: 'synth-lethality-sim',
-        kicker: 'Section 1.3 · PhD',
-        title: 'Drugging Missing Brakes via Synthetic Lethality',
+        kicker: 'Section 1.4 · PhD',
+        title: 'Drugging Deleted Tumor Suppressors via Synthetic Lethality',
         bodyHtml: `<div class="prose"><p>When a tumor suppressor is deleted rather than mutated into a druggable pocket, engineers exploit <strong>synthetic lethality</strong>—knocking out the single remaining redundant survival bridge that healthy cells do not exclusively depend on. Clinical proof includes <strong>PARP inhibitors</strong> in <code>BRCA1/2</code>-deficient homologous-recombination-defective tumors and <strong>MTA-cooperative PRMT5 inhibitors</strong> in <code>MTAP</code>-co-deleted tumors.</p></div>`,
       },
     ],
@@ -1317,12 +1355,27 @@ function renderFoundationCellCycle() {
     kickerHtml: `ACT I · ${ch.num.toUpperCase()}`,
     titleHtml: `<h1 class="chapter-title">${escapeHtml(ch.title)}</h1>`,
     visualSpecs: [
-      { id: 'tumor-types-visual', tabLabel: 'Lineages & Trees', mount: mountTumorTypesVisual },
+      { id: 'tumor-types-visual', tabLabel: 'Whole-Cell & Lineages', mount: mountTumorTypesVisual },
+      { id: 'signaling-highway-atlas', tabLabel: '6 Signaling Highways', mount: mountSignalingHighwayAtlas },
       { id: 'cell-cycle-sim', tabLabel: 'Cell-Cycle Sim', mount: mountCellCycleSimulator },
       { id: 'synth-lethality-sim', tabLabel: 'Synthetic Lethality', mount: mountSyntheticLethalityWidget },
     ],
-    getLevelContent: (level) =>
-      buildNarrativeLevelContent('cell-cycle', level, phdContent, lineagesTableHtml + gasBrakeHtml + truncalMetHtml),
+    getLevelContent: (level) => {
+      const content = buildNarrativeLevelContent('cell-cycle', level, phdContent, lineagesTableHtml + gasBrakeHtml + truncalMetHtml);
+      if (level !== 'phd' && Array.isArray(content.beats) && !content.beats.some((b) => b.visualId === 'signaling-highway-atlas')) {
+        const extra = signalingAtlasBeatByLevel[level] || signalingAtlasBeatByLevel.hs;
+        const updatedBeats = [
+          content.beats[0],
+          extra,
+          ...content.beats.slice(1).map((b, i) => ({
+            ...b,
+            kicker: `Beat ${String(i + 3).padStart(2, '0')}`,
+          })),
+        ];
+        return { ...content, beats: updatedBeats };
+      }
+      return content;
+    },
   });
 }
 
@@ -1368,11 +1421,11 @@ function renderFoundationImmuneEscape() {
     leadHtml: `<p class="chapter-lead">${escapeHtml(ch.lead)}</p>`,
     beats: [
       {
-        visualId: 'immune-tme-sim',
+        visualId: 'immune-cast-cycle',
         trickSync: 0,
         kicker: 'Overview · PhD',
-        title: 'Three Concentric Layers of Tumor Immune Evasion',
-        bodyHtml: `<div class="prose"><p>Immune escape organizes cleanly into three concentric defenses: <strong>Layer A</strong> (alterations on the cancer cell surface or lineage identity), <strong>Layer B</strong> (physical collagen walls and cellular bodyguards in the tumor microenvironment), and <strong>Layer C</strong> (metabolic poisoning and cytokine deafness). Scroll through Tricks 1–9 below to watch the live TME battlefield on the right demonstrate each barrier in real time.</p></div>`,
+        title: 'The 10-Lineage Immune Ecosystem & 7-Step Cancer-Immunity Cycle',
+        bodyHtml: `<div class="prose"><p>Anti-tumor immunity is never a one-on-one duel between a lone T-cell and a tumor cell. It is a multi-organ relay spanning <strong>10 distinct immune and stromal lineages</strong> (<code>cDC1</code> dendritic cells, <code>CD8+</code> cytotoxic T-cells, <code>CD4+ Th1</code> helpers, <code>FOXP3+</code> Tregs, <code>NK</code> cells, <code>M1/M2</code> macrophages, <code>MDSCs</code>, <code>B/plasma</code> cells, <code>CAFs</code>, and tumor endothelium) executing the 7-step Chen–Mellman Cancer-Immunity Cycle. Inspect the full ecosystem on the right, then scroll into <strong>Tricks 1–9</strong> below to watch tumors sabotage each layer inside the live TME battlefield.</p></div>`,
       },
       ...IMMUNE_ESCAPE_TRICKS.map((tr) => {
         const linked = (driversByTrick.get(tr.trickId) ?? []).slice(0, 6);
@@ -1403,15 +1456,29 @@ function renderFoundationImmuneEscape() {
     titleHtml: `<h1 class="chapter-title">${escapeHtml(ch.title)}</h1>`,
     visualSpecs: [
       {
+        id: 'immune-cast-cycle',
+        tabLabel: '10-Cell Immunity Cycle',
+        mount: mountImmuneCastCycle,
+      },
+      {
         id: 'immune-tme-sim',
-        tabLabel: 'Live TME Battlefield (Scroll-Synced)',
+        tabLabel: '9 Escape Tricks (TME)',
         mount: mountImmuneTmeSimulator,
       },
     ],
-    getLevelContent: (level) => buildNarrativeLevelContent('immune-escape', level, phdContent, phdTrickListHtml),
+    getLevelContent: (level) => {
+      const content = buildNarrativeLevelContent('immune-escape', level, phdContent, phdTrickListHtml);
+      if (level !== 'phd' && Array.isArray(content.beats) && content.beats.length) {
+        const updatedBeats = content.beats.map((b, idx) =>
+          idx === 0 || b.trickSync === 0 ? { ...b, visualId: 'immune-cast-cycle' } : b
+        );
+        return { ...content, beats: updatedBeats };
+      }
+      return content;
+    },
     onBeatActive: (beatMeta, handlesMap) => {
       const tmeHandle = handlesMap.get('immune-tme-sim');
-      if (tmeHandle?.focusTrickFromScroll && beatMeta.trickSync !== undefined) {
+      if (tmeHandle?.focusTrickFromScroll && beatMeta.trickSync !== undefined && beatMeta.trickSync > 0) {
         tmeHandle.focusTrickFromScroll(beatMeta.trickSync);
       }
     },
@@ -1478,7 +1545,7 @@ function renderFoundationScaleModalities() {
 // Rich Monograph Scrollytelling Renderer for Chapters 4, 5, 6, 7, 8
 // ============================================================================
 
-function renderRichFoundationChapter(chMeta, chapterData, interactiveSpecs) {
+function renderRichFoundationChapter(chMeta, chapterData, interactiveSpecs, extraOpts = {}) {
   const chNum = chMeta.number;
   document.title = `${chMeta.num}: ${chMeta.shortTitle} — Oncology Engineering Atlas`;
   setBreadcrumb(`${ACT_LABELS[chMeta.slug] || 'Part I'} · ${chMeta.num} — ${chMeta.shortTitle}`);
@@ -1551,41 +1618,101 @@ function renderRichFoundationChapter(chMeta, chapterData, interactiveSpecs) {
     titleHtml: `<h1 class="chapter-title">${formatRichInline(chapterData?.title || chMeta.title)}</h1>`,
     subheadHtml,
     visualSpecs: interactiveSpecs,
-    getLevelContent: (level) => buildNarrativeLevelContent(chMeta.slug, level, phdContent, phdDrawerInner),
+    getLevelContent: (level) => {
+      const content = buildNarrativeLevelContent(chMeta.slug, level, phdContent, phdDrawerInner);
+      let beats = Array.isArray(content.beats) ? [...content.beats] : [];
+      if (extraOpts.prependBeatByLevel) {
+        const pre = extraOpts.prependBeatByLevel[level] || extraOpts.prependBeatByLevel.hs;
+        if (pre && !beats.some((b) => b.visualId === pre.visualId)) {
+          beats = [pre, ...beats];
+        }
+      }
+      if (extraOpts.appendBeatByLevel) {
+        const app = extraOpts.appendBeatByLevel[level] || extraOpts.appendBeatByLevel.hs;
+        if (app && !beats.some((b) => b.visualId === app.visualId)) {
+          beats = [...beats, app];
+        }
+      }
+      return { ...content, beats };
+    },
   });
 }
 
 function renderFoundationDiscoveryAntibodies() {
   const chMeta = ALL_FOUNDATIONS.find((c) => c.slug === 'discovery-antibodies');
-  renderRichFoundationChapter(chMeta, CH_DISCOVERY_ANTIBODIES, [
+  renderRichFoundationChapter(
+    chMeta,
+    CH_DISCOVERY_ANTIBODIES,
+    [
+      {
+        id: 'proteome-druggability-map',
+        tabLabel: '~20k Proteome Map',
+        aliases: ['proteome', 'proteome-map', 'proteome_druggability', 'mountproteomedruggabilitymap'],
+        figureLabel: 'FIGURE 4.1 · HUMAN PROTEOME STRUCTURAL FAMILIES & MODALITY REACH',
+        title: 'The ~20,000-Gene Human Proteome: Which Discovery Engines & Modalities Reach Each Family',
+        badge: 'Proteome Landscape',
+        mount: mountProteomeDruggabilityMap,
+      },
+      {
+        id: 'hit-discovery-lab',
+        tabLabel: 'Hit Discovery',
+        aliases: ['hit-discovery', 'hit_discovery', 'mounthitdiscoverylab', 'del', 'fbdd', 'abpp'],
+        figureLabel: 'FIGURE 4.2 · SMALL-MOLECULE HIT DISCOVERY ENGINES',
+        title: 'DNA-Encoded Libraries, Fragment Linking, isoTOP-ABPP & Ultra-Large Docking',
+        badge: '4-Engine Discovery Lab',
+        mount: mountHitDiscoveryLab,
+      },
+      {
+        id: 'antibody-discovery-lab',
+        tabLabel: 'Antibody Lab',
+        aliases: ['antibody-discovery', 'antibody_discovery', 'mountantibodydiscoverylab', 'vhh', 'developability', 'display'],
+        figureLabel: 'FIGURE 4.3 · ANTIBODY DISCOVERY & DEVELOPABILITY WORKBENCH',
+        title: 'Transgenic Mice, Phage/Yeast FACS, Camelid VHH & 5-Axis Developability Gauntlet',
+        badge: 'Biologic Discovery Lab',
+        mount: mountAntibodyDiscoveryLab,
+      },
+      {
+        id: 'fc-bispecific-lab',
+        tabLabel: 'Bispecific & Fc',
+        aliases: ['fc-bispecific', 'fc_bispecific', 'mountfcbispecificlab', 'kih', 'crossmab', 'duobody', 'fcrn', 'sweeping'],
+        figureLabel: 'FIGURE 4.4 · BISPECIFIC ASSEMBLY & Fc / FcRn ENGINEERING STUDIO',
+        title: 'Chain-Pairing (KiH/CrossMab/DuoBody), Fc Effector Tuning & pH-Dependent Sweeping',
+        badge: 'Bispecific & Fc Studio',
+        mount: mountFcBispecificLab,
+      },
+    ],
     {
-      id: 'hit-discovery-lab',
-      tabLabel: 'Hit Discovery',
-      aliases: ['hit-discovery', 'hit_discovery', 'mounthitdiscoverylab', 'del', 'fbdd', 'abpp'],
-      figureLabel: 'FIGURE 4.1 · SMALL-MOLECULE HIT DISCOVERY ENGINES',
-      title: 'DNA-Encoded Libraries, Fragment Linking, isoTOP-ABPP & Ultra-Large Docking',
-      badge: '4-Engine Discovery Lab',
-      mount: mountHitDiscoveryLab,
-    },
-    {
-      id: 'antibody-discovery-lab',
-      tabLabel: 'Antibody Lab',
-      aliases: ['antibody-discovery', 'antibody_discovery', 'mountantibodydiscoverylab', 'vhh', 'developability', 'display'],
-      figureLabel: 'FIGURE 4.2 · ANTIBODY DISCOVERY & DEVELOPABILITY WORKBENCH',
-      title: 'Transgenic Mice, Phage/Yeast FACS, Camelid VHH & 5-Axis Developability Gauntlet',
-      badge: 'Biologic Discovery Lab',
-      mount: mountAntibodyDiscoveryLab,
-    },
-    {
-      id: 'fc-bispecific-lab',
-      tabLabel: 'Bispecific & Fc',
-      aliases: ['fc-bispecific', 'fc_bispecific', 'mountfcbispecificlab', 'kih', 'crossmab', 'duobody', 'fcrn', 'sweeping'],
-      figureLabel: 'FIGURE 4.3 · BISPECIFIC ASSEMBLY & Fc / FcRn ENGINEERING STUDIO',
-      title: 'Chain-Pairing (KiH/CrossMab/DuoBody), Fc Effector Tuning & pH-Dependent Sweeping',
-      badge: 'Bispecific & Fc Studio',
-      mount: mountFcBispecificLab,
-    },
-  ]);
+      prependBeatByLevel: {
+        eli5: {
+          visualId: 'proteome-druggability-map',
+          kicker: 'Overview · Proteome Map',
+          title: 'Mapping All ~20,000 Human Proteins Before Picking a Drug Tool',
+          bodyHtml: `<div class="prose">
+            <p>Before chemists screen a single library or grow an antibody, they ask a bigger question: <strong>what shape and neighborhood does this protein live in among all ~20,000 human proteins?</strong></p>
+            <p>Explore the proportional <strong>Human Proteome Map</strong> on the right. Roughly <strong>518 kinases</strong> and <strong>800 GPCRs</strong> have deep built-in pockets that oral pills love, ~<strong>5,500 surface proteins</strong> sit outside where antibodies and ADCs can grab them, while ~<strong>1,600 transcription factors</strong> and ~<strong>150 small GTPases</strong> have smooth or floppy surfaces that pushed scientists to invent covalent screens, molecular glues, and stapled peptides.</p>
+          </div>`,
+        },
+        hs: {
+          visualId: 'proteome-druggability-map',
+          kicker: 'Overview · Proteome Map',
+          title: 'The ~20,000-Gene Human Proteome & Modality-to-Family Reach Matrix',
+          bodyHtml: `<div class="prose">
+            <p>Drug discovery starts by classifying a target inside the full human proteome: ~518 protein kinases, ~800 GPCRs, ~1,600 transcription factors, 48 nuclear hormone receptors, ~150+ RAS-superfamily GTPases, ~600 E3 ligases, ~600 proteases, ~5,500 surfaceome proteins, and ~10,000+ structural/metabolic enzymes.</p>
+            <p>Filter by modality on the right (<code>Small Molecule</code>, <code>Covalent/ABPP</code>, <code>mAb/ADC/TCE</code>, <code>PROTAC/Glue</code>, <code>Helicon/Macrocycle</code>) to see which protein families each discovery engine can actually reach—and why historically "undruggable" families drove the invention of DELs, fragment linking, and chemoproteomics.</p>
+          </div>`,
+        },
+        phd: {
+          visualId: 'proteome-druggability-map',
+          kicker: 'Section 4.0 · PhD',
+          title: 'Structural Taxonomy of the ~20,000-Protein Human Proteome & Tractability Boundaries',
+          bodyHtml: `<div class="prose">
+            <p>Classical small-molecule tractability concentrates heavily in deep, ligand-evolved catalytic or allosteric cavities (~518 kinases [Manning 2002], ~800 GPCRs, 48 nuclear receptors, and select proteases/metabolic enzymes), leaving flat protein-protein interfaces, ~1,600 transcription factors [Lambert 2018], and ~150+ picomolar-GTP small GTPases largely refractory to occupancy-driven inhibitors.</p>
+            <p>Use the interactive <strong>Proteome Druggability Map</strong> on the right to cross-filter structural families against hit-finding engines (<code>HTS</code>, <code>DEL</code>, <code>FBDD</code>, <code>isoTOP-ABPP</code>, phage/yeast display) and therapeutic modalities before diving into each discovery platform below.</p>
+          </div>`,
+        },
+      },
+    }
+  );
 }
 
 function renderFoundationDrugEngineering() {
@@ -1623,35 +1750,78 @@ function renderFoundationDrugEngineering() {
 
 function renderFoundationNextGenModalities() {
   const chMeta = ALL_FOUNDATIONS.find((c) => c.slug === 'nextgen-modalities');
-  renderRichFoundationChapter(chMeta, CH_NEXTGEN_MODALITIES, [
+  renderRichFoundationChapter(
+    chMeta,
+    CH_NEXTGEN_MODALITIES,
+    [
+      {
+        id: 'cart-workbench',
+        tabLabel: 'CAR-T Workbench',
+        aliases: ['cart', 'car-t', 'car_t', 'cart_workbench', 'mountcartworkbench', 'armored-cart', 'tmod'],
+        figureLabel: 'FIGURE 6.1 · ARMORED & LOGIC-GATED CAR-T WORKBENCH',
+        title: '2nd-Gen vs. Armored TRUCK, SynNotch AND-Gate, Tmod NOT-Gate & In Vivo CAR-T',
+        badge: 'Cell-Engineering Lab',
+        mount: mountCarTWorkbench,
+      },
+      {
+        id: 'tce-lab',
+        tabLabel: 'TCE & ImmTAC',
+        aliases: ['tce', 'tce_lab', 'tce-engineering', 'mounttceengineeringlab', 'immtac', 'tractr'],
+        figureLabel: 'FIGURE 6.2 · T-CELL ENGAGER & ImmTAC ARCHITECTURE LAB',
+        title: 'Classic BiTE vs. Protease-Masked TRACTr, CD28 Signal-2 & Soluble pMHC ImmTAC',
+        badge: 'Bispecific & pMHC Lab',
+        mount: mountTceEngineeringLab,
+      },
+      {
+        id: 'frontier-studio',
+        tabLabel: 'Frontier Studio',
+        aliases: ['frontier', 'frontier_studio', 'frontier-modalities', 'mountfrontiermodalitiesstudio', 'lytac', 'lnp', 'virus', 'radiopharma'],
+        figureLabel: 'FIGURE 6.3 · FRONTIER MODALITIES ANIMATION STUDIO',
+        title: 'LYTACs, SORT LNPs, Oncolytic Viruses, Dual-Payload ADCs, Epigenetics & α-Therapy',
+        badge: '6-Modality Studio',
+        mount: mountFrontierModalitiesStudio,
+      },
+      {
+        id: 'cellular-disposal-lab',
+        tabLabel: 'Cell Disposal Lab',
+        aliases: ['disposal', 'cellular-disposal', 'proteasome-lysosome', 'mountcellulardisposallab'],
+        figureLabel: 'FIGURE 6.4 · CELLULAR PROTEIN-DISPOSAL ENGINES & THERAPEUTIC HIJACKING',
+        title: '26S Proteasome (UPS) vs. Endosome–Lysosome vs. Autophagosome',
+        badge: '3-Machine Disposal Lab',
+        mount: mountCellularDisposalLab,
+      },
+    ],
     {
-      id: 'cart-workbench',
-      tabLabel: 'CAR-T Workbench',
-      aliases: ['cart', 'car-t', 'car_t', 'cart_workbench', 'mountcartworkbench', 'armored-cart', 'tmod'],
-      figureLabel: 'FIGURE 6.1 · ARMORED & LOGIC-GATED CAR-T WORKBENCH',
-      title: '2nd-Gen vs. Armored TRUCK, SynNotch AND-Gate, Tmod NOT-Gate & In Vivo CAR-T',
-      badge: 'Cell-Engineering Lab',
-      mount: mountCarTWorkbench,
-    },
-    {
-      id: 'tce-lab',
-      tabLabel: 'TCE & ImmTAC',
-      aliases: ['tce', 'tce_lab', 'tce-engineering', 'mounttceengineeringlab', 'immtac', 'tractr'],
-      figureLabel: 'FIGURE 6.2 · T-CELL ENGAGER & ImmTAC ARCHITECTURE LAB',
-      title: 'Classic BiTE vs. Protease-Masked TRACTr, CD28 Signal-2 & Soluble pMHC ImmTAC',
-      badge: 'Bispecific & pMHC Lab',
-      mount: mountTceEngineeringLab,
-    },
-    {
-      id: 'frontier-studio',
-      tabLabel: 'Frontier Studio',
-      aliases: ['frontier', 'frontier_studio', 'frontier-modalities', 'mountfrontiermodalitiesstudio', 'lytac', 'lnp', 'virus', 'radiopharma'],
-      figureLabel: 'FIGURE 6.3 · FRONTIER MODALITIES ANIMATION STUDIO',
-      title: 'LYTACs, SORT LNPs, Oncolytic Viruses, Dual-Payload ADCs, Epigenetics & α-Therapy',
-      badge: '6-Modality Studio',
-      mount: mountFrontierModalitiesStudio,
-    },
-  ]);
+      appendBeatByLevel: {
+        eli5: {
+          visualId: 'cellular-disposal-lab',
+          kicker: 'Systems Deep-Dive · Recycling',
+          title: 'How Cells Recycle Old Proteins—and How Degraders & ADCs Hijack All Three Machines',
+          bodyHtml: `<div class="prose">
+            <p>Every healthy cell already runs <strong>three separate protein-recycling machines</strong> in parallel: the <strong>26S proteasome</strong> (a barrel shredder guided by ~600 E3 ligase taggers inside the cell), the <strong>endosome–lysosome</strong> (an acid digestion bubble for surface and outside proteins), and the <strong>autophagosome</strong> (a bulk recycler that swallows damaged parts and feeds starved cancer cells).</p>
+            <p>Toggle between <strong>Native Physiology</strong> and <strong>Therapeutic Hijacking</strong> on the right to watch how oral <code>PROTAC</code>s and molecular glues redirect E3 ligases into the proteasome, how <code>LYTAC</code>s and cleavable <code>ADC</code>s use the acidic lysosome, and how <code>KRAS</code>/<code>STK11</code> tumors lean on autophagy to survive metabolic stress.</p>
+          </div>`,
+        },
+        hs: {
+          visualId: 'cellular-disposal-lab',
+          kicker: 'Systems Deep-Dive · Proteostasis',
+          title: 'The Three Cellular Protein-Disposal Engines: Proteasome, Lysosome & Autophagy',
+          bodyHtml: `<div class="prose">
+            <p>Modern targeted protein degradation and ADC linkers do not invent new demolition chemistry—they co-opt the cell’s three native proteostasis machines: the <strong>ubiquitin–proteasome system (UPS)</strong> driven by ~600 E3 ligases (<code>MDM2</code>, <code>KEAP1</code>, <code>SCF-βTrCP</code>, <code>CRBN</code>, <code>VHL</code>), the <strong>endosomal–lysosomal pathway</strong> (<code>CI-M6PR</code>, <code>ASGPR</code>, cathepsin cleavage), and <strong>macroautophagy</strong>.</p>
+            <p>Use the side-by-side animated cross-section on the right to compare native recycling against therapeutic hijacking across <code>PROTAC</code>s/glues, <code>LYTAC</code>s/<code>AbTAC</code>s/<code>ADC</code>s, and autophagy-dependent <code>KRAS</code>/<code>STK11</code> tumors.</p>
+          </div>`,
+        },
+        phd: {
+          visualId: 'cellular-disposal-lab',
+          kicker: 'Section 6.5 · PhD',
+          title: 'Native Proteostasis Architecture: UPS, Endolysosomal Trafficking & Autophagy Co-Option',
+          bodyHtml: `<div class="prose">
+            <p>Selecting an event-driven modality requires matching target topology to the cell’s three orthogonal clearance machineries: cytosolic/nuclear targets accessible to ~600 E3 ubiquitin ligases feed the <strong>26S proteasome</strong> (co-opted by heterobifunctional <code>PROTAC</code>s and molecular glues via <code>CRBN</code>/<code>VHL</code>); transmembrane and secreted targets (~40% of the proteome) traffic through <strong>endosome–lysosome</strong> shuttlers (<code>CI-M6PR</code>, <code>ASGPR</code>, <code>RNF43</code>, co-opted by <code>LYTAC</code>s, <code>AbTAC</code>s, and cathepsin-cleavable <code>ADC</code>s); and bulk organelle/nutrient turnover runs through <strong>autophagosome–lysosome fusion</strong> (a key survival escape in <code>KRAS</code>-driven and <code>STK11</code>-deficient tumors).</p>
+          </div>`,
+        },
+      },
+    }
+  );
 }
 
 function renderFoundationTranslationCmc() {
@@ -1732,9 +1902,9 @@ function renderFoundationPhysicsWalls() {
     </div>
   `;
 
-  const wave2Html = `
+  const nextGenLessonsHtml = `
     <div class="trick-list">
-      ${WAVE2_LESSONS.map(
+      ${NEXTGEN_LESSONS.map(
         (l) => `
         <article class="trick-item">
           <div class="trick-num">${l.num}</div>
@@ -1776,8 +1946,8 @@ function renderFoundationPhysicsWalls() {
       {
         visualId: 'pk-physics-widget',
         kicker: 'Section 9.2 · PhD',
-        title: 'Five Wave-1 → Wave-2 Engineering Lessons of Late 2026',
-        bodyHtml: wave2Html,
+        title: 'Five Iterative Drug-Engineering Lessons of Late 2026',
+        bodyHtml: nextGenLessonsHtml,
       },
       {
         visualId: 'industry-timeline-visual',
@@ -1829,7 +1999,7 @@ function renderFoundationPhysicsWalls() {
         'physics-walls',
         level,
         phdContent,
-        wallsCardsHtml + '<h3 class="subsection-heading">Grand Clinical Battlefield (1992–2026)</h3>' + battlefieldTableShell + wave2Html
+        wallsCardsHtml + '<h3 class="subsection-heading">Grand Clinical Battlefield (1992–2026)</h3>' + battlefieldTableShell + nextGenLessonsHtml
       ),
     wireProseExtras: (proseEl) => wireCh9BattlefieldTable(proseEl),
   });
@@ -2045,7 +2215,15 @@ function renderDriverPage(driverId) {
     renderTable();
   }
 
+  const familyContextHtml = driver.familyAndPathwayContext
+    ? `<div class="family-context-bar" data-driver-family-context>
+         <span class="family-context-label">Protein Family &amp; Parallel-Pathway Context</span>
+         <span class="family-context-text">${formatRichInline(driver.familyAndPathwayContext)}</span>
+       </div>`
+    : '';
+
   const subheadHtml = `
+    ${familyContextHtml}
     <div class="meta-strip" style="margin-bottom:0;">
       <div class="meta-cell"><span class="meta-label">Compartment</span><span class="meta-value">${escapeHtml(driver.subcellularLocation || '—')}</span></div>
       <div class="meta-cell"><span class="meta-label">Molecular Weight</span><span class="meta-value mono">${driver.molecularWeightKda ? `${driver.molecularWeightKda} kDa` : '—'}</span></div>
@@ -2056,11 +2234,11 @@ function renderDriverPage(driverId) {
   `;
 
   mountScrollyPage({
-    kickerHtml: `PART II · MASTER CANCER DRIVER #${rankPad} OF 25`,
+    kickerHtml: `PART II · SPOTLIGHT CANCER DRIVER #${rankPad} OF 25 (OUT OF ~300–500 KNOWN DRIVERS)`,
     titleHtml: `
-      <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:6px;">
+      <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 12px;margin-bottom:6px;">
         <h1 class="chapter-title" style="margin:0;">${escapeHtml(driver.symbol)}</h1>
-        <span class="badge badge-${escapeHtml(driver.roleType || 'wt')}">${escapeHtml(driver.roleLabel || roleLabelShort(driver.roleType))}</span>
+        <span class="badge driver-role-badge badge-${escapeHtml(driver.roleType || 'wt')}">${escapeHtml(roleLabelShort(driver.roleType))}</span>
       </div>
       <p style="font-family:var(--font-serif);font-size:1.08rem;color:var(--ink-muted);margin:0 0 10px;">${escapeHtml(driver.proteinName)}</p>
     `,
