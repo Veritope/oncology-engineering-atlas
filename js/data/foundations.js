@@ -1,10 +1,11 @@
-// Part I: Foundations Monograph Content (Chapters 1–4)
+// Part I: Foundations Monograph Content (Chapters 1–3 & 7; Chapters 4–6 in js/data/ch_*.js)
 // Public educational scientific monograph — zero private or internal details.
 
 export const FOUNDATION_CHAPTERS = [
   {
     id: 'cell-cycle',
     slug: 'cell-cycle',
+    number: 1,
     num: 'Ch. 1',
     shortTitle: 'Cell Cycle & Cancer Genetics',
     title: 'How Cancer Works: Cell-Cycle Checkpoints, Driver Genetics & Metastasis',
@@ -13,6 +14,7 @@ export const FOUNDATION_CHAPTERS = [
   {
     id: 'immune-escape',
     slug: 'immune-escape',
+    number: 2,
     num: 'Ch. 2',
     shortTitle: '9 Immune-Escape Tricks',
     title: 'All 9 Darwinian Immune-Escape Tricks Tumors Evolve',
@@ -21,6 +23,7 @@ export const FOUNDATION_CHAPTERS = [
   {
     id: 'scale-modalities',
     slug: 'scale-modalities',
+    number: 3,
     num: 'Ch. 3',
     shortTitle: 'Physical Scale & 10 Modalities',
     title: 'Relative Physical Scale & All 10 Modern Drug Modalities',
@@ -29,7 +32,8 @@ export const FOUNDATION_CHAPTERS = [
   {
     id: 'physics-walls',
     slug: 'physics-walls',
-    num: 'Ch. 4',
+    number: 7,
+    num: 'Ch. 7',
     shortTitle: '4 Physics Walls & Clinical Reality',
     title: 'The 4 Physics Walls That Decide Clinical Trials (1992–2026)',
     lead: 'Generating a tight binder on a screen does not make a medicine. Over three decades of oncology trials, programs have succeeded or failed along four quantitative physical boundaries: PK exposure, target hygiene, protease masking math, and true combination synergy.',

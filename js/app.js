@@ -9,9 +9,23 @@ import {
   INDUSTRY_BATTLEFIELD,
   WAVE2_LESSONS,
 } from './data/foundations.js';
+import { CH_DRUG_ENGINEERING } from './data/ch_drug_engineering.js';
+import { CH_NEXTGEN_MODALITIES } from './data/ch_nextgen_modalities.js';
+import { CH_PHARMACOLOGY_RESISTANCE } from './data/ch_pharmacology_resistance.js';
 import { mountCellCycleSimulator, mountSyntheticLethalityWidget } from './animations/cell_cycle.js';
 import { mountImmuneTmeSimulator } from './animations/immune_tme.js';
 import { mountScaleExplorer, mountModalitiesStudio, mountPkPhysicsWidget } from './animations/scale_modalities.js';
+import { mountHeliconLab, mountOralAdmeLab, mountSynBioLab } from './animations/drug_engineering.js';
+import {
+  mountCarTWorkbench,
+  mountTceEngineeringLab,
+  mountFrontierModalitiesStudio,
+} from './animations/nextgen_modalities.js';
+import {
+  mountPkPdWindowSim,
+  mountResistanceEvolutionSim,
+  mountTrialArchitectureGuide,
+} from './animations/pharmacology_resistance.js';
 import { mountStructureViewer } from './viewer3d.js';
 import { mountDriverMechanism } from './animations/driver_mechanisms.js';
 import { mountPathwayNetwork } from './animations/pathway_network.js';
@@ -54,6 +68,9 @@ function linkifyRef(refStr) {
   if (/^10\.\d{4,9}\//.test(s)) {
     return `<a href="https://doi.org/${encodeURIComponent(s)}" target="_blank" rel="noopener noreferrer" class="mono">${escapeHtml(s)}</a>`;
   }
+  if (/^https?:\/\//i.test(s)) {
+    return `<a href="${escapeHtml(s)}" target="_blank" rel="noopener noreferrer" class="mono">${escapeHtml(s)}</a>`;
+  }
   return `<span class="mono">${escapeHtml(s)}</span>`;
 }
 
@@ -73,13 +90,67 @@ function roleLabelShort(roleType) {
   return roleType || 'Driver';
 }
 
+// Unified 7-chapter Part I Foundations sequence
+const ALL_FOUNDATIONS = [
+  FOUNDATION_CHAPTERS.find((c) => c.slug === 'cell-cycle'),
+  FOUNDATION_CHAPTERS.find((c) => c.slug === 'immune-escape'),
+  FOUNDATION_CHAPTERS.find((c) => c.slug === 'scale-modalities'),
+  {
+    id: CH_DRUG_ENGINEERING?.id || 'drug-engineering',
+    slug: 'drug-engineering',
+    number: 4,
+    num: 'Ch. 4',
+    shortTitle: 'How Drugs Are Engineered',
+    title: CH_DRUG_ENGINEERING?.title || 'How Drugs Are Actually Engineered: Pills, Helicons, Synthetic Biology & AI Design',
+    lead: CH_DRUG_ENGINEERING?.subtitle || CH_DRUG_ENGINEERING?.lead || 'How oral pills survive first-pass metabolism, how hydrocarbon-stapled helicons are screened across trillions of sequences, how expanded-code synthetic biology hardwires conjugates, and how AI diffusion designs binders from scratch.',
+    readingTime: CH_DRUG_ENGINEERING?.readingTime || '18 min',
+    data: CH_DRUG_ENGINEERING,
+  },
+  {
+    id: CH_NEXTGEN_MODALITIES?.id || 'nextgen-modalities',
+    slug: 'nextgen-modalities',
+    number: 5,
+    num: 'Ch. 5',
+    shortTitle: 'Next-Gen Engineering',
+    title: CH_NEXTGEN_MODALITIES?.title || 'Next-Generation Engineering: Armored CAR-T, Masked TCEs, RNA/LNP, Viruses, Degraders & Alpha-Therapy',
+    lead: CH_NEXTGEN_MODALITIES?.subtitle || CH_NEXTGEN_MODALITIES?.lead || 'Armored and logic-gated CAR-T circuits, masked and Signal-2 T-cell engagers, soluble pMHC ImmTACs, extracellular LYTAC degraders, SORT lipid nanoparticles, oncolytic viruses, dual-payload ADCs, epigenetic reprogrammers, and targeted alpha-therapy.',
+    readingTime: CH_NEXTGEN_MODALITIES?.readingTime || '20 min',
+    data: CH_NEXTGEN_MODALITIES,
+  },
+  {
+    id: CH_PHARMACOLOGY_RESISTANCE?.id || 'pharmacology-resistance',
+    slug: 'pharmacology-resistance',
+    number: 6,
+    num: 'Ch. 6',
+    shortTitle: 'Pharmacology & Resistance',
+    title: CH_PHARMACOLOGY_RESISTANCE?.title || 'Clinical Pharmacology, Therapeutic Windows & Darwinian Resistance',
+    lead: CH_PHARMACOLOGY_RESISTANCE?.subtitle || CH_PHARMACOLOGY_RESISTANCE?.lead || 'Quantitative PK/PD exposure corridors and pulsed dosing, Darwinian clonal evolution under targeted and combination pressure, ctDNA-guided adaptation, and modern Phase 1–3 oncology trial architecture under FDA Project Optimus.',
+    readingTime: CH_PHARMACOLOGY_RESISTANCE?.readingTime || '16 min',
+    data: CH_PHARMACOLOGY_RESISTANCE,
+  },
+  FOUNDATION_CHAPTERS.find((c) => c.slug === 'physics-walls'),
+].filter(Boolean);
+
+function foundationSearchBlob(c) {
+  const parts = [c.num, c.slug, c.shortTitle, c.title, c.lead];
+  if (c.data) {
+    for (const kt of c.data.keyTakeaways ?? []) {
+      parts.push(typeof kt === 'string' ? kt : `${kt.title || ''} ${kt.text || ''}`);
+    }
+    for (const s of c.data.sections ?? []) {
+      parts.push(s.id, s.heading, s.title, s.subtitle, s.lead);
+    }
+  }
+  return parts.filter(Boolean).join(' ').toLowerCase();
+}
+
 // Unified ordered driver list (merges loaded rich driver objects with canonical 1..25 stubs)
 const ORDERED_DRIVERS = CANONICAL_DRIVER_STUBS.map((stub) => DRIVERS_BY_ID[stub.id] || stub);
 
-// Linear textbook pagination sequence
+// Linear textbook pagination sequence (33 routes: #home + 7 Foundations + 25 Drivers)
 const PAGE_SEQUENCE = [
   { hash: '#home', title: 'Atlas Overview & Directory' },
-  ...FOUNDATION_CHAPTERS.map((c) => ({ hash: `#foundations/${c.slug}`, title: `${c.num}: ${c.shortTitle}` })),
+  ...ALL_FOUNDATIONS.map((c) => ({ hash: `#foundations/${c.slug}`, title: `${c.num}: ${c.shortTitle}` })),
   ...ORDERED_DRIVERS.map((d) => ({ hash: `#driver/${d.id}`, title: `#${d.rank} ${d.symbol}` })),
 ];
 
@@ -133,9 +204,7 @@ function driverSearchBlob(d) {
 function renderSidebar(activeHash, query = '') {
   const q = query.trim().toLowerCase();
 
-  const foundationsFiltered = FOUNDATION_CHAPTERS.filter(
-    (c) => !q || `${c.num} ${c.shortTitle} ${c.title} ${c.lead}`.toLowerCase().includes(q)
-  );
+  const foundationsFiltered = ALL_FOUNDATIONS.filter((c) => !q || foundationSearchBlob(c).includes(q));
   const driversFiltered = ORDERED_DRIVERS.filter((d) => !q || driverSearchBlob(d).includes(q));
 
   const homeHtml = !q
@@ -146,12 +215,13 @@ function renderSidebar(activeHash, query = '') {
     : '';
 
   const foundHtml = foundationsFiltered.length
-    ? `<div class="nav-section-label">Part I · Foundations (4)</div>` +
+    ? `<div class="nav-section-label">Part I · Foundations (${ALL_FOUNDATIONS.length})</div>` +
       foundationsFiltered
         .map((c) => {
           const h = `#foundations/${c.slug}`;
+          const numStr = String(c.number ?? c.num.replace(/\D+/g, '')).padStart(2, '0');
           return `<a href="${h}" class="nav-item ${activeHash === h ? 'active' : ''}">
-            <span class="nav-num">${c.num.replace('Ch. ', '0')}</span>
+            <span class="nav-num">${numStr}</span>
             <span>${escapeHtml(c.shortTitle)}</span>
           </a>`;
         })
@@ -235,10 +305,10 @@ function renderHome() {
       <p class="chapter-kicker">INTERACTIVE MOLECULAR ONCOLOGY &amp; DRUG-ENGINEERING MONOGRAPH · 2026 EDITION</p>
       <h1 class="chapter-title">Oncology Engineering Atlas</h1>
       <p class="chapter-lead">
-        A visual, first-principles textbook connecting cell-cycle checkpoints, all 9 Darwinian immune-escape mechanisms, physical scale across 10 modern drug modalities, verified 3D RCSB protein structures, and the 25 master driver genes behind human cancer.
+        A visual, first-principles textbook connecting cell-cycle checkpoints, all 9 Darwinian immune-escape mechanisms, physical scale, medicinal chemistry &amp; synthetic biology, next-generation engineered modalities, clinical pharmacology &amp; resistance, verified 3D RCSB protein structures, and the 25 master driver genes behind human cancer.
       </p>
       <div class="meta-strip">
-        <div class="meta-cell"><span class="meta-label">Part I · Foundations</span><span class="meta-value">4 Interactive Chapters</span></div>
+        <div class="meta-cell"><span class="meta-label">Part I · Foundations</span><span class="meta-value">${ALL_FOUNDATIONS.length} Interactive Chapters</span></div>
         <div class="meta-cell"><span class="meta-label">Part II · Master Drivers</span><span class="meta-value">${ALL_DRIVERS.length} / 25 Loaded</span></div>
         <div class="meta-cell"><span class="meta-label">3D Coordinates</span><span class="meta-value">Bundled RCSB PDBs</span></div>
         <div class="meta-cell"><span class="meta-label">Color Grammar</span><span class="meta-value"><span style="color:var(--wt);">WT</span> · <span style="color:var(--mut);">Mutant</span> · <span style="color:var(--brake);">Brake/Tox</span> · <span style="color:var(--rx);">Rescue</span></span></div>
@@ -247,12 +317,12 @@ function renderHome() {
 
     <h2 class="section-heading" style="margin-top:12px;border-top:none;padding-top:0;">Part I · Foundations of Cancer &amp; Drug Engineering</h2>
     <div class="part-grid">
-      ${FOUNDATION_CHAPTERS.map(
+      ${ALL_FOUNDATIONS.map(
         (c) => `
         <a href="#foundations/${c.slug}" class="chapter-card">
-          <span class="chapter-card-num">${escapeHtml(c.num)}</span>
+          <span class="chapter-card-num">${escapeHtml(c.num)}${c.readingTime ? ` · ${escapeHtml(c.readingTime)}` : ''}</span>
           <h3 class="chapter-card-title">${escapeHtml(c.shortTitle)}</h3>
-          <p class="chapter-card-desc">${escapeHtml(c.lead)}</p>
+          <p class="chapter-card-desc">${formatRichInline(c.lead)}</p>
         </a>
       `
       ).join('')}
@@ -470,8 +540,445 @@ function renderFoundationScaleModalities() {
   activeCleanups.push(mountModalitiesStudio(document.getElementById('mount-modalities-studio')));
 }
 
+// ============================================================================
+// Rich Editorial Monograph Renderer for Chapters 4, 5, 6
+// ============================================================================
+
+function normalizeCalloutClass(tone) {
+  const t = String(tone || '').toLowerCase();
+  if (t.includes('warn') || t.includes('caution') || t.includes('amber') || t.includes('brake')) return 'warn';
+  if (t.includes('rescue') || t.includes('success') || t.includes('rx') || t.includes('teal') || t.includes('tip')) return 'rescue';
+  if (t.includes('danger') || t.includes('risk') || t.includes('mut') || t.includes('crimson') || t.includes('fail')) return 'danger';
+  return '';
+}
+
+function renderParagraphsHtml(content) {
+  if (!content) return '';
+  const list = Array.isArray(content)
+    ? content
+    : String(content)
+        .split(/\n{2,}/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+  if (!list.length) return '';
+  return `<div class="prose">${list.map((p) => `<p>${formatRichInline(p)}</p>`).join('')}</div>`;
+}
+
+function renderTableHtml(table) {
+  if (!table || !Array.isArray(table.headers) || !Array.isArray(table.rows)) return '';
+  return `
+    ${table.caption || table.title ? `<h3 class="subsection-heading">${formatRichInline(table.caption || table.title)}</h3>` : ''}
+    <div class="table-scroll" style="margin:14px 0 22px;">
+      <table class="editorial-table">
+        <thead>
+          <tr>${table.headers.map((h) => `<th>${formatRichInline(h)}</th>`).join('')}</tr>
+        </thead>
+        <tbody>
+          ${table.rows
+            .map((row) => {
+              const cells = Array.isArray(row) ? row : Object.values(row);
+              return `<tr>${cells
+                .map((cell, idx) =>
+                  idx === 0
+                    ? `<td><strong>${formatRichInline(cell)}</strong></td>`
+                    : `<td style="font-size:0.84rem;">${formatRichInline(cell)}</td>`
+                )
+                .join('')}</tr>`;
+            })
+            .join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderCalloutHtml(callout) {
+  if (!callout) return '';
+  if (typeof callout === 'string') {
+    return `<div class="editorial-callout"><p>${formatRichInline(callout)}</p></div>`;
+  }
+  const cls = normalizeCalloutClass(callout.tone || callout.type || callout.variant);
+  const title = callout.title || callout.label || '';
+  const body = callout.text || callout.body || callout.content || '';
+  const paragraphs = Array.isArray(body) ? body : String(body).split(/\n{2,}/).filter(Boolean);
+  return `
+    <div class="editorial-callout ${cls}">
+      ${title ? `<div class="editorial-callout-title">${formatRichInline(title)}</div>` : ''}
+      ${paragraphs.map((p) => `<p style="margin-bottom:6px;">${formatRichInline(p)}</p>`).join('')}
+    </div>
+  `;
+}
+
+function renderReferenceItemHtml(r) {
+  if (!r) return '';
+  if (typeof r === 'string') return `<li>${formatRichInline(r)}</li>`;
+  const citation = r.citation || r.text || r.title || '';
+  const idParts = [];
+  if (r.id) idParts.push(linkifyRef(r.id));
+  if (r.pmid && !String(r.id || '').includes(String(r.pmid))) {
+    idParts.push(linkifyRef(/^PMID:/i.test(String(r.pmid)) ? String(r.pmid) : `PMID:${r.pmid}`));
+  }
+  if (r.nct && !String(r.id || '').includes(String(r.nct))) {
+    idParts.push(linkifyRef(String(r.nct)));
+  }
+  if (r.doi && !String(r.id || '').includes(String(r.doi))) {
+    idParts.push(linkifyRef(String(r.doi)));
+  }
+  if (r.url && !idParts.length) {
+    idParts.push(linkifyRef(r.url));
+  }
+  return `<li>${formatRichInline(citation)}${idParts.length ? ` (${idParts.join(' · ')})` : ''}</li>`;
+}
+
+function mountInteractivePlate(slotEl, spec) {
+  if (!slotEl || typeof spec?.mount !== 'function') return;
+  const probe = document.createElement('div');
+  slotEl.appendChild(probe);
+  const cleanup = spec.mount(probe);
+  if (cleanup) activeCleanups.push(cleanup);
+
+  // If the module did not render its own .figure-plate shell, wrap it in the canonical editorial figure plate
+  if (!probe.querySelector('.figure-plate')) {
+    const plate = document.createElement('div');
+    plate.className = 'figure-plate';
+    plate.innerHTML = `
+      <div class="figure-head">
+        <div>
+          <div class="figure-label">${escapeHtml(spec.figureLabel || 'INTERACTIVE FIGURE')}</div>
+          <div class="figure-title">${escapeHtml(spec.title || '')}</div>
+        </div>
+        ${spec.badge ? `<span class="badge badge-rx">${escapeHtml(spec.badge)}</span>` : ''}
+      </div>
+      <div class="figure-body"></div>
+      ${spec.caption ? `<div class="figure-caption"><strong>Interactive Lab:</strong> ${formatRichInline(spec.caption)}</div>` : ''}
+    `;
+    const bodyEl = plate.querySelector('.figure-body');
+    bodyEl.appendChild(probe);
+    slotEl.innerHTML = '';
+    slotEl.appendChild(plate);
+  }
+}
+
+function renderRichFoundationChapter(chMeta, chapterData, interactiveSpecs) {
+  const chNum = chMeta.number;
+  document.title = `${chMeta.num}: ${chMeta.shortTitle} — Oncology Engineering Atlas`;
+
+  const sections = Array.isArray(chapterData?.sections) ? chapterData.sections : [];
+  const takeaways = Array.isArray(chapterData?.keyTakeaways) ? chapterData.keyTakeaways : [];
+  const references = Array.isArray(chapterData?.references) ? chapterData.references : [];
+
+  // Map each interactive spec by canonical id & aliases so sections can reference them flexibly
+  const specByAlias = new Map();
+  for (const spec of interactiveSpecs) {
+    for (const alias of [spec.key, ...(spec.aliases || [])]) {
+      specByAlias.set(String(alias).toLowerCase(), spec);
+    }
+  }
+
+  function resolveInteractiveForSection(sec) {
+    const raw =
+      sec.interactiveId ||
+      sec.widgetId ||
+      sec.figureId ||
+      sec.mountKey ||
+      (typeof sec.interactive === 'string' ? sec.interactive : sec.interactive?.id);
+    if (!raw) return null;
+    const norm = String(raw).toLowerCase().trim();
+    if (specByAlias.has(norm)) return specByAlias.get(norm);
+    for (const spec of interactiveSpecs) {
+      if (spec.aliases.some((a) => norm.includes(a) || a.includes(norm))) return spec;
+    }
+    return null;
+  }
+
+  const placedSpecs = new Set();
+  const sectionMountAssignments = sections.map((sec) => {
+    const match = resolveInteractiveForSection(sec);
+    if (match && !placedSpecs.has(match.key)) {
+      placedSpecs.add(match.key);
+      return match;
+    }
+    return null;
+  });
+
+  // Ensure every interactive lab for the chapter is mounted even if sections didn't specify interactiveId
+  const unplacedSpecs = interactiveSpecs.filter((s) => !placedSpecs.has(s.key));
+  const fallbackMountsBySectionIdx = new Map();
+  if (unplacedSpecs.length && sections.length) {
+    unplacedSpecs.forEach((spec, idx) => {
+      const targetIdx = Math.min(
+        sections.length - 1,
+        Math.floor(((idx + 1) * sections.length) / (unplacedSpecs.length + 1))
+      );
+      if (!fallbackMountsBySectionIdx.has(targetIdx)) fallbackMountsBySectionIdx.set(targetIdx, []);
+      fallbackMountsBySectionIdx.get(targetIdx).push(spec);
+      placedSpecs.add(spec.key);
+    });
+  }
+  const trailingSpecs = interactiveSpecs.filter((s) => !placedSpecs.has(s.key));
+
+  const sectionsHtml = sections
+    .map((sec, idx) => {
+      const secId = `ch${chNum}-sec-${idx + 1}`;
+      const secHeading = sec.heading || sec.title || `Section ${chNum}.${idx + 1}`;
+      const secLead = sec.lead || sec.subtitle || sec.summary || '';
+      const bullets = sec.bullets || sec.keyPoints || sec.points || [];
+      const cards = sec.cards || sec.panels || [];
+      const subsections = sec.subsections || [];
+      const tables = [sec.table, ...(sec.tables || [])].filter(Boolean);
+      const callouts = [sec.callout, ...(sec.callouts || [])].filter(Boolean);
+      const deepDive = sec.deepDive || sec.details || sec.collapsible || null;
+
+      const assignedSpecs = [
+        sectionMountAssignments[idx],
+        ...(fallbackMountsBySectionIdx.get(idx) || []),
+      ].filter(Boolean);
+
+      return `
+        <section class="chapter-section" id="${secId}">
+          <div class="section-heading-row">
+            <span class="section-num">${chNum}.${idx + 1}</span>
+            <h2 class="section-heading">${formatRichInline(secHeading)}</h2>
+          </div>
+          ${secLead ? `<p class="section-lead">${formatRichInline(secLead)}</p>` : ''}
+          ${renderParagraphsHtml(sec.paragraphs || sec.body)}
+          ${
+            Array.isArray(bullets) && bullets.length
+              ? `<ul class="section-bullets">
+                  ${bullets
+                    .map((b) => {
+                      if (typeof b === 'string') return `<li>${formatRichInline(b)}</li>`;
+                      const lbl = b.title || b.label || b.term || '';
+                      const txt = b.text || b.detail || b.description || '';
+                      return `<li>${lbl ? `<strong>${formatRichInline(lbl)}:</strong> ` : ''}${formatRichInline(txt)}</li>`;
+                    })
+                    .join('')}
+                </ul>`
+              : ''
+          }
+          ${
+            Array.isArray(cards) && cards.length
+              ? `<div class="two-col-grid">
+                  ${cards
+                    .map(
+                      (card) => `
+                    <article class="info-panel">
+                      ${card.badge ? `<span class="badge ${card.badgeClass ? escapeHtml(card.badgeClass) : ''}" style="margin-bottom:8px;">${escapeHtml(card.badge)}</span>` : ''}
+                      ${card.title || card.heading ? `<h3>${formatRichInline(card.title || card.heading)}</h3>` : ''}
+                      ${renderParagraphsHtml(card.paragraphs || card.body || card.text)}
+                    </article>
+                  `
+                    )
+                    .join('')}
+                </div>`
+              : ''
+          }
+          ${
+            Array.isArray(subsections) && subsections.length
+              ? subsections
+                  .map(
+                    (sub) => `
+                <h3 class="subsection-heading">${formatRichInline(sub.heading || sub.title || '')}</h3>
+                ${renderParagraphsHtml(sub.paragraphs || sub.body || sub.text)}
+                ${sub.table ? renderTableHtml(sub.table) : ''}
+                ${sub.callout ? renderCalloutHtml(sub.callout) : ''}
+              `
+                  )
+                  .join('')
+              : ''
+          }
+          ${tables.map(renderTableHtml).join('')}
+          ${callouts.map(renderCalloutHtml).join('')}
+          ${
+            deepDive
+              ? `<details class="editorial-details">
+                  <summary>${formatRichInline(deepDive.title || deepDive.summary || 'Technical Deep-Dive')}</summary>
+                  <div class="editorial-details-body">${renderParagraphsHtml(deepDive.paragraphs || deepDive.body || deepDive.text)}</div>
+                </details>`
+              : ''
+          }
+          ${assignedSpecs
+            .map((spec) => `<div class="interactive-slot" data-mount-key="${escapeHtml(spec.key)}"></div>`)
+            .join('')}
+        </section>
+      `;
+    })
+    .join('');
+
+  pageContentEl.innerHTML = `
+    <p class="chapter-kicker">PART I · ${escapeHtml(chMeta.num.toUpperCase())}</p>
+    <h1 class="chapter-title">${formatRichInline(chapterData?.title || chMeta.title)}</h1>
+    <p class="chapter-lead">${formatRichInline(chapterData?.subtitle || chMeta.lead)}</p>
+
+    <div class="chapter-meta-row">
+      ${chapterData?.readingTime ? `<span class="badge">Reading time · ${escapeHtml(chapterData.readingTime)}</span>` : ''}
+      <span class="badge badge-rx">${interactiveSpecs.length} Interactive Labs</span>
+      ${references.length ? `<span class="badge badge-wt">${references.length} Verified References</span>` : ''}
+    </div>
+
+    ${
+      takeaways.length
+        ? `<aside class="key-takeaways-plate" aria-label="Chapter key takeaways">
+            <div class="key-takeaways-head">
+              <h2 class="key-takeaways-title">Key Engineering Takeaways</h2>
+              <span class="mono" style="font-size:0.68rem;color:var(--ink-muted);">${takeaways.length} CORE PRINCIPLES</span>
+            </div>
+            <ol class="key-takeaways-list">
+              ${takeaways
+                .map((kt, idx) => {
+                  const text =
+                    typeof kt === 'string'
+                      ? formatRichInline(kt)
+                      : `${kt.title ? `<strong>${formatRichInline(kt.title)}:</strong> ` : ''}${formatRichInline(kt.text || kt.detail || '')}`;
+                  return `<li><span class="takeaway-idx">${String(idx + 1).padStart(2, '0')}</span><span>${text}</span></li>`;
+                })
+                .join('')}
+            </ol>
+          </aside>`
+        : ''
+    }
+
+    ${
+      sections.length > 1
+        ? `<nav class="chapter-toc" aria-label="In this chapter">
+            <span class="chapter-toc-label">In This Chapter</span>
+            ${sections
+              .map(
+                (sec, idx) =>
+                  `<button type="button" class="chapter-toc-link" data-jump-sec="ch${chNum}-sec-${idx + 1}">
+                    <span class="chapter-toc-num">${chNum}.${idx + 1}</span>
+                    <span>${escapeHtml(sec.shortTitle || sec.heading || sec.title || `Section ${idx + 1}`)}</span>
+                  </button>`
+              )
+              .join('')}
+          </nav>`
+        : ''
+    }
+
+    ${sectionsHtml}
+
+    ${trailingSpecs
+      .map((spec) => `<div class="interactive-slot" data-mount-key="${escapeHtml(spec.key)}"></div>`)
+      .join('')}
+
+    ${
+      references.length
+        ? `<h2 class="section-heading">Verified Primary References</h2>
+           <ol class="ref-list">
+             ${references.map(renderReferenceItemHtml).join('')}
+           </ol>`
+        : ''
+    }
+  `;
+
+  // Smooth in-chapter scroll without mutating location.hash
+  pageContentEl.querySelectorAll('[data-jump-sec]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.jumpSec);
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Mount every interactive simulator plate cleanly
+  const specMap = new Map(interactiveSpecs.map((s) => [s.key, s]));
+  pageContentEl.querySelectorAll('[data-mount-key]').forEach((slotEl) => {
+    const spec = specMap.get(slotEl.dataset.mountKey);
+    if (spec) mountInteractivePlate(slotEl, spec);
+  });
+}
+
+function renderFoundationDrugEngineering() {
+  const chMeta = ALL_FOUNDATIONS.find((c) => c.slug === 'drug-engineering');
+  renderRichFoundationChapter(chMeta, CH_DRUG_ENGINEERING, [
+    {
+      key: 'oral-adme-lab',
+      aliases: ['oral_adme', 'oral-adme', 'mountoraladmelab', 'adme', 'pill', 'oral'],
+      figureLabel: 'FIGURE 4.1 · ORAL DELIVERY, FIRST-PASS METABOLISM & ROUTE PHYSICS',
+      title: 'Oral Pill Journey, Route-of-Administration & ADME Simulator',
+      badge: 'Interactive ADME Lab',
+      mount: mountOralAdmeLab,
+    },
+    {
+      key: 'helicon-lab',
+      aliases: ['helicon', 'helicon_lab', 'mountheliconlab', 'stapled', 'peptide', 'rapid'],
+      figureLabel: 'FIGURE 4.2 · HELICON STAPLING & MULTI-PARAMETER SAR LAB',
+      title: 'Hydrocarbon Stapling, Display Screening & Cytosolic Escape Optimization',
+      badge: '5-Axis SAR Lab',
+      mount: mountHeliconLab,
+    },
+    {
+      key: 'synbio-lab',
+      aliases: ['synbio', 'synbio_lab', 'mountsynbiolab', 'pegylation', 'adc-conjugation', 'ai-design', 'nnaa'],
+      figureLabel: 'FIGURE 4.3 · SYNTHETIC BIOLOGY, SITE-SPECIFIC CONJUGATION & AI DESIGN',
+      title: 'Expanded Genetic Code (dNaM–dTPT3), Homogeneous ADCs & RFdiffusion',
+      badge: '4-Mode Bioengineering Lab',
+      mount: mountSynBioLab,
+    },
+  ]);
+}
+
+function renderFoundationNextGenModalities() {
+  const chMeta = ALL_FOUNDATIONS.find((c) => c.slug === 'nextgen-modalities');
+  renderRichFoundationChapter(chMeta, CH_NEXTGEN_MODALITIES, [
+    {
+      key: 'cart-workbench',
+      aliases: ['cart', 'car-t', 'car_t', 'cart_workbench', 'mountcartworkbench', 'armored-cart', 'tmod'],
+      figureLabel: 'FIGURE 5.1 · ARMORED & LOGIC-GATED CAR-T WORKBENCH',
+      title: '2nd-Gen vs. Armored TRUCK, SynNotch AND-Gate, Tmod NOT-Gate & In Vivo CAR-T',
+      badge: 'Cell-Engineering Lab',
+      mount: mountCarTWorkbench,
+    },
+    {
+      key: 'tce-lab',
+      aliases: ['tce', 'tce_lab', 'tce-engineering', 'mounttceengineeringlab', 'immtac', 'tractr'],
+      figureLabel: 'FIGURE 5.2 · T-CELL ENGAGER & ImmTAC ARCHITECTURE LAB',
+      title: 'Classic BiTE vs. Protease-Masked TRACTr, CD28 Signal-2 & Soluble pMHC ImmTAC',
+      badge: 'Bispecific & pMHC Lab',
+      mount: mountTceEngineeringLab,
+    },
+    {
+      key: 'frontier-studio',
+      aliases: ['frontier', 'frontier_studio', 'frontier-modalities', 'mountfrontiermodalitiesstudio', 'lytac', 'lnp', 'virus', 'radiopharma'],
+      figureLabel: 'FIGURE 5.3 · FRONTIER MODALITIES ANIMATION STUDIO',
+      title: 'LYTACs, SORT LNPs, Oncolytic Viruses, Dual-Payload ADCs, Epigenetics & α-Therapy',
+      badge: '6-Modality Studio',
+      mount: mountFrontierModalitiesStudio,
+    },
+  ]);
+}
+
+function renderFoundationPharmacologyResistance() {
+  const chMeta = ALL_FOUNDATIONS.find((c) => c.slug === 'pharmacology-resistance');
+  renderRichFoundationChapter(chMeta, CH_PHARMACOLOGY_RESISTANCE, [
+    {
+      key: 'pkpd-window-sim',
+      aliases: ['pkpd', 'pk-pd', 'pk_pd', 'pkpd_sim', 'mountpkpdwindowsim', 'window', 'pulsed'],
+      figureLabel: 'FIGURE 6.1 · THERAPEUTIC WINDOW, PK/PD & PULSED-DOSING SIMULATOR',
+      title: '28-Day Unbound Exposure, Tumor Burden & Friberg Marrow / GI Crypt Dynamics',
+      badge: 'Live ODE Simulator',
+      mount: mountPkPdWindowSim,
+    },
+    {
+      key: 'resistance-sim',
+      aliases: ['resistance', 'resistance_sim', 'clonal', 'mountresistanceevolutionsim', 'evolution', 'ctdna'],
+      figureLabel: 'FIGURE 6.2 · DARWINIAN CLONAL RESISTANCE & COMBINATION SIMULATOR',
+      title: 'Pre-Existing Resistant Clones, Orthogonal Combos & ctDNA-Guided Switching',
+      badge: '18-Month Evolution Lab',
+      mount: mountResistanceEvolutionSim,
+    },
+    {
+      key: 'trial-architecture',
+      aliases: ['trials', 'trial', 'trial_architecture', 'mounttrialarchitectureguide', 'optimus', 'kaplan-meier'],
+      figureLabel: 'FIGURE 6.3 · CLINICAL TRIAL PHASES, PROJECT OPTIMUS & HAZARD RATIO GUIDE',
+      title: 'Preclinical IND → Phase 1–3 Architecture & Interactive Kaplan-Meier Visualizer',
+      badge: 'Trial Design Guide',
+      mount: mountTrialArchitectureGuide,
+    },
+  ]);
+}
+
 function renderFoundationPhysicsWalls() {
-  const ch = FOUNDATION_CHAPTERS[3];
+  const ch = ALL_FOUNDATIONS.find((c) => c.slug === 'physics-walls');
   document.title = `${ch.num}: ${ch.shortTitle} — Oncology Engineering Atlas`;
 
   let statusFilter = 'all';
@@ -553,7 +1060,21 @@ function renderFoundationPhysicsWalls() {
     </div>
   `;
 
-  activeCleanups.push(mountPkPhysicsWidget(document.getElementById('mount-pk-physics')));
+  const pkMountEl = document.getElementById('mount-pk-physics');
+  activeCleanups.push(mountPkPhysicsWidget(pkMountEl));
+
+  // Keep Chapter 7 figure numbering consistent without modifying scale_modalities.js
+  const syncCh7FigureLabel = () => {
+    const lbl = pkMountEl?.querySelector('.figure-label');
+    if (lbl && lbl.textContent.includes('FIGURE 4.1')) {
+      lbl.textContent = lbl.textContent.replace('FIGURE 4.1', 'FIGURE 7.1');
+    }
+  };
+  syncCh7FigureLabel();
+  const pkObserver = new MutationObserver(syncCh7FigureLabel);
+  if (pkMountEl) pkObserver.observe(pkMountEl, { childList: true, subtree: true });
+  activeCleanups.push({ destroy: () => pkObserver.disconnect() });
+
   pageContentEl.querySelectorAll('[data-bf-filter]').forEach((btn) => {
     btn.addEventListener('click', () => {
       statusFilter = btn.dataset.bfFilter;
@@ -799,6 +1320,12 @@ function route() {
     renderFoundationImmuneEscape();
   } else if (activeHash === '#foundations/scale-modalities') {
     renderFoundationScaleModalities();
+  } else if (activeHash === '#foundations/drug-engineering') {
+    renderFoundationDrugEngineering();
+  } else if (activeHash === '#foundations/nextgen-modalities') {
+    renderFoundationNextGenModalities();
+  } else if (activeHash === '#foundations/pharmacology-resistance') {
+    renderFoundationPharmacologyResistance();
   } else if (activeHash === '#foundations/physics-walls') {
     renderFoundationPhysicsWalls();
   } else if (activeHash.startsWith('#driver/')) {

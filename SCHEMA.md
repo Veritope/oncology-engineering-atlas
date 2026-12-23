@@ -3,13 +3,25 @@
 This repository deploys directly to GitHub Pages (`https://veritope.github.io/oncology-engineering-atlas/`) as pure static HTML / CSS / ES Modules + locally bundled verified RCSB PDB structures (`structures/*.pdb`). Zero build step required.
 
 ## Directory & Disjoint Ownership Map
-- `SCHEMA.md`, `.nojekyll` — Coordinator (locked)
+- `SCHEMA.md`, `README.md`, `index.html`, `css/textbook.css`, `js/app.js`, `js/data/foundations.js` (Ch. 1–3 & Ch. 7 numbering) — **`ui-integrator`** (v2) / **`foundations-and-ui`** (v1)
 - `structures/*.pdb` + `js/data/structures.js` — **`pdb-curator`**
 - `js/data/drivers_1_to_8.js` — **`drivers-batch-1`** (`tp53`, `kras`, `apc`, `ctnnb1`, `pik3ca`, `egfr`, `myc`, `braf`)
 - `js/data/drivers_9_to_17.js` — **`drivers-batch-2`** (`rb1`, `pten`, `brca1_2`, `fgfr3`, `erbb2`, `alk_ros1_ret`, `smad4`, `cdkn2a_mtap`, `stk11`)
 - `js/data/drivers_18_to_25.js` — **`drivers-batch-3`** (`keap1_nfe2l2`, `esr1`, `ar`, `bcr_abl`, `nf2_yap_tead`, `kit_pdgfra`, `idh1_2`, `ntrk`)
-- `index.html`, `css/textbook.css`, `js/app.js`, `js/viewer3d.js`, `js/data/foundations.js`, `js/data/all_drivers.js`, `js/animations/*.js` — **`foundations-and-ui`**
-- Read-only scientific & visual verification — **`fact-auditor`** (Carbon)
+- `js/data/ch_drug_engineering.js` + `js/animations/drug_engineering.js` — **`eng-discovery-author`** (Ch. 4)
+- `js/data/ch_nextgen_modalities.js` + `js/animations/nextgen_modalities.js` — **`nextgen-modalities`** (Ch. 5)
+- `js/data/ch_pharmacology_resistance.js` + `js/animations/pharmacology_resistance.js` — **`pharm-resistance-author`** (Ch. 6)
+- `js/viewer3d.js`, `js/data/all_drivers.js`, `js/animations/{cell_cycle,immune_tme,scale_modalities,driver_mechanisms,pathway_network,organ_map}.js` — **`foundations-and-ui`** (v1)
+- Read-only scientific & visual verification — **`fact-auditor`** / **`fact-auditor-2`** (Carbon)
+
+## Part I · Foundations Curriculum (7 Chapters, 33 Total Atlas Routes)
+1. **Ch. 1 (`#foundations/cell-cycle`)** — Cell Cycle, Checkpoints & Cancer Genetics (`foundations.js`, `cell_cycle.js`)
+2. **Ch. 2 (`#foundations/immune-escape`)** — All 9 Darwinian Immune-Escape Tricks (`foundations.js`, `immune_tme.js`)
+3. **Ch. 3 (`#foundations/scale-modalities`)** — Relative Physical Scale (`0.5 nm → 15,000 nm`) & Core Modalities (`foundations.js`, `scale_modalities.js`)
+4. **Ch. 4 (`#foundations/drug-engineering`)** — How Drugs Are Actually Engineered: Pills/ADME, Helicon Stapling & Screening, Synthetic Biology nnAA PEGylation, Site-Specific ADC Conjugation & AI De Novo Protein Design (`ch_drug_engineering.js`, `drug_engineering.js`)
+5. **Ch. 5 (`#foundations/nextgen-modalities`)** — Next-Generation Engineering: Armored/Logic/Allo/In-Vivo CAR-T, Masked & Signal-2 TCEs, ImmTACs, LYTACs, SORT LNPs & mRNA Vaccines, Oncolytic Viruses, Dual-Payload ADCs, Epigenetic Reprogrammers & Targeted Alpha-Therapy (`ch_nextgen_modalities.js`, `nextgen_modalities.js`)
+6. **Ch. 6 (`#foundations/pharmacology-resistance`)** — Clinical Pharmacology, Therapeutic Windows, Pulsed Dosing, Darwinian Clonal Resistance & Trial Architecture / FDA Project Optimus (`ch_pharmacology_resistance.js`, `pharmacology_resistance.js`)
+7. **Ch. 7 (`#foundations/physics-walls`)** — The 4 Physics Walls That Decide Clinical Trials (`1992–2026`) (`foundations.js`, `scale_modalities.js`)
 
 ## Canonical Enums
 
@@ -67,6 +79,14 @@ Every driver references one `defaultStructureKey` and optional `additionalStruct
 - `ntrk`: `ntrk1_larotrectinib` (default)
 
 ## Module Export Contracts
+
+### Chapters 4–6 Data & Interactive Animation Modules
+- `js/data/ch_drug_engineering.js` → `export const CH_DRUG_ENGINEERING = { id, number: 4, title, subtitle, readingTime, keyTakeaways, sections, references }`
+- `js/animations/drug_engineering.js` → `mountHeliconLab(container)`, `mountOralAdmeLab(container)`, `mountSynBioLab(container)` (each returns `{ destroy() }`)
+- `js/data/ch_nextgen_modalities.js` → `export const CH_NEXTGEN_MODALITIES = { id, number: 5, title, subtitle, readingTime, keyTakeaways, sections, references }`
+- `js/animations/nextgen_modalities.js` → `mountCarTWorkbench(container)`, `mountTceEngineeringLab(container)`, `mountFrontierModalitiesStudio(container)` (each returns `{ destroy() }`)
+- `js/data/ch_pharmacology_resistance.js` → `export const CH_PHARMACOLOGY_RESISTANCE = { id, number: 6, title, subtitle, readingTime, keyTakeaways, sections, references }`
+- `js/animations/pharmacology_resistance.js` → `mountPkPdWindowSim(container)`, `mountResistanceEvolutionSim(container)`, `mountTrialArchitectureGuide(container)` (each returns `{ destroy() }`)
 
 ### `js/data/structures.js`
 ```js
