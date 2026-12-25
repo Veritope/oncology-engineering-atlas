@@ -415,7 +415,7 @@ export function mountSignalingHighwayAtlas(container) {
       </div>
 
       <div class="tme-control-groups">
-        <div class="tme-group-row">
+        <div class="tme-group-row ctrl-strip-scroll">
           <span class="tme-group-label">Live Perturbation</span>
           ${Object.values(PERTURBATIONS)
             .map(
@@ -425,7 +425,7 @@ export function mountSignalingHighwayAtlas(container) {
             .join('')}
         </div>
 
-        <div class="tme-group-row">
+        <div class="tme-group-row ctrl-strip-scroll">
           <span class="tme-group-label">Untangle Highway</span>
           <button type="button" class="ctrl-btn active" data-sa-hw="all">All 6 Highways</button>
           ${SIGNALING_HIGHWAYS.map(
@@ -433,7 +433,7 @@ export function mountSignalingHighwayAtlas(container) {
           ).join('')}
         </div>
 
-        <div class="tme-group-row">
+        <div class="tme-group-row ctrl-strip-scroll">
           <span class="tme-group-label">Time Step (t=0→5)</span>
           ${TIME_STEPS.map(
             (s) =>
@@ -445,7 +445,16 @@ export function mountSignalingHighwayAtlas(container) {
       <div class="figure-body">
         <div class="status-banner" data-sa="step-banner" style="margin-top:0;margin-bottom:12px;"></div>
 
-        <div class="canvas-stage" style="border:1px solid var(--hairline);">
+        <div
+          data-sa="pan-bar"
+          hidden
+          style="display:none;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding:4px 8px;background:var(--paper);border:1px solid var(--hairline);border-radius:6px;font-family:var(--font-mono);font-size:0.66rem;color:var(--ink-muted);"
+        >
+          <span>↔ Swipe 6 highways · Tap any node</span>
+          <button type="button" class="ctrl-btn" data-sa="fit-toggle" style="padding:2px 8px;font-size:0.66rem;">Fit Screen</button>
+        </div>
+
+        <div class="canvas-stage" data-sa="stage" style="border:1px solid var(--hairline);">
           <canvas data-sa="canvas" width="${LOG_W}" height="${LOG_H}" aria-label="Interactive time-unfolded cell signaling highway map across membrane, cytoplasm, and nucleus"></canvas>
         </div>
 
@@ -453,11 +462,14 @@ export function mountSignalingHighwayAtlas(container) {
       </div>
 
       <div class="figure-caption">
-        <strong>Why untangling through time beats static spaghetti diagrams:</strong> Real human cells run all 6 signaling highways concurrently across ~10,000–12,000 expressed proteins. Solo any highway to read it cleanly, toggle <em>Cross-Talk Arrows</em> to reveal why single-agent BRAF or PI3K blockade rebounds, and click any protein node to inspect its full <strong>Human Protein Family Tree</strong> and jump directly to Part II drivers.
+        <strong>Why untangling through time beats static spaghetti diagrams:</strong> Real human cells run all 6 signaling highways concurrently across ~10,000–12,000 expressed proteins. Solo any highway to read it cleanly, toggle <em>Cross-Talk Arrows</em> to reveal why single-agent BRAF or PI3K blockade rebounds, and tap any protein node to inspect its full <strong>Human Protein Family Tree</strong> and jump directly to Part II drivers.
       </div>
     </div>
   `;
 
+  const stageEl = container.querySelector('[data-sa="stage"]');
+  const panBarEl = container.querySelector('[data-sa="pan-bar"]');
+  const fitToggleBtn = container.querySelector('[data-sa="fit-toggle"]');
   const canvas = container.querySelector('[data-sa="canvas"]');
   const ctx = canvas.getContext('2d');
   const playBtn = container.querySelector('[data-sa="play"]');
@@ -465,20 +477,107 @@ export function mountSignalingHighwayAtlas(container) {
   const bannerEl = container.querySelector('[data-sa="step-banner"]');
   const inspectorEl = container.querySelector('[data-sa="tree-inspector"]');
 
+  let mobileFit = false;
+  let isNarrowStage = false;
+  let isPinnedStage = false;
+
+  const HW_COL_INDEX = {
+    receptors: 0,
+    mapk: 1,
+    pi3k: 2,
+    dev: 3,
+    checkpoints: 4,
+    metabolism: 5,
+  };
+
+  function scrollToHighway(hwId) {
+    if (!stageEl || !isNarrowStage || mobileFit || isPinnedStage) return;
+    if (hwId === 'all') {
+      stageEl.scrollTo({ left: 0, behavior: 'smooth' });
+      return;
+    }
+    const colIdx = HW_COL_INDEX[hwId];
+    if (colIdx === undefined) return;
+    const targetX = (COL_X[colIdx] / LOG_W) * cssW;
+    const viewW = stageEl.clientWidth || 340;
+    stageEl.scrollTo({ left: Math.max(0, targetX - viewW / 2), behavior: 'smooth' });
+  }
+
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas.parentElement.getBoundingClientRect();
-    cssW = Math.max(320, Math.round(rect.width));
-    cssH = Math.round(Math.min(540, Math.max(330, cssW * (LOG_H / LOG_W))));
+    const rect = stageEl.getBoundingClientRect();
+    if (rect.width < 20) return;
+    isPinnedStage = Boolean(container.closest('.is-mobile-pinned'));
+    const availW = Math.max(240, Math.round(rect.width));
+    isNarrowStage = availW < 560;
+
+    if (isPinnedStage) {
+      cssW = availW;
+      cssH = Math.min(205, Math.max(150, Math.round(cssW * (LOG_H / LOG_W))));
+      stageEl.style.overflowX = 'hidden';
+      canvas.style.width = '100%';
+      canvas.style.maxWidth = '100%';
+      if (panBarEl) {
+        panBarEl.hidden = true;
+        panBarEl.style.display = 'none';
+      }
+    } else if (isNarrowStage) {
+      if (panBarEl) {
+        panBarEl.hidden = false;
+        panBarEl.style.display = 'flex';
+      }
+      if (fitToggleBtn) {
+        fitToggleBtn.textContent = mobileFit ? 'Zoom 1.9×' : 'Fit Screen';
+      }
+      if (mobileFit) {
+        cssW = availW;
+        cssH = Math.round(cssW * (LOG_H / LOG_W));
+        stageEl.style.overflowX = 'hidden';
+        canvas.style.width = '100%';
+        canvas.style.maxWidth = '100%';
+      } else {
+        cssW = Math.max(availW, 680);
+        cssH = Math.round(cssW * (LOG_H / LOG_W));
+        stageEl.style.overflowX = 'auto';
+        stageEl.style.webkitOverflowScrolling = 'touch';
+        stageEl.style.touchAction = 'pan-x pan-y';
+        canvas.style.maxWidth = 'none';
+        canvas.style.width = `${cssW}px`;
+      }
+    } else {
+      cssW = availW;
+      cssH = Math.round(Math.min(540, Math.max(330, cssW * (LOG_H / LOG_W))));
+      stageEl.style.overflowX = '';
+      stageEl.style.touchAction = '';
+      canvas.style.width = '100%';
+      canvas.style.maxWidth = '100%';
+      if (panBarEl) {
+        panBarEl.hidden = true;
+        panBarEl.style.display = 'none';
+      }
+    }
+
     canvas.style.height = `${cssH}px`;
-    canvas.width = Math.round(cssW * dpr);
-    canvas.height = Math.round(cssH * dpr);
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    const dimsChanged = canvas.width !== targetW || canvas.height !== targetH;
+    if (dimsChanged) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (dimsChanged && typeof drawScene === 'function') drawScene();
   }
 
   resizeCanvas();
   const ro = new ResizeObserver(resizeCanvas);
-  ro.observe(canvas.parentElement);
+  ro.observe(stageEl);
+  ro.observe(container);
+
+  fitToggleBtn?.addEventListener('click', () => {
+    mobileFit = !mobileFit;
+    resizeCanvas();
+  });
 
   function updateStepBanner() {
     const pert = PERTURBATIONS[activePerturbation];
@@ -515,7 +614,7 @@ export function mountSignalingHighwayAtlas(container) {
     inspectorEl.innerHTML = `
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px;">
         <div>
-          <span class="mono" style="font-size:0.68rem;text-transform:uppercase;color:var(--ink-muted);display:block;">CLICKED NODE · HUMAN PROTEIN FAMILY TREE · ${esc(tree.compartment)}</span>
+          <span class="mono" style="font-size:0.68rem;text-transform:uppercase;color:var(--ink-muted);display:block;">SELECTED NODE · HUMAN PROTEIN FAMILY TREE · ${esc(tree.compartment)}</span>
           <strong style="font-family:var(--font-serif);font-size:1.1rem;color:var(--ink);">${esc(tree.title)}</strong>
         </div>
         ${stateTag}
@@ -523,7 +622,7 @@ export function mountSignalingHighwayAtlas(container) {
       <div class="mono" style="font-size:0.72rem;color:${hw.color};font-weight:600;margin-bottom:6px;">${esc(tree.superfamily)}</div>
       <p style="margin:0 0 10px;font-size:0.84rem;color:var(--ink-secondary);line-height:1.52;">${esc(tree.summary)}</p>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:10px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin-bottom:10px;">
         ${tree.branches
           .map(
             (b) => `
@@ -591,6 +690,7 @@ export function mountSignalingHighwayAtlas(container) {
     syncButtons();
     updateStepBanner();
     renderTreeInspector();
+    scrollToHighway(soloHighway);
   }
 
   // Event listeners
@@ -612,6 +712,7 @@ export function mountSignalingHighwayAtlas(container) {
     btn.addEventListener('click', () => {
       soloHighway = btn.dataset.saHw;
       syncButtons();
+      scrollToHighway(soloHighway);
     });
   });
 

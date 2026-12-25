@@ -26,8 +26,10 @@ Spotlighting 25 of the most frequently altered, clinically instructive hubs (out
 - **3-Degrees-of-Separation Causal Pathway & Therapeutic Hook Network Explorer**
 - Linked immune-escape mechanisms, filterable biotech & clinical trial battlefield, and verified primary references (`PMID`, `NCT`, `DOI`)
 
-## Reading Experience (v4 Scrollytelling Monograph)
-- **Split-Screen Scrollytelling on Desktop:** Narrative beats scroll on the left while the paired interactive simulator, 3Dmol.js WebGL crystal structure, or modality outcome matrix remains pinned in a sticky right-hand stage—gracefully collapsing into inline single-column figures on mobile.
+## Reading Experience (v6 Mobile-First Scrollytelling & Dig Deeper Monograph)
+- **Split-Screen Scrollytelling on Desktop:** Narrative beats scroll on the left while the paired interactive simulator, 3Dmol.js WebGL crystal structure, or modality outcome matrix remains pinned in a sticky right-hand stage—gracefully transitioning into inline single-column figures on mobile.
+- **Mobile-First UX (`375px`–`960px`):** Off-canvas navigation drawer (hidden by default with `✕` close & auto-close on tap), compact `48px` single-row top bar with a live `2px` reading progress bar, horizontally swipeable single-row simulator controls, one-tap **`📌 Pin while reading`** sticky mini-stage dock so mobile readers can keep any live animation or 3D structure pinned while scrolling narrative prose below, and a thumb-zone mobile bottom bar (`← Prev`, `Visuals`, `Glossary`, `Next →`).
+- **Site-Wide "Dig Deeper" Hardcore Knowledge Engine:** Subtle dotted inline tap targets (`.dig-term`, strictly first-appearance per beat and capped to keep prose serene) open a responsive **Bottom Sheet** on mobile or **Slide-In Right Drawer** on desktop with plain-English cores, quantitative biochemistry/structural mechanics, clinical drug-engineering reality, nested breadcrumb drilling (`← Back`), monograph jump links, verified `PMID`/`NCT`/`PDB` references, and a searchable `"On This Page"` / `"Full Atlas"` hardcore glossary.
 - **3-Level Reading Depth (`ELI5` | `High School` | `PhD`):** Switch reading depth anytime from the sticky top bar without resetting the live animation or losing your place (default: `High School`, with collapsible PhD reference drawers and full primary monograph mode).
 - **Collapsible Table of Contents:** Minimize the left sidebar on desktop (`[` shortcut or top-bar toggle) to expand the scrollytelling stage across the full viewport width.
 
@@ -45,4 +47,4 @@ Then open `http://localhost:8080/` in a browser.
 - `[` — Collapse / expand table of contents sidebar
 - `/` — Focus sidebar search (filter by gene, cancer type, drug, or chapter)
 - `←` / `→` — Previous / Next chapter
-- `Esc` — Clear search focus / close mobile drawer
+- `Esc` — Close Dig Deeper sheet, mobile visuals sheet, or mobile drawer / clear search focus

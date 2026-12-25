@@ -5,21 +5,105 @@
 
 function setupHiDpiCanvas(canvas, simW, simH) {
   const ctx = canvas.getContext('2d');
+  const parent = canvas.parentElement;
+  let mobileFit = false;
+  let panBar = null;
+  let fitBtn = null;
+
+  if (parent && parent.parentElement) {
+    panBar = document.createElement('div');
+    panBar.hidden = true;
+    panBar.style.cssText =
+      'display:none;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding:4px 8px;background:var(--paper);border:1px solid var(--hairline);border-radius:6px;font-family:var(--font-mono);font-size:0.66rem;color:var(--ink-muted);';
+    panBar.innerHTML =
+      '<span>↔ Swipe diagram left/right</span><button type="button" class="ctrl-btn" style="padding:2px 8px;font-size:0.66rem;">Fit Screen</button>';
+    fitBtn = panBar.querySelector('button');
+    parent.parentElement.insertBefore(panBar, parent);
+  }
+
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const parent = canvas.parentElement;
     const rect = parent ? parent.getBoundingClientRect() : { width: simW };
-    const cssW = Math.max(300, Math.round(rect.width || simW));
-    const cssH = Math.round(cssW * (simH / simW));
+    if (parent && rect.width < 20) return;
+    const isPinned = Boolean(parent && parent.closest('.is-mobile-pinned'));
+    const availW = Math.max(240, Math.round(rect.width || simW));
+    const isNarrow = availW < 540;
+
+    let cssW = availW;
+    let cssH = Math.round(cssW * (simH / simW));
+    if (isPinned) {
+      cssH = Math.min(200, Math.max(145, cssH));
+      if (parent) {
+        parent.style.overflowX = 'hidden';
+        parent.style.touchAction = '';
+      }
+      canvas.style.width = '100%';
+      canvas.style.maxWidth = '100%';
+      if (panBar) {
+        panBar.hidden = true;
+        panBar.style.display = 'none';
+      }
+    } else if (isNarrow) {
+      if (panBar) {
+        panBar.hidden = false;
+        panBar.style.display = 'flex';
+      }
+      if (fitBtn) fitBtn.textContent = mobileFit ? 'Zoom 1.6×' : 'Fit Screen';
+      if (mobileFit) {
+        if (parent) {
+          parent.style.overflowX = 'hidden';
+          parent.style.touchAction = '';
+        }
+        canvas.style.width = '100%';
+        canvas.style.maxWidth = '100%';
+      } else {
+        cssW = Math.min(simW, Math.max(availW, 560));
+        cssH = Math.round(cssW * (simH / simW));
+        if (parent) {
+          parent.style.overflowX = 'auto';
+          parent.style.webkitOverflowScrolling = 'touch';
+          parent.style.touchAction = 'pan-x pan-y';
+        }
+        canvas.style.maxWidth = 'none';
+        canvas.style.width = `${cssW}px`;
+      }
+    } else {
+      if (parent) {
+        parent.style.overflowX = '';
+        parent.style.touchAction = '';
+      }
+      canvas.style.width = '100%';
+      canvas.style.maxWidth = '100%';
+      if (panBar) {
+        panBar.hidden = true;
+        panBar.style.display = 'none';
+      }
+    }
+
     canvas.style.height = `${cssH}px`;
-    canvas.width = Math.round(cssW * dpr);
-    canvas.height = Math.round(cssH * dpr);
-    ctx.setTransform((cssW * dpr) / simW, 0, 0, (cssH * dpr) / simH, 0, 0);
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    const scale = Math.min(canvas.width / simW, canvas.height / simH);
+    const ox = (canvas.width - simW * scale) / 2;
+    const oy = (canvas.height - simH * scale) / 2;
+    ctx.setTransform(scale, 0, 0, scale, ox, oy);
   }
+
+  fitBtn?.addEventListener('click', () => {
+    mobileFit = !mobileFit;
+    resize();
+  });
+
   resize();
   const ro = new ResizeObserver(resize);
-  if (canvas.parentElement) ro.observe(canvas.parentElement);
-  return { ctx, ro };
+  if (parent) ro.observe(parent);
+  const plate = parent?.closest('.figure-plate') || parent?.parentElement;
+  if (plate && plate !== parent) ro.observe(plate);
+  return { ctx, ro, resize };
 }
 
 function drawRoundedBox(ctx, x, y, w, h, r, fill, stroke, lineWidth = 1.5) {
@@ -210,7 +294,7 @@ export function mountOralAdmeLab(container) {
         <span class="badge badge-rx" data-adme="badge">Oral · BBB Penetrant</span>
       </div>
 
-      <div class="figure-controls" data-adme="tabs">
+      <div class="figure-controls ctrl-strip-scroll" data-adme="tabs">
         ${ORAL_ARCHETYPES.map(
           (a) =>
             `<button type="button" class="ctrl-btn ${a.id === activeId ? `active-${a.badgeTone}` : ''}" data-adme-id="${a.id}">${a.label}</button>`
@@ -815,14 +899,14 @@ export function mountHeliconLab(container) {
 
       <!-- Step-by-Step Discovery Pipeline Strip -->
       <div class="tme-control-groups">
-        <div class="tme-group-row">
+        <div class="tme-group-row ctrl-strip-scroll">
           <span class="tme-group-label">Discovery Step</span>
           ${HELICON_STEPS.map(
             (s) =>
               `<button type="button" class="ctrl-btn ${s.id === activeStep ? 'active-wt' : ''}" data-hl-step="${s.id}">${s.short}</button>`
           ).join('')}
         </div>
-        <div class="tme-group-row">
+        <div class="tme-group-row ctrl-strip-scroll">
           <span class="tme-group-label">SAR Presets</span>
           ${HELICON_PRESETS.map(
             (p) =>
@@ -1460,13 +1544,13 @@ export function mountSynBioLab(container) {
         <span class="badge badge-wt" data-sb="badge">dNaM–dTPT3 · P65 Click PEG</span>
       </div>
 
-      <div class="figure-controls" data-sb="tabs">
+      <div class="figure-controls ctrl-strip-scroll" data-sb="tabs">
         ${SYNBIO_MODES.map(
           (m) => `<button type="button" class="ctrl-btn ${m.id === mode ? `active-${m.tone}` : ''}" data-sb-mode="${m.id}">${m.label}</button>`
         ).join('')}
       </div>
 
-      <div class="figure-controls" data-sb="subbar" style="display:none;background:#FDFCFA;"></div>
+      <div class="figure-controls ctrl-strip-scroll" data-sb="subbar" style="display:none;background:#FDFCFA;"></div>
 
       <div class="figure-body">
         <div class="canvas-stage" style="border:1px solid var(--hairline);">

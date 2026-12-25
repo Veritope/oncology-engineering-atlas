@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Oncology Engineering Atlas — Interactive Molecular Oncology &amp; Drug-Engineering Monograph</title>
   <meta name="description" content="An interactive scrollytelling visual textbook of cancer biology, 3D structural biology, 9 Darwinian immune-escape mechanisms, hit discovery &amp; antibody/Fc engineering, drug engineering (pills, helicons, synthetic biology, AI design), next-generation modalities, preclinical translation &amp; biomanufacturing (CMC), clinical pharmacology &amp; resistance, and the 25 master human cancer drivers." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,25 +14,39 @@
   <div class="atlas-shell" id="atlas-shell">
     <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
 
-    <!-- Sticky Editorial Textbook Sidebar (Collapsible on Desktop & Slide-Over on Mobile) -->
+    <!-- Sticky Editorial Textbook Sidebar (Collapsible on Desktop & Off-Canvas Slide-Over on Mobile) -->
     <aside class="sidebar" id="sidebar" aria-label="Textbook navigation">
       <div class="sidebar-head">
-        <a href="#home" class="brand-link" id="brand-home-link">
-          <span class="brand-kicker mono">INTERACTIVE MONOGRAPH</span>
-          <span class="brand-title">Oncology Engineering Atlas</span>
-        </a>
+        <div class="sidebar-head-row">
+          <a href="#home" class="brand-link" id="brand-home-link">
+            <span class="brand-kicker mono">INTERACTIVE MONOGRAPH</span>
+            <span class="brand-title">Oncology Engineering Atlas</span>
+          </a>
+          <button
+            type="button"
+            class="sidebar-close-btn"
+            id="sidebar-close-btn"
+            aria-label="Close table of contents"
+            title="Close Contents"
+          >✕</button>
+        </div>
         <div class="search-wrap">
           <label for="sidebar-search" class="sr-only">Filter chapters, modalities, drugs, and cancer drivers</label>
           <input
             type="search"
             id="sidebar-search"
             class="search-input"
-            placeholder="Search chapter, gene, drug… (/)"
+            placeholder="Search chapter, gene, drug…"
             autocomplete="off"
             spellcheck="false"
           />
           <kbd class="search-kbd mono" aria-hidden="true">/</kbd>
         </div>
+        <button type="button" class="sidebar-glossary-btn" id="sidebar-glossary-btn">
+          <span class="mono" aria-hidden="true">§</span>
+          <span>Dig Deeper Hardcore Index</span>
+          <span class="sidebar-glossary-count mono" id="sidebar-glossary-count"></span>
+        </button>
       </div>
 
       <nav class="sidebar-nav" id="sidebar-nav" aria-label="Chapters and drivers">
@@ -50,7 +64,7 @@
 
     <!-- Main Monograph Stage -->
     <main class="main-stage" id="main-stage" tabindex="-1">
-      <!-- Unified Sticky Reading Topbar (Desktop & Mobile) -->
+      <!-- Unified Sticky Reading Topbar (Desktop & Ultra-Clean 48px Mobile) -->
       <header class="reading-topbar" id="reading-topbar">
         <div class="topbar-left">
           <button
@@ -74,12 +88,26 @@
         </div>
 
         <div class="topbar-right">
+          <button
+            type="button"
+            class="topbar-glossary-btn"
+            id="topbar-glossary-btn"
+            aria-haspopup="dialog"
+            title="Open Dig Deeper Hardcore Glossary"
+          >
+            <span class="mono" aria-hidden="true">§</span>
+            <span>Glossary</span>
+          </button>
           <span class="level-switcher-label mono">Depth</span>
           <div class="level-switcher" id="level-switcher" role="radiogroup" aria-label="Reading depth level">
             <button type="button" class="level-btn" data-level="eli5" role="radio" aria-checked="false" title="Explain Like I'm 5 — vivid everyday analogies">ELI5</button>
-            <button type="button" class="level-btn active" data-level="hs" role="radio" aria-checked="true" title="High School / AP Biology — engaging narrative">High School</button>
+            <button type="button" class="level-btn active" data-level="hs" role="radio" aria-checked="true" title="High School / AP Biology — engaging narrative"><span class="level-full">High School</span><span class="level-short" aria-hidden="true">HS</span></button>
             <button type="button" class="level-btn" data-level="phd" role="radio" aria-checked="false" title="PhD / Specialist — full primary monograph &amp; citations">PhD</button>
           </div>
+        </div>
+
+        <div class="reading-progress-track" aria-hidden="true">
+          <div class="reading-progress-fill" id="reading-progress-fill"></div>
         </div>
       </header>
 
@@ -94,6 +122,55 @@
       </footer>
     </main>
   </div>
+
+  <!-- Thumb-Zone Mobile Bottom Bar (Visible ONLY <= 768px) -->
+  <nav class="mobile-bottom-bar" id="mobile-bottom-bar" aria-label="Mobile quick navigation">
+    <a href="#home" class="mbar-btn" id="mbar-prev" aria-label="Previous chapter">
+      <span class="mbar-icon" aria-hidden="true">←</span>
+      <span class="mbar-label">Prev</span>
+    </a>
+    <button type="button" class="mbar-btn" id="mbar-visuals" aria-haspopup="dialog" aria-expanded="false">
+      <span class="mbar-icon" aria-hidden="true">◈</span>
+      <span class="mbar-label">Visuals</span>
+    </button>
+    <button type="button" class="mbar-btn" id="mbar-glossary" aria-haspopup="dialog">
+      <span class="mbar-icon" aria-hidden="true">§</span>
+      <span class="mbar-label">Glossary</span>
+    </button>
+    <a href="#foundations/cell-cycle" class="mbar-btn" id="mbar-next" aria-label="Next chapter">
+      <span class="mbar-icon" aria-hidden="true">→</span>
+      <span class="mbar-label">Next</span>
+    </a>
+  </nav>
+
+  <!-- Mobile Visuals Quick-Jump Bottom Sheet -->
+  <div class="mobile-sheet-backdrop" id="mobile-visuals-backdrop" hidden></div>
+  <aside
+    class="mobile-visuals-sheet"
+    id="mobile-visuals-sheet"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="mobile-visuals-title"
+    hidden
+  >
+    <div class="dig-sheet-handle-bar" aria-hidden="true"><span class="dig-sheet-handle-pill"></span></div>
+    <div class="mobile-visuals-head">
+      <h2 id="mobile-visuals-title" class="mobile-visuals-title">Visuals &amp; Beats on This Page</h2>
+      <button type="button" class="dig-close-btn" id="mobile-visuals-close" aria-label="Close visuals sheet">✕</button>
+    </div>
+    <div class="mobile-visuals-list" id="mobile-visuals-list"></div>
+  </aside>
+
+  <!-- Site-Wide Dig Deeper Bottom Sheet (Mobile <= 960px) / Slide-In Drawer (Desktop > 960px) -->
+  <div class="dig-sheet-backdrop" id="dig-deeper-backdrop" hidden></div>
+  <aside
+    class="dig-sheet"
+    id="dig-deeper-sheet"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dig-sheet-title"
+    hidden
+  ></aside>
 
   <script type="module" src="js/app.js"></script>
 </body>

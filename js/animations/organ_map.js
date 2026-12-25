@@ -72,12 +72,24 @@ export function mountOrganMap(container, driver) {
       const opacity = isHit ? Math.min(1, 0.45 + pct / 120) : 0.65;
       const radius = isHit ? pt.r + Math.min(4, pct / 28) : Math.max(4, pt.r * 0.52);
 
-      const circles = [
-        `<circle cx="${pt.x}" cy="${pt.y}" r="${radius.toFixed(1)}" fill="${fill}" fill-opacity="${opacity.toFixed(2)}" stroke="${stroke}" stroke-width="${isHit ? 1.8 : 1}" />`,
-      ];
-      if (pt.mirrorX) {
+      const circles = [];
+      if (isHit) {
+        // Generous invisible touch target halo for comfortable mobile tapping
         circles.push(
-          `<circle cx="${pt.mirrorX}" cy="${pt.y}" r="${radius.toFixed(1)}" fill="${fill}" fill-opacity="${opacity.toFixed(2)}" stroke="${stroke}" stroke-width="${isHit ? 1.8 : 1}" />`
+          `<circle cx="${pt.x}" cy="${pt.y}" r="${Math.max(radius + 6, 16).toFixed(1)}" fill="transparent" stroke="none" />`
+        );
+      }
+      circles.push(
+        `<circle class="organ-dot" cx="${pt.x}" cy="${pt.y}" r="${radius.toFixed(1)}" fill="${fill}" fill-opacity="${opacity.toFixed(2)}" stroke="${stroke}" stroke-width="${isHit ? 1.8 : 1}" />`
+      );
+      if (pt.mirrorX) {
+        if (isHit) {
+          circles.push(
+            `<circle cx="${pt.mirrorX}" cy="${pt.y}" r="${Math.max(radius + 6, 16).toFixed(1)}" fill="transparent" stroke="none" />`
+          );
+        }
+        circles.push(
+          `<circle class="organ-dot" cx="${pt.mirrorX}" cy="${pt.y}" r="${radius.toFixed(1)}" fill="${fill}" fill-opacity="${opacity.toFixed(2)}" stroke="${stroke}" stroke-width="${isHit ? 1.8 : 1}" />`
         );
       }
       if (isHit && pct >= 10) {
@@ -95,7 +107,7 @@ export function mountOrganMap(container, driver) {
   const barsMarkup = cancers
     .map(
       (c, idx) => `
-      <div class="organ-bar-item ${c.organId === selectedOrgan && idx === 0 ? 'active' : ''}" data-organ-bar="${c.organId}">
+      <div class="organ-bar-item ${c.organId === selectedOrgan && idx === 0 ? 'active' : ''}" data-organ-bar="${c.organId}" style="touch-action:manipulation;">
         <div class="organ-bar-top">
           <span class="organ-bar-name">${formatInline(c.cancerName)}</span>
           <span class="organ-bar-pct">~${c.prevalencePct}%</span>
@@ -116,12 +128,12 @@ export function mountOrganMap(container, driver) {
           <div class="figure-label">ANATOMICAL PREVALENCE ATLAS</div>
           <div class="figure-title">Where ${driver?.symbol ?? ''} Mutations Drive Human Cancer</div>
         </div>
-        <span class="badge badge-mut">Hover or click organ / bar</span>
+        <span class="badge badge-mut" data-organ-hint>Tap or hover organ / bar</span>
       </div>
       <div class="figure-body">
         <div class="organ-layout">
           <div class="organ-svg-box">
-            <svg viewBox="0 0 220 400" width="220" height="400" role="img" aria-label="Anatomical mutation prevalence map for ${driver?.symbol ?? ''}">
+            <svg data-organ-svg viewBox="0 0 220 400" width="220" height="400" style="max-width:100%;height:auto;" role="img" aria-label="Anatomical mutation prevalence map for ${driver?.symbol ?? ''}">
               <!-- Refined minimalist anatomical silhouette -->
               <g fill="#F4F2EC" stroke="#CFCBC2" stroke-width="1.5" stroke-linejoin="round">
                 <!-- Head & Neck -->
@@ -131,13 +143,13 @@ export function mountOrganMap(container, driver) {
                 <path d="M99 86 C76 88 54 98 46 122 L34 214 C32 222 42 225 46 216 L58 144 L66 144 L64 252 C64 274 74 288 84 294 L80 384 C80 392 94 392 96 384 L106 302 L114 302 L124 384 C126 392 140 392 140 384 L136 294 C146 288 156 274 156 252 L154 144 L162 144 L174 216 C178 225 188 222 186 214 L174 122 C166 98 144 88 121 86 Z" />
               </g>
               <!-- Subtle peripheral tags for systemic compartments -->
-              <text x="46" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#71717A">SKIN</text>
-              <text x="174" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#71717A">MARROW</text>
-              <text x="82" y="366" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#71717A">BONE/ST</text>
+              <text x="46" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#71717A">SKIN</text>
+              <text x="174" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#71717A">MARROW</text>
+              <text x="82" y="366" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#71717A">BONE/ST</text>
               ${hotspotMarkup}
             </svg>
-            <div class="mono" style="font-size:0.7rem;color:var(--ink-muted);margin-top:6px;" data-organ-readout>
-              ${cancers[0] ? `${cancers[0].cancerName}: ~${cancers[0].prevalencePct}%` : 'No organ data'}
+            <div class="mono" style="font-size:0.72rem;color:var(--ink-muted);margin-top:6px;text-align:center;" data-organ-readout>
+              ${cancers[0] ? `${stripInline(cancers[0].cancerName)}: ~${cancers[0].prevalencePct}%` : 'No organ data'}
             </div>
           </div>
 
@@ -153,6 +165,26 @@ export function mountOrganMap(container, driver) {
   `;
 
   const readout = container.querySelector('[data-organ-readout]');
+  const svgEl = container.querySelector('[data-organ-svg]');
+
+  function resize() {
+    if (!svgEl) return;
+    const isPinned = Boolean(container.closest('.is-mobile-pinned'));
+    const w = container.getBoundingClientRect().width || window.innerWidth;
+    if (isPinned) {
+      svgEl.style.maxHeight = '175px';
+      svgEl.style.width = 'auto';
+    } else if (w < 480) {
+      svgEl.style.maxHeight = '255px';
+      svgEl.style.width = 'auto';
+    } else {
+      svgEl.style.maxHeight = '';
+      svgEl.style.width = '';
+    }
+  }
+  resize();
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+  if (ro) ro.observe(container);
 
   function highlightOrgan(organId) {
     selectedOrgan = organId;
@@ -162,13 +194,13 @@ export function mountOrganMap(container, driver) {
     });
     container.querySelectorAll('.organ-hotspot').forEach((g) => {
       const isMatch = g.dataset.organId === organId;
-      g.querySelectorAll('circle').forEach((c) => {
+      g.querySelectorAll('circle.organ-dot').forEach((c) => {
         c.setAttribute('stroke', isMatch ? '#18181B' : (organMap.has(g.dataset.organId) ? '#FFFFFF' : '#D4D4D8'));
         c.setAttribute('stroke-width', isMatch ? '2.8' : (organMap.has(g.dataset.organId) ? '1.8' : '1'));
       });
     });
     if (readout && hit) {
-      readout.textContent = `${hit.cancerName}: ~${hit.prevalencePct}%`;
+      readout.textContent = `${stripInline(hit.cancerName)}: ~${hit.prevalencePct}%`;
     }
   }
 
@@ -186,5 +218,10 @@ export function mountOrganMap(container, driver) {
 
   if (selectedOrgan) highlightOrgan(selectedOrgan);
 
-  return { destroy() {} };
+  return {
+    resize,
+    destroy() {
+      ro?.disconnect();
+    },
+  };
 }

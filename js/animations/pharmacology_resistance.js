@@ -261,7 +261,7 @@ export function mountPkPdWindowSim(container) {
         <span class="badge badge-rx" data-pk="status-badge">Clean Therapeutic Window</span>
       </div>
 
-      <div class="figure-controls" data-pk="presets">
+      <div class="figure-controls ctrl-strip-scroll" data-pk="presets">
         ${Object.entries(PK_PRESETS)
           .map(
             ([key, p]) =>
@@ -364,11 +364,17 @@ export function mountPkPdWindowSim(container) {
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.parentElement.getBoundingClientRect();
-    cssW = Math.max(300, Math.round(rect.width));
-    cssH = cssW < 480 ? 450 : 470;
+    if (rect.width < 20) return;
+    const isPinned = Boolean(container.closest('.is-mobile-pinned'));
+    cssW = Math.max(240, Math.round(rect.width));
+    cssH = isPinned ? 240 : cssW < 480 ? 430 : 470;
     canvas.style.height = `${cssH}px`;
-    canvas.width = cssW * dpr;
-    canvas.height = cssH * dpr;
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     draw();
   }
@@ -449,10 +455,11 @@ export function mountPkPdWindowSim(container) {
     const plotW = cssW - padL - padR;
 
     // Top Panel: Unbound PK Concentration Cu(t) (Log10 scale from 0.08 to 80)
-    const topY = 30;
-    const topH = 178;
-    const botY = 258;
-    const botH = 174;
+    const isTinyH = cssH < 300;
+    const topY = isTinyH ? 20 : 30;
+    const topH = isTinyH ? Math.round((cssH - 68) * 0.5) : Math.round((cssH - 118) * 0.5);
+    const botY = topY + topH + (isTinyH ? 24 : 50);
+    const botH = Math.max(60, cssH - botY - (isTinyH ? 20 : 38));
 
     const logMin = Math.log10(0.08);
     const logMax = Math.log10(80);
@@ -464,11 +471,21 @@ export function mountPkPdWindowSim(container) {
     const mapPctY = (pct) => botY + botH - (clamp(pct, 0, 130) / 130) * botH;
 
     // Panel titles
-    ctx.font = `700 ${compact ? 9.5 : 10.5}px "JetBrains Mono", monospace`;
+    ctx.font = `700 ${compact ? 9 : 10.5}px "JetBrains Mono", monospace`;
     ctx.fillStyle = PALETTE.ink;
     ctx.textAlign = 'left';
-    ctx.fillText('PANEL A · UNBOUND PLASMA CONC. Cu(t) vs. EFFICACY FLOOR & TOXICITY CEILING', padL, 18);
-    ctx.fillText('PANEL B · TUMOR BURDEN vs. FRIBERG MARROW & GI CRYPT RESERVES (%)', padL, botY - 12);
+    ctx.fillText(
+      compact ? 'PANEL A · PLASMA Cu(t) vs. FLOOR & CEILING' : 'PANEL A · UNBOUND PLASMA CONC. Cu(t) vs. EFFICACY FLOOR & TOXICITY CEILING',
+      padL,
+      isTinyH ? 13 : 18,
+      plotW
+    );
+    ctx.fillText(
+      compact ? 'PANEL B · TUMOR vs. MARROW & GI RESERVES (%)' : 'PANEL B · TUMOR BURDEN vs. FRIBERG MARROW & GI CRYPT RESERVES (%)',
+      padL,
+      botY - (isTinyH ? 7 : 12),
+      plotW
+    );
 
     // Top Panel Corridor Shaded Bands
     const yFloor = mapLogY(ic80Tumor);
@@ -688,7 +705,12 @@ export function mountPkPdWindowSim(container) {
     ctx.textAlign = 'center';
     ctx.fillStyle = PALETTE.inkMuted;
     ctx.font = '600 9px "JetBrains Mono", monospace';
-    ctx.fillText('TREATMENT DURATION (28-DAY CYCLE · TRIANGLES MARK DOSING EVENTS)', padL + plotW / 2, cssH - 6);
+    ctx.fillText(
+      compact ? '28-DAY CYCLE (TRIANGLES = DOSES)' : 'TREATMENT DURATION (28-DAY CYCLE · TRIANGLES MARK DOSING EVENTS)',
+      padL + plotW / 2,
+      cssH - 6,
+      plotW
+    );
   }
 
   // Event bindings
@@ -731,10 +753,12 @@ export function mountPkPdWindowSim(container) {
 
   const ro = new ResizeObserver(resizeCanvas);
   ro.observe(canvas.parentElement);
+  ro.observe(container);
   updateControlsUI();
   resizeCanvas();
 
   return {
+    resize: resizeCanvas,
     destroy() {
       ro.disconnect();
     },
@@ -975,7 +999,7 @@ export function mountResistanceEvolutionSim(container) {
         <span class="badge badge-mut" data-res="status-badge">Single-Agent TKI</span>
       </div>
 
-      <div class="figure-controls" data-res="strategy-controls">
+      <div class="figure-controls ctrl-strip-scroll" data-res="strategy-controls">
         ${Object.entries(RESISTANCE_STRATEGIES)
           .map(
             ([key, s]) =>
@@ -1055,11 +1079,17 @@ export function mountResistanceEvolutionSim(container) {
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.parentElement.getBoundingClientRect();
-    cssW = Math.max(300, Math.round(rect.width));
-    cssH = cssW < 580 ? 540 : 385;
+    if (rect.width < 20) return;
+    const isPinned = Boolean(container.closest('.is-mobile-pinned'));
+    cssW = Math.max(240, Math.round(rect.width));
+    cssH = isPinned ? 225 : cssW < 580 ? 500 : 385;
     canvas.style.height = `${cssH}px`;
-    canvas.width = cssW * dpr;
-    canvas.height = cssH * dpr;
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
@@ -1108,7 +1138,7 @@ export function mountResistanceEvolutionSim(container) {
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, cssW, cssH);
 
-    const stacked = cssW < 580;
+    const stacked = cssW < 580 && cssH >= 320;
 
     // Region A: Live Tumor Colony Cross-Section
     const colX = 14;
@@ -1257,7 +1287,12 @@ export function mountResistanceEvolutionSim(container) {
     ctx.fillStyle = PALETTE.ink;
     ctx.font = '700 9.5px "JetBrains Mono", monospace';
     ctx.textAlign = 'left';
-    ctx.fillText('TUMOR VOLUME & SUBCLONAL TRAJECTORIES (0–18 MONTHS)', ox0, chY + 16);
+    ctx.fillText(
+      cssW < 420 ? 'SUBCLONAL TRAJECTORIES (0–18 MO)' : 'TUMOR VOLUME & SUBCLONAL TRAJECTORIES (0–18 MONTHS)',
+      ox0,
+      chY + 16,
+      pw
+    );
 
     const mapX = (m) => ox0 + (m / 18) * pw;
     const yMax = 2.0;
@@ -1403,7 +1438,12 @@ export function mountResistanceEvolutionSim(container) {
     ctx.fillStyle = PALETTE.inkMuted;
     ctx.font = '600 8.5px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('BLACK LINE = TOTAL TUMOR MASS (×10⁹ CELLS) · COLORED = SUBCLONES', ox0 + pw / 2, oy0 + ph + 28);
+    ctx.fillText(
+      cssW < 420 ? 'BLACK = TOTAL MASS · COLORS = SUBCLONES' : 'BLACK LINE = TOTAL TUMOR MASS (×10⁹ CELLS) · COLORED = SUBCLONES',
+      ox0 + pw / 2,
+      oy0 + ph + 28,
+      pw
+    );
   }
 
   function tick(ts) {
@@ -1457,11 +1497,13 @@ export function mountResistanceEvolutionSim(container) {
 
   const ro = new ResizeObserver(resizeCanvas);
   ro.observe(canvas.parentElement);
+  ro.observe(container);
   updateStrategyUI();
   resizeCanvas();
   rafId = requestAnimationFrame(tick);
 
   return {
+    resize: resizeCanvas,
     destroy() {
       if (rafId) cancelAnimationFrame(rafId);
       ro.disconnect();
@@ -1728,7 +1770,7 @@ export function mountTrialArchitectureGuide(container) {
             PART B · INTERACTIVE KAPLAN–MEIER SURVIVAL &amp; HAZARD RATIO VISUALIZER
           </div>
 
-          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+          <div class="ctrl-strip-scroll" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
             ${Object.entries(KM_PRESETS)
               .map(
                 ([k, p]) =>
@@ -1752,8 +1794,8 @@ export function mountTrialArchitectureGuide(container) {
             </div>
           </div>
 
-          <div style="border:1px solid var(--hairline);border-radius:var(--radius-md);background:#FFFFFF;overflow:hidden;">
-            <svg viewBox="0 0 760 258" style="width:100%;height:auto;display:block;" role="img" aria-label="Interactive Kaplan-Meier survival curve comparing experimental versus control hazard ratio">
+          <div style="border:1px solid var(--hairline);border-radius:var(--radius-md);background:#FFFFFF;overflow-x:auto;-webkit-overflow-scrolling:touch;">
+            <svg viewBox="0 0 760 258" style="width:100%;min-width:min(100%,480px);height:auto;display:block;" role="img" aria-label="Interactive Kaplan-Meier survival curve comparing experimental versus control hazard ratio">
               <!-- Horizontal Gridlines -->
               ${[0, 25, 50, 75, 100]
                 .map((pct) => {

@@ -102,7 +102,7 @@ export function mountStructureViewer(container, driver) {
         <div class="segmented" data-v3d="switcher" style="${keys.length > 1 ? '' : 'display:none;'}"></div>
       </div>
 
-      <div class="figure-controls">
+      <div class="figure-controls ctrl-strip-scroll">
         <div class="segmented" role="group" aria-label="Molecular representation">
           <button type="button" class="ctrl-btn active" data-v3d-mode="cartoon_pocket">Cartoon + Pocket</button>
           <button type="button" class="ctrl-btn" data-v3d-mode="surface">Smooth Surface ("Why it's hard")</button>
@@ -115,14 +115,38 @@ export function mountStructureViewer(container, driver) {
       </div>
 
       <div class="figure-body">
-        <div class="viewer3d-wrap">
+        <div class="viewer3d-wrap" data-v3d="wrap">
           <div class="viewer3d-canvas" data-v3d="canvas"></div>
           <div class="viewer3d-badge" data-v3d="badge" hidden></div>
           <div class="viewer3d-legend" data-v3d="legend" hidden></div>
+          <div
+            class="viewer3d-touch-guard"
+            data-v3d="touch-guard"
+            hidden
+            style="position:absolute;inset:0;z-index:7;touch-action:pan-y;background:linear-gradient(to top,rgba(24,24,27,0.12) 0%,transparent 36%);display:flex;align-items:flex-end;justify-content:center;padding:0 12px 12px;cursor:pointer;"
+          >
+            <button
+              type="button"
+              data-v3d="unlock-btn"
+              style="appearance:none;border:1px solid rgba(255,255,255,0.22);background:rgba(24,24,27,0.86);color:#FFFFFF;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:7px 14px;font-family:var(--font-sans,Inter,sans-serif);font-size:0.74rem;font-weight:600;letter-spacing:0.01em;box-shadow:0 4px 14px rgba(0,0,0,0.2);cursor:pointer;white-space:nowrap;touch-action:manipulation;"
+            >👆 Tap to Rotate 3D · Pinch to Zoom</button>
+          </div>
+          <button
+            type="button"
+            data-v3d="lock-btn"
+            hidden
+            style="position:absolute;top:10px;right:10px;z-index:8;appearance:none;border:1px solid rgba(15,118,110,0.35);background:rgba(15,118,110,0.94);color:#FFFFFF;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:5px 11px;font-family:var(--font-sans,Inter,sans-serif);font-size:0.72rem;font-weight:600;box-shadow:0 3px 10px rgba(0,0,0,0.16);cursor:pointer;white-space:nowrap;touch-action:manipulation;"
+          >Done Rotating</button>
           <div class="viewer3d-status" data-v3d="status">
             <span class="mono">Loading verified PDB coordinates…</span>
           </div>
         </div>
+        <div
+          class="viewer3d-mobile-legend"
+          data-v3d="mobile-legend"
+          hidden
+          style="display:none;flex-wrap:wrap;gap:4px 12px;margin-top:8px;padding:7px 10px;background:var(--paper,#FAF9F6);border:1px solid var(--hairline,#E4E4E7);border-radius:var(--radius-sm,6px);font-size:0.71rem;"
+        ></div>
       </div>
 
       <div class="figure-caption" data-v3d="caption">
@@ -133,11 +157,137 @@ export function mountStructureViewer(container, driver) {
 
   const titleEl = container.querySelector('[data-v3d="title"]');
   const switcherEl = container.querySelector('[data-v3d="switcher"]');
+  const wrapEl = container.querySelector('[data-v3d="wrap"]');
   const canvasEl = container.querySelector('[data-v3d="canvas"]');
   const badgeEl = container.querySelector('[data-v3d="badge"]');
   const legendEl = container.querySelector('[data-v3d="legend"]');
+  const mobileLegendEl = container.querySelector('[data-v3d="mobile-legend"]');
   const statusEl = container.querySelector('[data-v3d="status"]');
   const captionEl = container.querySelector('[data-v3d="caption"]');
+  const touchGuardEl = container.querySelector('[data-v3d="touch-guard"]');
+  const unlockBtn = container.querySelector('[data-v3d="unlock-btn"]');
+  const lockBtn = container.querySelector('[data-v3d="lock-btn"]');
+
+  let touchUnlocked = false;
+  let hasLegendRows = false;
+  let lastCompactLabels = null;
+
+  function isTouchOrMobileViewport() {
+    const coarse = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+    return window.innerWidth <= 960 || coarse;
+  }
+
+  function isCompactLabelMode() {
+    const w = canvasEl?.getBoundingClientRect().width || window.innerWidth || 800;
+    return w < 520 || window.innerWidth <= 640;
+  }
+
+  function format3dLabel(raw) {
+    const text = String(raw ?? '').trim();
+    if (!isCompactLabelMode()) return text;
+    // Strip verbose parenthetical notes on narrow phones so labels never clip off the right edge
+    const stripped = text.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+    const chosen = stripped.length >= 2 ? stripped : text;
+    return chosen.length > 18 ? `${chosen.slice(0, 17).trim()}…` : chosen;
+  }
+
+  function applyMobileErgonomics() {
+    if (destroyed || !wrapEl) return;
+    const isPinned = Boolean(container.closest('.is-mobile-pinned'));
+    const mobileMode = isTouchOrMobileViewport() || isPinned;
+    const narrowInline = window.innerWidth <= 960 || (wrapEl.getBoundingClientRect().width || window.innerWidth) <= 560;
+    const legendBelowMode = window.innerWidth <= 640 || mobileMode;
+
+    // Compact responsive height on phones and inside pinned mobile mini-stage
+    if (isPinned) {
+      wrapEl.style.height = '220px';
+    } else if (narrowInline) {
+      wrapEl.style.height = '300px';
+    } else {
+      wrapEl.style.height = '';
+    }
+
+    // Touch-scroll guard: protect vertical page scrolling by default on mobile/touch
+    if (touchGuardEl && lockBtn) {
+      if (!mobileMode) {
+        touchGuardEl.hidden = true;
+        touchGuardEl.style.display = 'none';
+        touchGuardEl.style.pointerEvents = 'none';
+        lockBtn.hidden = true;
+        canvasEl.style.touchAction = '';
+      } else if (touchUnlocked) {
+        touchGuardEl.hidden = true;
+        touchGuardEl.style.display = 'none';
+        touchGuardEl.style.pointerEvents = 'none';
+        lockBtn.hidden = false;
+        canvasEl.style.touchAction = 'none';
+      } else {
+        touchGuardEl.hidden = false;
+        touchGuardEl.style.display = 'flex';
+        touchGuardEl.style.pointerEvents = 'auto';
+        lockBtn.hidden = true;
+        canvasEl.style.touchAction = 'pan-y';
+      }
+    }
+
+    // Prevent badge collisions with top-right Done Rotating chip
+    if (badgeEl) {
+      if (mobileMode) {
+        badgeEl.style.left = '10px';
+        badgeEl.style.right = 'auto';
+        badgeEl.style.top = '10px';
+        badgeEl.style.fontSize = '0.67rem';
+        badgeEl.style.padding = '4px 8px';
+      } else {
+        badgeEl.style.left = '';
+        badgeEl.style.right = '';
+        badgeEl.style.top = '';
+        badgeEl.style.fontSize = '';
+        badgeEl.style.padding = '';
+      }
+    }
+
+    // On mobile, place legend cleanly below viewer3d-wrap so 100% of the 3D crystal is unobstructed!
+    if (legendEl) {
+      if (isPinned || legendBelowMode) {
+        legendEl.style.display = 'none';
+      } else {
+        legendEl.style.display = '';
+        legendEl.style.left = '';
+        legendEl.style.bottom = '';
+        legendEl.style.maxWidth = '';
+        legendEl.style.padding = '';
+        legendEl.style.fontSize = '';
+      }
+    }
+    if (mobileLegendEl) {
+      const showBelow = !isPinned && legendBelowMode && hasLegendRows;
+      mobileLegendEl.hidden = !showBelow;
+      mobileLegendEl.style.display = showBelow ? 'flex' : 'none';
+    }
+  }
+
+  function unlockTouch() {
+    touchUnlocked = true;
+    applyMobileErgonomics();
+  }
+
+  function lockTouch() {
+    touchUnlocked = false;
+    applyMobileErgonomics();
+  }
+
+  touchGuardEl?.addEventListener('click', unlockTouch);
+  unlockBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    unlockTouch();
+  });
+  lockBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    lockTouch();
+  });
+
+  applyMobileErgonomics();
 
   function setStatus(html, visible = true) {
     if (!statusEl) return;
@@ -160,8 +310,14 @@ export function mountStructureViewer(container, driver) {
     for (const mut of meta.mutationSites ?? []) {
       rows.push(`<div class="legend-row"><span class="legend-swatch" style="background:${mut.color || '#B91C1C'}"></span><span>Site ${mut.chain}:${mut.resi} — ${mut.label}</span></div>`);
     }
-    legendEl.innerHTML = rows.join('');
-    legendEl.hidden = rows.length === 0;
+    const html = rows.join('');
+    hasLegendRows = rows.length > 0;
+    legendEl.innerHTML = html;
+    legendEl.hidden = !hasLegendRows;
+    if (mobileLegendEl) {
+      mobileLegendEl.innerHTML = html;
+    }
+    applyMobileErgonomics();
   }
 
   function applyStyles() {
@@ -227,6 +383,10 @@ export function mountStructureViewer(container, driver) {
     }
 
     // 5. Bound Drug / Ligand
+    const compactLabels = isCompactLabelMode();
+    lastCompactLabels = compactLabels;
+    const labelFontSize = compactLabels ? 9.5 : 11;
+
     if (highlightDrug && currentMeta.ligand?.resn) {
       const ligSel = { resn: currentMeta.ligand.resn };
       if (currentMeta.ligand.chain) ligSel.chain = currentMeta.ligand.chain;
@@ -239,9 +399,9 @@ export function mountStructureViewer(container, driver) {
         opacity: 0.25,
         color: ligCol,
       }, ligSel);
-      viewer.addLabel(currentMeta.ligand.label, {
+      viewer.addLabel(format3dLabel(currentMeta.ligand.label), {
         font: 'JetBrains Mono',
-        fontSize: 11,
+        fontSize: labelFontSize,
         fontColor: '#FFFFFF',
         backgroundColor: ligCol,
         backgroundOpacity: 0.9,
@@ -263,9 +423,9 @@ export function mountStructureViewer(container, driver) {
           sphere: { color: mutCol, scale: 0.62 },
           stick: { color: mutCol, radius: 0.24 },
         });
-        viewer.addLabel(mut.label, {
+        viewer.addLabel(format3dLabel(mut.label), {
           font: 'JetBrains Mono',
-          fontSize: 11,
+          fontSize: labelFontSize,
           fontColor: '#FFFFFF',
           backgroundColor: mutCol,
           backgroundOpacity: 0.92,
@@ -306,10 +466,14 @@ export function mountStructureViewer(container, driver) {
     }
 
     if (captionEl) {
-      captionEl.innerHTML = `<strong>Visual takeaway:</strong> ${formatInline(meta.visualTakeaway || sc.pocketDetails || '')} <span class="mono" style="color:var(--ink-muted);margin-left:6px;">Drag to rotate · Scroll to zoom</span>`;
+      const hintTxt = isTouchOrMobileViewport()
+        ? 'Tap 3D view to rotate · Pinch to zoom'
+        : 'Drag to rotate · Scroll to zoom';
+      captionEl.innerHTML = `<strong>Visual takeaway:</strong> ${formatInline(meta.visualTakeaway || sc.pocketDetails || '')} <span class="mono" style="color:var(--ink-muted);margin-left:6px;">${hintTxt}</span>`;
     }
 
     renderLegend(meta);
+    applyMobileErgonomics();
 
     if (!hasWebGL()) {
       setStatus(
@@ -354,7 +518,7 @@ export function mountStructureViewer(container, driver) {
         applyStyles();
         viewer.resize();
         viewer.zoomTo();
-        viewer.zoom(1.08);
+        viewer.zoom(isCompactLabelMode() ? 0.94 : 1.08);
         viewer.render();
         needsZoomOnResize = false;
         if (spinning) viewer.spin('y', 0.45);
@@ -376,6 +540,7 @@ export function mountStructureViewer(container, driver) {
 
   function resize() {
     if (destroyed || !canvasEl) return;
+    applyMobileErgonomics();
     const rect = canvasEl.getBoundingClientRect();
     if (rect.width < 20 || rect.height < 20) return;
 
@@ -396,7 +561,7 @@ export function mountStructureViewer(container, driver) {
         applyStyles();
         viewer.resize();
         viewer.zoomTo();
-        viewer.zoom(1.08);
+        viewer.zoom(isCompactLabelMode() ? 0.94 : 1.08);
         viewer.render();
         needsZoomOnResize = false;
         if (spinning) viewer.spin('y', 0.45);
@@ -410,9 +575,12 @@ export function mountStructureViewer(container, driver) {
     if (viewer) {
       try {
         viewer.resize();
+        if (lastCompactLabels !== null && lastCompactLabels !== isCompactLabelMode()) {
+          applyStyles();
+        }
         if (needsZoomOnResize) {
           viewer.zoomTo();
-          viewer.zoom(1.08);
+          viewer.zoom(isCompactLabelMode() ? 0.94 : 1.08);
           needsZoomOnResize = false;
         }
         viewer.render();
@@ -424,6 +592,9 @@ export function mountStructureViewer(container, driver) {
 
   const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => resize()) : null;
   if (ro && canvasEl) ro.observe(canvasEl);
+  if (ro && container) ro.observe(container);
+  const onWinResize = () => resize();
+  window.addEventListener('resize', onWinResize);
 
   // Wire controls
   container.querySelectorAll('[data-v3d-mode]').forEach((btn) => {
@@ -459,7 +630,7 @@ export function mountStructureViewer(container, driver) {
   resetBtn?.addEventListener('click', () => {
     if (viewer) {
       viewer.zoomTo();
-      viewer.zoom(1.08);
+      viewer.zoom(isCompactLabelMode() ? 0.94 : 1.08);
       viewer.render();
     }
   });
@@ -491,6 +662,7 @@ export function mountStructureViewer(container, driver) {
     destroy() {
       destroyed = true;
       ro?.disconnect();
+      window.removeEventListener('resize', onWinResize);
       try {
         if (viewer) {
           viewer.spin(false);

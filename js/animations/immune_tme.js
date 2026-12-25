@@ -94,14 +94,14 @@ export function mountImmuneTmeSimulator(container) {
       </div>
 
       <div class="tme-control-groups">
-        <div class="tme-group-row">
+        <div class="tme-group-row ctrl-strip-scroll">
           <span class="tme-group-label">Escape Tricks (1–9)</span>
           ${TRICK_BUTTONS.map(
             (t) =>
               `<button type="button" class="ctrl-btn ${activeTricks.has(t.id) ? 'active-mut' : ''}" data-tme-trick="${t.id}">${t.short}</button>`
           ).join('')}
         </div>
-        <div class="tme-group-row">
+        <div class="tme-group-row ctrl-strip-scroll">
           <span class="tme-group-label">Deploy Counter</span>
           ${COUNTERS.map(
             (c) =>
@@ -136,7 +136,7 @@ export function mountImmuneTmeSimulator(container) {
       </div>
 
       <div class="figure-caption" data-tme="narrative">
-        <strong>Live readout:</strong> Tumor cells are flashing <code>PD-L1</code> off-switches, freezing approaching CD8+ killer T-cells. Click <strong>Anti-PD-1</strong> or <strong>PD-1×VEGF</strong> to unblock the checkpoint, or activate Trick 3 (<code>MHC-I Loss</code>) and see how <strong>CAR-T / TCE</strong> bypasses MHC recognition.
+        <strong>Live readout:</strong> Tumor cells are flashing <code>PD-L1</code> off-switches, freezing approaching CD8+ killer T-cells. Tap <strong>Anti-PD-1</strong> or <strong>PD-1×VEGF</strong> to unblock the checkpoint, or activate Trick 3 (<code>MHC-I Loss</code>) and see how <strong>CAR-T / TCE</strong> bypasses MHC recognition.
       </div>
     </div>
   `;
@@ -149,6 +149,7 @@ export function mountImmuneTmeSimulator(container) {
   const bottleEl = container.querySelector('[data-tme="bottleneck"]');
   const narrativeEl = container.querySelector('[data-tme="narrative"]');
   const syncBadgeEl = container.querySelector('[data-tme="sync-badge"]');
+  let isNarrow = false;
 
   function updateSyncBadge(modeText, isManual = false) {
     if (!syncBadgeEl) return;
@@ -170,24 +171,36 @@ export function mountImmuneTmeSimulator(container) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.parentElement.getBoundingClientRect();
     if (rect.width < 20) return;
-    const cssW = Math.max(300, Math.round(rect.width));
-    const cssH = Math.round(cssW * (SIM_H / SIM_W));
+    const isPinned = Boolean(container.closest('.is-mobile-pinned'));
+    const cssW = Math.max(240, Math.round(rect.width));
+    isNarrow = cssW < 480;
+    let cssH = Math.round(cssW * (SIM_H / SIM_W));
+    if (isPinned) {
+      cssH = Math.min(185, Math.max(145, cssH));
+    } else if (isNarrow) {
+      cssH = Math.max(200, cssH);
+    }
     const targetW = Math.round(cssW * dpr);
     const targetH = Math.round(cssH * dpr);
+    canvas.style.width = '100%';
     canvas.style.height = `${cssH}px`;
+    const scale = Math.min(targetW / SIM_W, targetH / SIM_H);
+    const ox = (targetW - SIM_W * scale) / 2;
+    const oy = (targetH - SIM_H * scale) / 2;
     if (canvas.width !== targetW || canvas.height !== targetH) {
       canvas.width = targetW;
       canvas.height = targetH;
-      ctx.setTransform(targetW / SIM_W, 0, 0, targetH / SIM_H, 0, 0);
+      ctx.setTransform(scale, 0, 0, scale, ox, oy);
       if (typeof drawFrame === 'function') drawFrame(performance.now(), 0);
     } else {
-      ctx.setTransform(targetW / SIM_W, 0, 0, targetH / SIM_H, 0, 0);
+      ctx.setTransform(scale, 0, 0, scale, ox, oy);
     }
   }
 
   resizeCanvas();
   const ro = new ResizeObserver(resizeCanvas);
   ro.observe(canvas.parentElement);
+  ro.observe(container);
 
   function updateNarrative() {
     const pd1Blocked = activeCounters.has('pd1') || activeCounters.has('vegf');
@@ -310,7 +323,13 @@ export function mountImmuneTmeSimulator(container) {
     const plastic = activeTricks.has(5);
     const cd47 = activeTricks.has(9);
 
-    ctx.clearRect(0, 0, SIM_W, SIM_H);
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = acidActive ? '#FEF9E7' : '#FAFAF8';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
+
+    const fs = isNarrow ? 1.24 : 1.0;
 
     // 1. Background zones: Blood vessel (left) + Tumor stroma (right)
     ctx.fillStyle = acidActive ? '#FEF9E7' : '#FAFAF8';
@@ -330,20 +349,20 @@ export function mountImmuneTmeSimulator(container) {
     ctx.setLineDash([]);
 
     ctx.save();
-    ctx.translate(22, SIM_H / 2);
+    ctx.translate(24, SIM_H / 2);
     ctx.rotate(-Math.PI / 2);
     ctx.fillStyle = '#991B1B';
-    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.font = `600 ${(10 * fs).toFixed(1)}px "JetBrains Mono", monospace`;
     ctx.textAlign = 'center';
-    ctx.fillText(activeCounters.has('vegf') ? 'NORMALIZED VESSEL (VEGF BLOCKED)' : 'TUMOR BLOOD VESSEL', 0, 0);
+    ctx.fillText(activeCounters.has('vegf') ? 'NORMALIZED VESSEL (VEGF BLOCKED)' : 'TUMOR BLOOD VESSEL', 0, 0, SIM_H - 36);
     ctx.restore();
 
     // Subtle zone labels
     ctx.fillStyle = '#71717A';
-    ctx.font = '600 10px "JetBrains Mono", monospace';
+    ctx.font = `600 ${(10 * fs).toFixed(1)}px "JetBrains Mono", monospace`;
     ctx.textAlign = 'left';
-    ctx.fillText('TUMOR MARGIN', 96, 20);
-    ctx.fillText('TUMOR CORE (MICROENVIRONMENT)', 318, 20);
+    ctx.fillText('TUMOR MARGIN', 92, 22);
+    ctx.fillText('TUMOR CORE (TME)', 318, 22);
 
     // 2. Metabolic poisoning particles (Trick 8)
     if (acidActive) {

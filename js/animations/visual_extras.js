@@ -306,6 +306,9 @@ export function mountTumorTypesVisual(container) {
   let selectedLineageIdx = 0;
   let treeDrugMode = 'none'; // 'none' | 'truncal' | 'branch'
   let selectedMetStage = 0;
+  let wcFit = false;
+  let isNarrow = (container.getBoundingClientRect().width || window.innerWidth || 800) < 500;
+  let isPinned = Boolean(container.closest('.is-mobile-pinned'));
 
   const SHARE_PCTS = [82, 3, 10, 2, 3];
   const LINEAGE_COLORS = ['#1D4ED8', '#7C3AED', '#B91C1C', '#0F766E', '#B45309'];
@@ -355,7 +358,7 @@ export function mountTumorTypesVisual(container) {
           <div class="figure-label" data-tt="fig-label">FIGURE 1.1 · WHOLE-CELL MULTI-PATHWAY ECOSYSTEM</div>
           <div class="figure-title" data-tt="fig-title">Inside a Human Cell: ~10,000 Active Proteins &amp; Parallel Signaling Circuits</div>
         </div>
-        <div class="segmented" role="tablist" aria-label="Chapter 1 Beat 1 views">
+        <div class="segmented ctrl-strip-scroll" role="tablist" aria-label="Chapter 1 Beat 1 views">
           <button type="button" class="ctrl-btn active" data-tt-tab="whole_cell">Whole-Cell Network (~20,000 Genes)</button>
           <button type="button" class="ctrl-btn" data-tt-tab="tumor_types">Tumor Types &amp; Metastasis</button>
         </div>
@@ -377,6 +380,7 @@ export function mountTumorTypesVisual(container) {
     figTitleEl.textContent = 'Inside a Human Cell: ~10,000 Active Proteins & Parallel Signaling Circuits';
 
     const sel = WHOLE_CELL_CIRCUITS.find((c) => c.id === selectedCircuitId) || WHOLE_CELL_CIRCUITS[0];
+    const usePanZoom = isNarrow && !isPinned && !wcFit;
 
     const arrowsSvg = WHOLE_CELL_CIRCUITS.filter((c) => c.flowTo)
       .map((c) => {
@@ -394,7 +398,7 @@ export function mountTumorTypesVisual(container) {
       const ry = c.y - c.h / 2;
       return `
         <g data-wc-circuit="${c.id}" style="cursor:pointer;">
-          <title>${esc(c.label)} — Click to inspect</title>
+          <title>${esc(c.label)} — Tap to inspect</title>
           ${isSel ? `<rect x="${rx - 4}" y="${ry - 4}" width="${c.w + 8}" height="${c.h + 8}" rx="10" fill="${c.color}" fill-opacity="0.12" />` : ''}
           <rect x="${rx}" y="${ry}" width="${c.w}" height="${c.h}" rx="7" fill="${isSel ? c.fill : '#FFFFFF'}" stroke="${isSel ? c.color : '#CBD5E1'}" stroke-width="${isSel ? 2.3 : 1.3}" />
           <circle cx="${rx + 10}" cy="${ry + 11}" r="3.4" fill="${c.color}" opacity="${isSel ? 1 : 0.72}" />
@@ -415,8 +419,17 @@ export function mountTumorTypesVisual(container) {
         <span><strong>25</strong> Spotlight Hubs in Part II</span>
       </div>
 
-      <div class="pathway-svg-wrap" style="padding:8px;margin-bottom:10px;">
-        <svg viewBox="0 0 680 374" width="100%" role="img" aria-label="Anatomical cross-section of a human cell showing 11 parallel signaling and maintenance circuits operating simultaneously">
+      ${
+        isNarrow && !isPinned
+          ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding:4px 8px;background:var(--paper);border:1px solid var(--hairline);border-radius:6px;font-family:var(--font-mono);font-size:0.66rem;color:var(--ink-muted);">
+               <span>↔ Swipe cell map · Tap any circuit</span>
+               <button type="button" class="ctrl-btn" data-wc-fit style="padding:2px 8px;font-size:0.66rem;">${wcFit ? 'Zoom 1.6×' : 'Fit Screen'}</button>
+             </div>`
+          : ''
+      }
+
+      <div class="pathway-svg-wrap" data-wc-wrap style="padding:8px;margin-bottom:10px;-webkit-overflow-scrolling:touch;${isPinned ? 'max-height:195px;overflow-y:auto;' : ''}">
+        <svg viewBox="0 0 680 374" style="width:${usePanZoom ? '560px;min-width:560px;max-width:none;' : '100%;'}height:auto;display:block;" role="img" aria-label="Anatomical cross-section of a human cell showing 11 parallel signaling and maintenance circuits operating simultaneously">
           <rect x="0" y="0" width="680" height="374" fill="#FFFFFF" />
 
           <!-- Extracellular space label -->
@@ -444,7 +457,7 @@ export function mountTumorTypesVisual(container) {
         </svg>
       </div>
 
-      <div class="vx-chip-row" style="margin-bottom:10px;">
+      <div class="vx-chip-row ctrl-strip-scroll" style="margin-bottom:10px;">
         ${WHOLE_CELL_CIRCUITS.map(
           (c) => `
           <button type="button" class="ctrl-btn ${c.id === sel.id ? 'active' : ''}" data-wc-circuit="${c.id}" style="font-size:0.74rem;padding:4px 8px;">
@@ -476,7 +489,19 @@ export function mountTumorTypesVisual(container) {
     `;
 
     captionEl.innerHTML =
-      '<strong>Whole-cell pluralism:</strong> Never picture a cancer driver acting alone—every human cell runs <strong>~10,000 expressed proteins</strong> across a dozen parallel signaling, checkpoint, DNA-repair, and metabolic circuits simultaneously. Click any circuit above to inspect its protein family size and Part II drivers.';
+      '<strong>Whole-cell pluralism:</strong> Never picture a cancer driver acting alone—every human cell runs <strong>~10,000 expressed proteins</strong> across a dozen parallel signaling, checkpoint, DNA-repair, and metabolic circuits simultaneously. Tap any circuit above to inspect its protein family size and Part II drivers.';
+
+    bodyEl.querySelector('[data-wc-fit]')?.addEventListener('click', () => {
+      wcFit = !wcFit;
+      renderWholeCellTab();
+    });
+
+    const wrapEl = bodyEl.querySelector('[data-wc-wrap]');
+    if (wrapEl && usePanZoom) {
+      const targetX = (sel.x / 680) * 560;
+      const viewW = wrapEl.clientWidth || 340;
+      wrapEl.scrollLeft = Math.max(0, targetX - viewW / 2);
+    }
 
     bodyEl.querySelectorAll('[data-wc-circuit]').forEach((el) => {
       el.addEventListener('click', () => {
@@ -488,8 +513,8 @@ export function mountTumorTypesVisual(container) {
 
   function renderTumorSubNav() {
     return `
-      <div class="vx-chip-row" style="margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--hairline);">
-        <span class="mono" style="font-size:0.68rem;text-transform:uppercase;color:var(--ink-muted);align-self:center;margin-right:4px;">Explore:</span>
+      <div class="vx-chip-row ctrl-strip-scroll" style="margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--hairline);">
+        <span class="mono" style="font-size:0.68rem;text-transform:uppercase;color:var(--ink-muted);align-self:center;margin-right:4px;white-space:nowrap;">Explore:</span>
         <button type="button" class="ctrl-btn ${tumorSubTab === 'lineages' ? 'active' : ''}" data-tt-sub="lineages">5 Tumor Lineages</button>
         <button type="button" class="ctrl-btn ${tumorSubTab === 'tree' ? 'active' : ''}" data-tt-sub="tree">Truncal vs. Branch Trees</button>
         <button type="button" class="ctrl-btn ${tumorSubTab === 'metastasis' ? 'active' : ''}" data-tt-sub="metastasis">5-Stage Metastasis Cascade</button>
@@ -522,7 +547,7 @@ export function mountTumorTypesVisual(container) {
         }).join('')}
       </div>
 
-      <div class="vx-chip-row" style="margin:10px 0 14px;">
+      <div class="vx-chip-row ctrl-strip-scroll" style="margin:10px 0 14px;">
         ${TUMOR_TYPES.map(
           (t, i) => `
           <button type="button" class="ctrl-btn ${i === selectedLineageIdx ? 'active' : ''}" data-tt-lin="${i}">
@@ -570,14 +595,15 @@ export function mountTumorTypesVisual(container) {
 
     bodyEl.innerHTML = `
       ${renderTumorSubNav()}
-      <div class="vx-chip-row" style="margin-bottom:12px;">
+      <div class="vx-chip-row ctrl-strip-scroll" style="margin-bottom:12px;">
         <button type="button" class="ctrl-btn ${treeDrugMode === 'none' ? 'active' : ''}" data-tree-mode="none">Untreated Tumor Tree</button>
         <button type="button" class="ctrl-btn ${truncalHit ? 'active-rx' : ''}" data-tree-mode="truncal">Drug Hits Truncal Driver</button>
         <button type="button" class="ctrl-btn ${branchHit ? 'active-brake' : ''}" data-tree-mode="branch">Drug Hits Branch Subclone</button>
       </div>
 
-      <div class="pathway-svg-wrap" style="padding:10px;">
-        <svg viewBox="0 0 640 275" width="100%" role="img" aria-label="Truncal versus branch clonal evolution diagram">
+      ${isNarrow && !isPinned ? `<div class="mono" style="font-size:0.65rem;color:var(--ink-muted);margin-bottom:4px;">↔ Swipe clonal tree left/right</div>` : ''}
+      <div class="pathway-svg-wrap" style="padding:10px;-webkit-overflow-scrolling:touch;">
+        <svg viewBox="0 0 640 275" style="width:100%;${isNarrow && !isPinned ? 'min-width:520px;' : ''}height:auto;display:block;" role="img" aria-label="Truncal versus branch clonal evolution diagram">
           <rect x="0" y="0" width="640" height="275" fill="#FFFFFF" />
 
           <!-- Axis labels -->
@@ -669,7 +695,7 @@ export function mountTumorTypesVisual(container) {
         </svg>
       </div>
 
-      <div class="vx-chip-row" style="margin-bottom:10px;">
+      <div class="vx-chip-row ctrl-strip-scroll" style="margin-bottom:10px;">
         ${MET_STAGES.map(
           (m, i) =>
             `<button type="button" class="ctrl-btn ${i === selectedMetStage ? 'active' : ''}" data-met-btn="${i}">${m.num}. ${esc(m.title.split(' (')[0])}</button>`
@@ -720,8 +746,27 @@ export function mountTumorTypesVisual(container) {
     });
   });
 
+  function handleResize() {
+    const w = container.getBoundingClientRect().width;
+    if (w < 20) return;
+    const nextNarrow = w < 500;
+    const nextPinned = Boolean(container.closest('.is-mobile-pinned'));
+    if (nextNarrow !== isNarrow || nextPinned !== isPinned) {
+      isNarrow = nextNarrow;
+      isPinned = nextPinned;
+      render();
+    }
+  }
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleResize) : null;
+  if (ro) ro.observe(container);
+
   render();
-  return { resize() {}, destroy() {} };
+  return {
+    resize: handleResize,
+    destroy() {
+      ro?.disconnect();
+    },
+  };
 }
 
 // ============================================================================
@@ -854,7 +899,7 @@ export function mountPhysicsWallsVisual(container) {
         </div>
       </div>
 
-      <div class="figure-controls" role="tablist" aria-label="Four physics walls">
+      <div class="figure-controls ctrl-strip-scroll" role="tablist" aria-label="Four physics walls">
         ${WALL_SPECS.map(
           (w, i) =>
             `<button type="button" class="ctrl-btn ${i === 0 ? 'active' : ''}" data-pw-btn="${i}">${esc(w.short)}</button>`
@@ -868,6 +913,7 @@ export function mountPhysicsWallsVisual(container) {
 
   const bodyEl = container.querySelector('[data-pw="body"]');
   const captionEl = container.querySelector('[data-pw="caption"]');
+  let isNarrow = (container.getBoundingClientRect().width || window.innerWidth || 800) < 480;
 
   function render() {
     const wall = PHYSICS_WALLS[activeWallIdx] || PHYSICS_WALLS[0];
@@ -877,9 +923,14 @@ export function mountPhysicsWallsVisual(container) {
       b.classList.toggle('active', Number(b.dataset.pwBtn) === activeWallIdx)
     );
 
+    const svgHtml = isNarrow
+      ? spec.svg.replace('<svg ', '<svg style="min-width:480px;height:auto;display:block;" ')
+      : spec.svg;
+
     bodyEl.innerHTML = `
-      <div class="pathway-svg-wrap" style="padding:8px;margin-bottom:12px;">
-        ${spec.svg}
+      ${isNarrow ? `<div class="mono" style="font-size:0.65rem;color:var(--ink-muted);margin-bottom:4px;">↔ Swipe comparison left/right</div>` : ''}
+      <div class="pathway-svg-wrap" style="padding:8px;margin-bottom:12px;-webkit-overflow-scrolling:touch;">
+        ${svgHtml}
       </div>
 
       <div class="vx-inspector-card" style="border-left:3px solid ${spec.accent};margin-bottom:10px;">
@@ -903,6 +954,18 @@ export function mountPhysicsWallsVisual(container) {
     captionEl.innerHTML = `<strong>Quantitative rule (${esc(wall.num)}):</strong> ${esc((wall.details || [])[0] || wall.summary)}`;
   }
 
+  function handleResize() {
+    const w = container.getBoundingClientRect().width;
+    if (w < 20) return;
+    const nextNarrow = w < 480;
+    if (nextNarrow !== isNarrow) {
+      isNarrow = nextNarrow;
+      render();
+    }
+  }
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleResize) : null;
+  if (ro) ro.observe(container);
+
   container.querySelectorAll('[data-pw-btn]').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeWallIdx = Number(btn.dataset.pwBtn);
@@ -911,7 +974,12 @@ export function mountPhysicsWallsVisual(container) {
   });
 
   render();
-  return { resize() {}, destroy() {} };
+  return {
+    resize: handleResize,
+    destroy() {
+      ro?.disconnect();
+    },
+  };
 }
 
 // ============================================================================
@@ -931,7 +999,7 @@ export function mountIndustryTimelineVisual(container) {
         </div>
       </div>
 
-      <div class="figure-controls">
+      <div class="figure-controls ctrl-strip-scroll">
         <button type="button" class="ctrl-btn active" data-tl-filter="all">All (${INDUSTRY_BATTLEFIELD.length})</button>
         <button type="button" class="ctrl-btn" data-tl-filter="FDA Approved">FDA Approved</button>
         <button type="button" class="ctrl-btn" data-tl-filter="Active Clinical">Active Clinical</button>

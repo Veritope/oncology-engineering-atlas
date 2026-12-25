@@ -50,6 +50,17 @@ import {
   mountProteomeDruggabilityMap,
   mountCellularDisposalLab,
 } from './animations/systems_context.js';
+import {
+  loadDigDeeperData,
+  annotateDigDeeperHtml,
+  resetPageDigTerms,
+  renderDigDeeperHintHtml,
+  wireDigDeeperHints,
+  initDigDeeperSheet,
+  openDigDeeperGlossary,
+  closeDigDeeperSheet,
+  isDigDeeperOpen,
+} from './dig_deeper.js';
 
 // ============================================================================
 // DOM References & Global State
@@ -60,12 +71,28 @@ const sidebarEl = document.getElementById('sidebar');
 const sidebarNavEl = document.getElementById('sidebar-nav');
 const sidebarSearchEl = document.getElementById('sidebar-search');
 const sidebarCollapseBtn = document.getElementById('sidebar-collapse-btn');
+const sidebarCloseBtn = document.getElementById('sidebar-close-btn');
+const brandHomeLink = document.getElementById('brand-home-link');
+const sidebarGlossaryBtn = document.getElementById('sidebar-glossary-btn');
+const sidebarGlossaryCountEl = document.getElementById('sidebar-glossary-count');
 const sidebarBtnLabelEl = sidebarCollapseBtn?.querySelector('[data-sidebar-btn-label]');
 const sidebarBackdropEl = document.getElementById('sidebar-backdrop');
 const topbarBreadcrumbEl = document.getElementById('topbar-breadcrumb');
+const topbarGlossaryBtn = document.getElementById('topbar-glossary-btn');
+const readingProgressFillEl = document.getElementById('reading-progress-fill');
 const levelSwitcherEl = document.getElementById('level-switcher');
 const pageContentEl = document.getElementById('page-content');
 const chapterFooterEl = document.getElementById('chapter-footer');
+
+// Mobile bottom bar & Visuals quick-jump sheet
+const mbarPrevEl = document.getElementById('mbar-prev');
+const mbarNextEl = document.getElementById('mbar-next');
+const mbarVisualsBtn = document.getElementById('mbar-visuals');
+const mbarGlossaryBtn = document.getElementById('mbar-glossary');
+const mobileVisualsBackdropEl = document.getElementById('mobile-visuals-backdrop');
+const mobileVisualsSheetEl = document.getElementById('mobile-visuals-sheet');
+const mobileVisualsCloseBtn = document.getElementById('mobile-visuals-close');
+const mobileVisualsListEl = document.getElementById('mobile-visuals-list');
 
 const STORAGE_SIDEBAR_KEY = 'atlas-sidebar-collapsed';
 const STORAGE_LEVEL_KEY = 'atlas-reading-level';
@@ -94,6 +121,8 @@ let desktopSidebarCollapsed = (() => {
 let activeCleanups = [];
 let activePageLevelUpdater = null;
 let activeLayoutSync = null;
+let activeMobileVisualsItems = [];
+let mobileVisualsOpen = false;
 
 async function loadLevelsModules() {
   const [fRes, d1Res, d2Res] = await Promise.allSettled([
@@ -338,6 +367,7 @@ function syncSidebarUI() {
 
 function closeMobileSidebar() {
   sidebarEl?.classList.remove('open');
+  document.body.classList.remove('mobile-drawer-open');
   if (sidebarBackdropEl) sidebarBackdropEl.hidden = true;
   if (isMobileViewport() && sidebarCollapseBtn) {
     sidebarCollapseBtn.setAttribute('aria-expanded', 'false');
@@ -346,7 +376,9 @@ function closeMobileSidebar() {
 }
 
 function openMobileSidebar() {
+  closeMobileVisualsSheet();
   sidebarEl?.classList.add('open');
+  document.body.classList.add('mobile-drawer-open');
   if (sidebarBackdropEl) sidebarBackdropEl.hidden = false;
   if (sidebarCollapseBtn) {
     sidebarCollapseBtn.setAttribute('aria-expanded', 'true');
@@ -376,7 +408,128 @@ function toggleSidebar() {
 }
 
 sidebarCollapseBtn?.addEventListener('click', toggleSidebar);
+sidebarCloseBtn?.addEventListener('click', closeMobileSidebar);
+brandHomeLink?.addEventListener('click', closeMobileSidebar);
 sidebarBackdropEl?.addEventListener('click', closeMobileSidebar);
+
+sidebarGlossaryBtn?.addEventListener('click', () => {
+  closeMobileSidebar();
+  openDigDeeperGlossary('page');
+});
+topbarGlossaryBtn?.addEventListener('click', () => openDigDeeperGlossary('page'));
+mbarGlossaryBtn?.addEventListener('click', () => {
+  closeMobileVisualsSheet();
+  openDigDeeperGlossary('page');
+});
+
+// ============================================================================
+// Live 2px Reading Progress Bar
+// ============================================================================
+
+let progressRafPending = false;
+function updateReadingProgress() {
+  if (!readingProgressFillEl) return;
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  const ratio = maxScroll > 8 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+  readingProgressFillEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+}
+
+window.addEventListener(
+  'scroll',
+  () => {
+    if (progressRafPending) return;
+    progressRafPending = true;
+    requestAnimationFrame(() => {
+      progressRafPending = false;
+      updateReadingProgress();
+    });
+  },
+  { passive: true }
+);
+
+// ============================================================================
+// Mobile Visuals Quick-Jump Bottom Sheet
+// ============================================================================
+
+function isMobileVisualsOpen() {
+  return mobileVisualsOpen;
+}
+
+function closeMobileVisualsSheet() {
+  if (!mobileVisualsOpen || !mobileVisualsSheetEl || !mobileVisualsBackdropEl) return;
+  mobileVisualsOpen = false;
+  mobileVisualsSheetEl.classList.remove('is-open');
+  mobileVisualsBackdropEl.classList.remove('is-open');
+  document.body.classList.remove('visuals-sheet-open');
+  mbarVisualsBtn?.setAttribute('aria-expanded', 'false');
+  setTimeout(() => {
+    if (!mobileVisualsOpen) {
+      mobileVisualsSheetEl.hidden = true;
+      mobileVisualsBackdropEl.hidden = true;
+    }
+  }, 220);
+}
+
+function openMobileVisualsSheet() {
+  if (!mobileVisualsSheetEl || !mobileVisualsBackdropEl || !mobileVisualsListEl) return;
+  closeMobileSidebar();
+  closeDigDeeperSheet();
+
+  if (!activeMobileVisualsItems.length) {
+    mobileVisualsListEl.innerHTML = `<p class="dig-empty-note mono">Select a chapter or cancer driver to explore interactive labs and 3D structures.</p>`;
+  } else {
+    mobileVisualsListEl.innerHTML = activeMobileVisualsItems
+      .map(
+        (item, idx) => `
+        <div class="mvis-item">
+          <button type="button" class="mvis-jump-btn" data-mvis-jump="${idx}">
+            <span class="mvis-num mono">${escapeHtml(item.kicker || `Visual ${idx + 1}`)}</span>
+            <span class="mvis-name">${escapeHtml(item.label)}</span>
+          </button>
+          ${
+            typeof item.onPin === 'function'
+              ? `<button type="button" class="mvis-pin-action" data-mvis-pin="${idx}">📌 Pin</button>`
+              : ''
+          }
+        </div>
+      `
+      )
+      .join('');
+
+    mobileVisualsListEl.querySelectorAll('[data-mvis-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = activeMobileVisualsItems[Number(btn.dataset.mvisJump)];
+        closeMobileVisualsSheet();
+        item?.onJump?.();
+      });
+    });
+
+    mobileVisualsListEl.querySelectorAll('[data-mvis-pin]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = activeMobileVisualsItems[Number(btn.dataset.mvisPin)];
+        closeMobileVisualsSheet();
+        item?.onPin?.();
+      });
+    });
+  }
+
+  mobileVisualsOpen = true;
+  mobileVisualsBackdropEl.hidden = false;
+  mobileVisualsSheetEl.hidden = false;
+  document.body.classList.add('visuals-sheet-open');
+  mbarVisualsBtn?.setAttribute('aria-expanded', 'true');
+  requestAnimationFrame(() => {
+    mobileVisualsBackdropEl.classList.add('is-open');
+    mobileVisualsSheetEl.classList.add('is-open');
+  });
+}
+
+mbarVisualsBtn?.addEventListener('click', () => {
+  if (mobileVisualsOpen) closeMobileVisualsSheet();
+  else openMobileVisualsSheet();
+});
+mobileVisualsCloseBtn?.addEventListener('click', closeMobileVisualsSheet);
+mobileVisualsBackdropEl?.addEventListener('click', closeMobileVisualsSheet);
 
 function syncLevelSwitcherUI() {
   if (!levelSwitcherEl) return;
@@ -399,24 +552,46 @@ function setReadingLevel(newLevel) {
   if (typeof activePageLevelUpdater === 'function') {
     activePageLevelUpdater(currentLevel);
   }
+  requestAnimationFrame(updateReadingProgress);
 }
 
 levelSwitcherEl?.querySelectorAll('[data-level]').forEach((btn) => {
   btn.addEventListener('click', () => setReadingLevel(btn.dataset.level));
 });
 
+function deriveCompactBreadcrumb(fullText) {
+  const s = String(fullText || '').trim();
+  if (s.startsWith('Part II · ')) return s.slice('Part II · '.length);
+  const chMatch = s.match(/(Ch\.\s*\d+)\s*[—–-]\s*(.+)/);
+  if (chMatch) return `${chMatch[1]} · ${chMatch[2]}`;
+  if (s.includes('Overview')) return 'Atlas Overview';
+  return s;
+}
+
+function applyBreadcrumbForViewport() {
+  if (!topbarBreadcrumbEl) return;
+  const full = topbarBreadcrumbEl.dataset.fullCrumb || topbarBreadcrumbEl.textContent || '';
+  const compact = topbarBreadcrumbEl.dataset.compactCrumb || deriveCompactBreadcrumb(full);
+  topbarBreadcrumbEl.textContent = window.innerWidth <= 640 ? compact : full;
+}
+
+function setBreadcrumb(text, compactOverride = null) {
+  if (!topbarBreadcrumbEl) return;
+  topbarBreadcrumbEl.dataset.fullCrumb = text;
+  topbarBreadcrumbEl.dataset.compactCrumb = compactOverride || deriveCompactBreadcrumb(text);
+  applyBreadcrumbForViewport();
+}
+
 let resizeTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
     syncSidebarUI();
+    applyBreadcrumbForViewport();
     activeLayoutSync?.();
+    updateReadingProgress();
   }, 60);
 });
-
-function setBreadcrumb(text) {
-  if (topbarBreadcrumbEl) topbarBreadcrumbEl.textContent = text;
-}
 
 // ============================================================================
 // Sidebar Renderer (Zero .role-dot Elements!)
@@ -490,6 +665,8 @@ function cleanupCurrentPage() {
   activeCleanups = [];
   activePageLevelUpdater = null;
   activeLayoutSync = null;
+  activeMobileVisualsItems = [];
+  closeMobileVisualsSheet();
 }
 
 // ============================================================================
@@ -762,6 +939,13 @@ function mountScrollyPage(config) {
     </div>
 
     <div class="scrolly-grid ${isSplitViewport() ? 'is-split' : ''}" data-scrolly="grid">
+      <div class="mobile-pinned-dock" data-scrolly="mobile-pin-dock" hidden>
+        <div class="mobile-pinned-dock-bar">
+          <span class="mobile-pinned-dock-title" data-scrolly="mobile-pin-title"></span>
+          <button type="button" class="mobile-unpin-btn" data-scrolly="mobile-unpin-btn">✕ Unpin</button>
+        </div>
+        <div class="mobile-pinned-dock-body" data-scrolly="mobile-pin-body"></div>
+      </div>
       <div class="scrolly-prose" data-scrolly="prose"></div>
       <aside class="scrolly-stage" data-scrolly="stage" aria-label="Sticky interactive visual stage">
         <div class="scrolly-stage-bar" data-scrolly="stage-bar" role="tablist" aria-label="Chapter visual plates">
@@ -777,10 +961,38 @@ function mountScrollyPage(config) {
   const stageBarEl = pageContentEl.querySelector('[data-scrolly="stage-bar"]');
   const stageBodyEl = pageContentEl.querySelector('[data-scrolly="stage-body"]');
   const leadSlotEl = pageContentEl.querySelector('[data-level-slot="lead"]');
+  const mobilePinDockEl = pageContentEl.querySelector('[data-scrolly="mobile-pin-dock"]');
+  const mobilePinTitleEl = pageContentEl.querySelector('[data-scrolly="mobile-pin-title"]');
+  const mobilePinBodyEl = pageContentEl.querySelector('[data-scrolly="mobile-pin-body"]');
+  const mobileUnpinBtn = pageContentEl.querySelector('[data-scrolly="mobile-unpin-btn"]');
 
   // Mount every unique visual ONCE inside its own persistent .stage-pane
   const mountedVisuals = new Map();
   const handlesMap = new Map();
+  let pinnedVisualId = null;
+
+  function ensureMobilePinButton(paneEl, spec) {
+    if (paneEl.querySelector('[data-pin-visual]')) return;
+    const pinBtn = document.createElement('button');
+    pinBtn.type = 'button';
+    pinBtn.className = 'mobile-pin-btn';
+    pinBtn.dataset.pinVisual = spec.id;
+    pinBtn.innerHTML = '📌 Pin while reading';
+    pinBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      pinMobileVisual(spec.id);
+    });
+
+    const headEl = paneEl.querySelector('.figure-head');
+    if (headEl) {
+      headEl.appendChild(pinBtn);
+    } else {
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'display:flex;justify-content:flex-end;margin-bottom:6px;';
+      wrap.appendChild(pinBtn);
+      paneEl.prepend(wrap);
+    }
+  }
 
   visualSpecs.forEach((spec, idx) => {
     const paneEl = document.createElement('div');
@@ -791,6 +1003,7 @@ function mountScrollyPage(config) {
     if (config.chNum) {
       syncPaneFigureNumber(paneEl, config.chNum, idx + 1);
     }
+    ensureMobilePinButton(paneEl, spec);
     mountedVisuals.set(spec.id, { paneEl, handle, spec });
     handlesMap.set(spec.id, handle);
   });
@@ -811,6 +1024,75 @@ function mountScrollyPage(config) {
       entry?.handle?.resize?.();
     }, 90);
   }
+
+  function renderPinnedSlotPlaceholder(visId) {
+    const inlineSlot = proseEl.querySelector(`.inline-visual-slot[data-inline-visual-id="${CSS.escape(visId)}"]`);
+    if (!inlineSlot) return;
+    const label = mountedVisuals.get(visId)?.spec?.tabLabel || 'Visual';
+    inlineSlot.innerHTML = `
+      <div class="mobile-pinned-placeholder">
+        <span>📌 <strong>${escapeHtml(label)}</strong> is pinned at the top while you read</span>
+        <button type="button" data-unpin-inline>Unpin</button>
+      </div>
+    `;
+    inlineSlot.querySelector('[data-unpin-inline]')?.addEventListener('click', () => unpinMobileVisual());
+  }
+
+  function unpinMobileVisual({ restoreToSlot = true } = {}) {
+    if (!pinnedVisualId) return;
+    const prevId = pinnedVisualId;
+    pinnedVisualId = null;
+
+    const entry = mountedVisuals.get(prevId);
+    if (entry) {
+      entry.paneEl.classList.remove('is-mobile-pinned');
+    }
+    mobilePinDockEl.classList.remove('is-mobile-pinned');
+    mobilePinDockEl.hidden = true;
+    mobilePinTitleEl.textContent = '';
+
+    const inlineSlot = proseEl.querySelector(`.inline-visual-slot[data-inline-visual-id="${CSS.escape(prevId)}"]`);
+    if (inlineSlot) inlineSlot.innerHTML = '';
+
+    if (entry) {
+      if (restoreToSlot && !isSplitViewport() && inlineSlot) {
+        inlineSlot.appendChild(entry.paneEl);
+      } else {
+        stageBodyEl.appendChild(entry.paneEl);
+      }
+      triggerVisualResize(prevId);
+    }
+  }
+
+  function pinMobileVisual(visId) {
+    if (isSplitViewport()) return;
+    const canonical = resolveVisualId(visId);
+    const entry = mountedVisuals.get(canonical);
+    if (!entry) return;
+
+    if (pinnedVisualId && pinnedVisualId !== canonical) {
+      unpinMobileVisual({ restoreToSlot: true });
+    }
+    if (pinnedVisualId === canonical) return;
+
+    pinnedVisualId = canonical;
+    const visualTitle =
+      entry.paneEl.querySelector('.figure-title')?.textContent?.trim() ||
+      entry.spec.tabLabel ||
+      entry.spec.title ||
+      canonical;
+
+    renderPinnedSlotPlaceholder(canonical);
+    mobilePinTitleEl.textContent = `📌 Pinned · ${visualTitle}`;
+    entry.paneEl.classList.add('is-mobile-pinned');
+    mobilePinBodyEl.innerHTML = '';
+    mobilePinBodyEl.appendChild(entry.paneEl);
+    mobilePinDockEl.hidden = false;
+    mobilePinDockEl.classList.add('is-mobile-pinned');
+    triggerVisualResize(canonical);
+  }
+
+  mobileUnpinBtn?.addEventListener('click', () => unpinMobileVisual({ restoreToSlot: true }));
 
   function setActiveVisual(visId, { beatEl = null, forceResize = false } = {}) {
     const canonical = resolveVisualId(visId);
@@ -850,6 +1132,9 @@ function mountScrollyPage(config) {
     gridEl.classList.toggle('is-split', split);
 
     if (split) {
+      if (pinnedVisualId) {
+        unpinMobileVisual({ restoreToSlot: false });
+      }
       mountedVisuals.forEach(({ paneEl }) => {
         if (paneEl.parentElement !== stageBodyEl) {
           stageBodyEl.appendChild(paneEl);
@@ -858,8 +1143,17 @@ function mountScrollyPage(config) {
       triggerVisualResize(activeVisualId);
     } else {
       mountedVisuals.forEach(({ paneEl, handle }, id) => {
+        if (id === pinnedVisualId) {
+          if (paneEl.parentElement !== mobilePinBodyEl) {
+            mobilePinBodyEl.appendChild(paneEl);
+          }
+          renderPinnedSlotPlaceholder(id);
+          requestAnimationFrame(() => handle?.resize?.());
+          return;
+        }
         const inlineSlot = proseEl.querySelector(`.inline-visual-slot[data-inline-visual-id="${CSS.escape(id)}"]`);
         if (inlineSlot && paneEl.parentElement !== inlineSlot) {
+          inlineSlot.innerHTML = '';
           inlineSlot.appendChild(paneEl);
         } else if (!inlineSlot && paneEl.parentElement !== stageBodyEl) {
           stageBodyEl.appendChild(paneEl);
@@ -882,7 +1176,6 @@ function mountScrollyPage(config) {
 
     for (const b of beats) {
       const r = b.getBoundingClientRect();
-      // If anchorY is strictly inside this beat, it wins immediately
       if (r.top <= anchorY && r.bottom >= anchorY) {
         best = b;
         break;
@@ -949,6 +1242,21 @@ function mountScrollyPage(config) {
     });
   });
 
+  // Register visuals for the Mobile Bottom Bar "Visuals" quick-jump sheet
+  activeMobileVisualsItems = visualSpecs.map((spec, idx) => ({
+    kicker: `Visual ${String(idx + 1).padStart(2, '0')} of ${String(visualSpecs.length).padStart(2, '0')}`,
+    label: spec.tabLabel || spec.title || spec.id,
+    onJump: () => {
+      const slot = proseEl.querySelector(`.inline-visual-slot[data-inline-visual-id="${CSS.escape(spec.id)}"]`);
+      const beat = proseEl.querySelector(`.story-beat[data-visual-id="${CSS.escape(spec.id)}"]`);
+      const target = slot || beat;
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    },
+    onPin: () => pinMobileVisual(spec.id),
+  }));
+
   function renderProseForLevel(level, { preserveActiveVisual = false } = {}) {
     let prevTopOffset = null;
     if (preserveActiveVisual) {
@@ -959,15 +1267,18 @@ function mountScrollyPage(config) {
       if (prevBeatEl) prevTopOffset = prevBeatEl.getBoundingClientRect().top;
     }
 
-    // Detach any panes currently mounted in inline mobile slots before replacing proseEl.innerHTML
-    mountedVisuals.forEach(({ paneEl }) => {
+    // Detach non-pinned panes currently mounted in inline mobile slots before replacing proseEl.innerHTML
+    mountedVisuals.forEach(({ paneEl }, id) => {
+      if (id === pinnedVisualId) return;
       if (paneEl.parentElement !== stageBodyEl) {
         stageBodyEl.appendChild(paneEl);
       }
     });
 
+    resetPageDigTerms();
+
     const content = config.getLevelContent(level);
-    leadSlotEl.innerHTML = content.leadHtml || '';
+    leadSlotEl.innerHTML = annotateDigDeeperHtml(content.leadHtml || '', new Set(), { maxTerms: 4 });
 
     const ownedInlineSlots = new Set();
     const beatsHtml = (content.beats || [])
@@ -981,6 +1292,9 @@ function mountScrollyPage(config) {
           ? canonicalVis === activeVisualId && idx === activeBeatIdx
           : idx === 0;
 
+        // Per-beat anti-crowding Dig Deeper annotation (first appearance only, <= 10 per beat)
+        const annotatedBody = annotateDigDeeperHtml(beat.bodyHtml || '', new Set(), { maxTerms: 10 });
+
         return `
           <article class="story-beat ${config.compactBeats ? 'is-compact-beat' : ''} ${isAct ? 'is-active' : ''}"
                    data-beat-index="${idx}"
@@ -991,20 +1305,28 @@ function mountScrollyPage(config) {
               ${spec?.tabLabel ? `<span class="beat-visual-tag">→ ${escapeHtml(spec.tabLabel)}</span>` : ''}
             </div>
             <h2 class="story-beat-title">${formatRichInline(beat.title)}</h2>
-            <div class="story-beat-body">${beat.bodyHtml}</div>
+            <div class="story-beat-body">${annotatedBody}</div>
             ${ownsInline ? `<div class="inline-visual-slot" data-inline-visual-id="${escapeHtml(canonicalVis)}"></div>` : ''}
           </article>
         `;
       })
       .join('');
 
+    const annotatedBridgeIn = annotateDigDeeperHtml(content.bridgeInHtml || '', new Set(), { maxTerms: 4 });
+    const annotatedTakeaways = annotateDigDeeperHtml(content.takeawaysHtml || '', new Set(), { maxTerms: 6 });
+    const annotatedBridgeOut = annotateDigDeeperHtml(content.bridgeOutHtml || '', new Set(), { maxTerms: 4 });
+    const annotatedPhdDrawer = annotateDigDeeperHtml(content.phdDrawerHtml || '', new Set(), { maxTerms: 10 });
+
     proseEl.innerHTML = `
-      ${content.bridgeInHtml || ''}
-      ${content.takeawaysHtml || ''}
+      ${renderDigDeeperHintHtml()}
+      ${annotatedBridgeIn}
+      ${annotatedTakeaways}
       ${beatsHtml}
-      ${content.bridgeOutHtml || ''}
-      ${content.phdDrawerHtml || ''}
+      ${annotatedBridgeOut}
+      ${annotatedPhdDrawer}
     `;
+
+    wireDigDeeperHints(proseEl);
 
     // Clicking a beat header on desktop focuses its sticky visual cleanly
     proseEl.querySelectorAll('.story-beat').forEach((b) => {
@@ -1029,7 +1351,6 @@ function mountScrollyPage(config) {
         forceResize: true,
       });
     } else {
-      // Keep the active sticky visual intact without resetting animation or losing the reader's beat!
       const matchingBeat =
         proseEl.querySelector(`.story-beat[data-beat-index="${activeBeatIdx}"][data-visual-id="${CSS.escape(activeVisualId)}"]`) ||
         proseEl.querySelector(`.story-beat[data-visual-id="${CSS.escape(activeVisualId)}"]`) ||
@@ -1073,7 +1394,8 @@ function renderHome() {
   pageContentEl.classList.remove('is-scrolly-page');
   chapterFooterEl.classList.remove('is-scrolly-page');
   document.title = 'Oncology Engineering Atlas — Interactive Visual Textbook';
-  setBreadcrumb('Monograph Overview & Directory');
+  setBreadcrumb('Monograph Overview & Directory', 'Atlas Overview');
+  resetPageDigTerms();
 
   let roleFilter = 'all';
 
@@ -1111,18 +1433,21 @@ function renderHome() {
     if (tbody) {
       tbody.innerHTML = rows;
       tbody.querySelectorAll('[data-go-driver]').forEach((tr) => {
-        tr.addEventListener('click', () => {
+        tr.addEventListener('click', (e) => {
+          if (e.target.closest('button, a')) return;
           window.location.hash = `#driver/${tr.dataset.goDriver}`;
         });
       });
     }
   }
 
+  const homeLeadHtml = annotateDigDeeperHtml(escapeHtml(HOME_LEADS[currentLevel] || HOME_LEADS.hs), new Set(), { maxTerms: 6 });
+
   pageContentEl.innerHTML = `
     <section class="hero-block">
       <p class="chapter-kicker">INTERACTIVE MOLECULAR ONCOLOGY &amp; DRUG-ENGINEERING MONOGRAPH · 2026 EDITION</p>
       <h1 class="chapter-title">Oncology Engineering Atlas</h1>
-      <p class="chapter-lead" data-home="lead">${escapeHtml(HOME_LEADS[currentLevel] || HOME_LEADS.hs)}</p>
+      <p class="chapter-lead" data-home="lead">${homeLeadHtml}</p>
       <div class="meta-strip">
         <div class="meta-cell"><span class="meta-label">Part I · Foundations</span><span class="meta-value">${ALL_FOUNDATIONS.length} Scrollytelling Chapters</span></div>
         <div class="meta-cell"><span class="meta-label">Part II · Spotlight Drivers</span><span class="meta-value">${ALL_DRIVERS.length} / 25 Loaded (of ~300–500)</span></div>
@@ -1131,7 +1456,7 @@ function renderHome() {
       </div>
     </section>
 
-    <h2 class="section-heading" style="margin-top:12px;border-top:none;padding-top:0;">Part I · Foundations of Cancer &amp; Drug Engineering</h2>
+    <h2 class="section-heading" id="home-part-1" style="margin-top:12px;border-top:none;padding-top:0;">Part I · Foundations of Cancer &amp; Drug Engineering</h2>
     <div class="part-grid">
       ${ALL_FOUNDATIONS.map(
         (c) => `
@@ -1144,7 +1469,7 @@ function renderHome() {
       ).join('')}
     </div>
 
-    <h2 class="section-heading">Part II · 25 Spotlight Cancer Drivers (Out of ~300–500 Known Drivers)</h2>
+    <h2 class="section-heading" id="home-part-2">Part II · 25 Spotlight Cancer Drivers (Out of ~300–500 Known Drivers)</h2>
     <div class="prose">
       <p>Every human cell expresses ~10,000 proteins from ~20,000 genes wired into dozens of parallel signaling, checkpoint, DNA-repair, and metabolic networks. Although roughly 300–500 genes can act as recurrent cancer drivers, these 25 spotlight hubs span the highest-prevalence solid and hematologic malignancies and teach the core drug-engineering archetypes. Select any gene to inspect its protein family context, organ map, live lifecycle simulator, 3D crystal structure, time-unfolded 3-degree causal network, and 20-year clinical battlefield.</p>
     </div>
@@ -1173,6 +1498,26 @@ function renderHome() {
     </div>
   `;
 
+  activeMobileVisualsItems = [
+    {
+      kicker: 'Part I · 9 Chapters',
+      label: 'Foundations of Cancer & Drug Engineering',
+      onJump: () => document.getElementById('home-part-1')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+    },
+    {
+      kicker: 'Part II · 25 Hubs',
+      label: 'Spotlight Cancer Drivers Directory',
+      onJump: () => document.getElementById('home-part-2')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+    },
+    ...ALL_FOUNDATIONS.slice(0, 4).map((c) => ({
+      kicker: c.num,
+      label: c.shortTitle,
+      onJump: () => {
+        window.location.hash = `#foundations/${c.slug}`;
+      },
+    })),
+  ];
+
   pageContentEl.querySelectorAll('[data-home-filter]').forEach((btn) => {
     btn.addEventListener('click', () => {
       roleFilter = btn.dataset.homeFilter;
@@ -1186,7 +1531,9 @@ function renderHome() {
   activePageLevelUpdater = (lvl) => {
     const leadEl = pageContentEl.querySelector('[data-home="lead"]');
     const depthEl = pageContentEl.querySelector('[data-home="depth-val"]');
-    if (leadEl) leadEl.textContent = HOME_LEADS[lvl] || HOME_LEADS.hs;
+    if (leadEl) {
+      leadEl.innerHTML = annotateDigDeeperHtml(escapeHtml(HOME_LEADS[lvl] || HOME_LEADS.hs), new Set(), { maxTerms: 6 });
+    }
     if (depthEl) depthEl.textContent = `${levelDisplayName(lvl)} (Switch Anytime)`;
   };
 }
@@ -1963,16 +2310,18 @@ function renderFoundationPhysicsWalls() {
     function renderRows() {
       const tbody = proseEl.querySelector('[data-pw="tbody"]');
       if (!tbody) return;
+      const seenTable = new Set();
       tbody.innerHTML = INDUSTRY_BATTLEFIELD.filter((r) => statusFilter === 'all' || r.status === statusFilter)
-        .map(
-          (r) => `<tr>
+        .map((r) => {
+          const rowHtml = `<tr>
           <td class="mono" style="font-size:0.76rem;white-space:nowrap;">${escapeHtml(r.era)}</td>
           <td><strong>${escapeHtml(r.drug)}</strong><div style="font-size:0.78rem;color:var(--ink-muted);margin-top:2px;">${escapeHtml(r.strategy)}</div></td>
           <td><span class="badge ${statusBadgeClass(r.status)}">${escapeHtml(r.status)}</span></td>
           <td style="font-size:0.82rem;">${escapeHtml(r.outcome)}</td>
           <td style="font-size:0.82rem;color:var(--ink-secondary);">${escapeHtml(r.lesson)}</td>
-        </tr>`
-        )
+        </tr>`;
+          return annotateDigDeeperHtml(rowHtml, seenTable, { maxTerms: 12 });
+        })
         .join('');
     }
     proseEl.querySelectorAll('[data-bf-filter]').forEach((btn) => {
@@ -2181,10 +2530,11 @@ function renderDriverPage(driverId) {
         tbody.innerHTML = `<tr><td colspan="5" class="mono" style="color:var(--ink-muted);text-align:center;">No entries in this status filter.</td></tr>`;
         return;
       }
+      const seenTable = new Set();
       tbody.innerHTML = list
         .map((b) => {
           const rHtml = (b.refs ?? []).map(linkifyRef).join(' · ');
-          return `<tr>
+          const rowHtml = `<tr>
             <td>
               <strong>${escapeHtml(b.drugName)}</strong>
               <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:2px;">${escapeHtml(b.company || '')} · ${escapeHtml(b.era || '')}</div>
@@ -2201,6 +2551,7 @@ function renderDriverPage(driverId) {
             </td>
             <td style="font-size:0.75rem;">${rHtml || '—'}</td>
           </tr>`;
+          return annotateDigDeeperHtml(rowHtml, seenTable, { maxTerms: 12 });
         })
         .join('');
     }
@@ -2218,7 +2569,7 @@ function renderDriverPage(driverId) {
   const familyContextHtml = driver.familyAndPathwayContext
     ? `<div class="family-context-bar" data-driver-family-context>
          <span class="family-context-label">Protein Family &amp; Parallel-Pathway Context</span>
-         <span class="family-context-text">${formatRichInline(driver.familyAndPathwayContext)}</span>
+         <span class="family-context-text">${annotateDigDeeperHtml(formatRichInline(driver.familyAndPathwayContext), new Set(), { maxTerms: 4 })}</span>
        </div>`
     : '';
 
@@ -2283,7 +2634,7 @@ function renderDriverPage(driverId) {
 }
 
 // ============================================================================
-// Footer Pagination, Router & Keyboard Shortcuts
+// Footer Pagination, Mobile Bottom Bar Sync, Router & Keyboard Shortcuts
 // ============================================================================
 
 function renderPager(activeHash) {
@@ -2303,6 +2654,34 @@ function renderPager(activeHash) {
         : '<div></div>'
     }
   `;
+
+  if (mbarPrevEl) {
+    if (prev) {
+      mbarPrevEl.href = prev.hash;
+      mbarPrevEl.classList.remove('is-disabled');
+      mbarPrevEl.removeAttribute('aria-disabled');
+      mbarPrevEl.title = `Previous: ${prev.title}`;
+    } else {
+      mbarPrevEl.href = activeHash;
+      mbarPrevEl.classList.add('is-disabled');
+      mbarPrevEl.setAttribute('aria-disabled', 'true');
+      mbarPrevEl.title = 'Start of Atlas';
+    }
+  }
+
+  if (mbarNextEl) {
+    if (next) {
+      mbarNextEl.href = next.hash;
+      mbarNextEl.classList.remove('is-disabled');
+      mbarNextEl.removeAttribute('aria-disabled');
+      mbarNextEl.title = `Next: ${next.title}`;
+    } else {
+      mbarNextEl.href = activeHash;
+      mbarNextEl.classList.add('is-disabled');
+      mbarNextEl.setAttribute('aria-disabled', 'true');
+      mbarNextEl.title = 'End of Atlas';
+    }
+  }
 }
 
 function normalizeHash(raw) {
@@ -2314,6 +2693,8 @@ function normalizeHash(raw) {
 function route() {
   const activeHash = normalizeHash(window.location.hash);
   cleanupCurrentPage();
+  closeDigDeeperSheet();
+  closeMobileSidebar();
   renderSidebar(activeHash, sidebarSearchEl?.value || '');
   syncSidebarUI();
   syncLevelSwitcherUI();
@@ -2347,12 +2728,29 @@ function route() {
 
   renderPager(activeHash);
   window.scrollTo({ top: 0, behavior: 'instant' });
+  requestAnimationFrame(updateReadingProgress);
 }
 
-// Keyboard Shortcuts: / search, [ toggle sidebar, Left/Right prev/next chapter, Escape close mobile drawer
+// Keyboard Shortcuts: / search, [ toggle sidebar, Left/Right prev/next chapter, Escape close drawers/sheets
 document.addEventListener('keydown', (e) => {
   const tag = document.activeElement?.tagName;
   const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+  if (e.key === 'Escape') {
+    if (isDigDeeperOpen()) {
+      closeDigDeeperSheet();
+      return;
+    }
+    if (isMobileVisualsOpen()) {
+      closeMobileVisualsSheet();
+      return;
+    }
+    if (document.activeElement === sidebarSearchEl) {
+      sidebarSearchEl.blur();
+    }
+    closeMobileSidebar();
+    return;
+  }
 
   if (e.key === '/' && !typing) {
     e.preventDefault();
@@ -2367,16 +2765,10 @@ document.addEventListener('keydown', (e) => {
     toggleSidebar();
     return;
   }
-  if (e.key === 'Escape') {
-    if (document.activeElement === sidebarSearchEl) {
-      sidebarSearchEl.blur();
-    }
-    closeMobileSidebar();
-    return;
-  }
   if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
 
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    if (isDigDeeperOpen() || isMobileVisualsOpen()) return;
     const activeHash = normalizeHash(window.location.hash);
     const idx = PAGE_SEQUENCE.findIndex((p) => p.hash === activeHash);
     if (idx < 0) return;
@@ -2388,11 +2780,19 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Bootstrap: load 3-level narrative modules defensively before initial route
+// Bootstrap: load 3-level narrative modules + Dig Deeper encyclopedia defensively before initial route
 async function bootstrap() {
   syncSidebarUI();
   syncLevelSwitcherUI();
-  await loadLevelsModules();
+  initDigDeeperSheet({
+    onNavigateRoute: (hash) => {
+      window.location.hash = hash;
+    },
+  });
+  const [, digMeta] = await Promise.all([loadLevelsModules(), loadDigDeeperData()]);
+  if (sidebarGlossaryCountEl && digMeta?.count > 0) {
+    sidebarGlossaryCountEl.textContent = String(digMeta.count);
+  }
   window.addEventListener('hashchange', route);
   route();
 }

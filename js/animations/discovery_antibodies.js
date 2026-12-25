@@ -5,21 +5,105 @@
 
 function setupHiDpiCanvas(canvas, simW, simH) {
   const ctx = canvas.getContext('2d');
+  const parent = canvas.parentElement;
+  let mobileFit = false;
+  let panBar = null;
+  let fitBtn = null;
+
+  if (parent && parent.parentElement) {
+    panBar = document.createElement('div');
+    panBar.hidden = true;
+    panBar.style.cssText =
+      'display:none;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding:4px 8px;background:var(--paper);border:1px solid var(--hairline);border-radius:6px;font-family:var(--font-mono);font-size:0.66rem;color:var(--ink-muted);';
+    panBar.innerHTML =
+      '<span>↔ Swipe diagram left/right</span><button type="button" class="ctrl-btn" style="padding:2px 8px;font-size:0.66rem;">Fit Screen</button>';
+    fitBtn = panBar.querySelector('button');
+    parent.parentElement.insertBefore(panBar, parent);
+  }
+
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const parent = canvas.parentElement;
     const rect = parent ? parent.getBoundingClientRect() : { width: simW };
-    const cssW = Math.max(300, Math.round(rect.width || simW));
-    const cssH = Math.round(cssW * (simH / simW));
+    if (parent && rect.width < 20) return;
+    const isPinned = Boolean(parent && parent.closest('.is-mobile-pinned'));
+    const availW = Math.max(240, Math.round(rect.width || simW));
+    const isNarrow = availW < 540;
+
+    let cssW = availW;
+    let cssH = Math.round(cssW * (simH / simW));
+    if (isPinned) {
+      cssH = Math.min(200, Math.max(145, cssH));
+      if (parent) {
+        parent.style.overflowX = 'hidden';
+        parent.style.touchAction = '';
+      }
+      canvas.style.width = '100%';
+      canvas.style.maxWidth = '100%';
+      if (panBar) {
+        panBar.hidden = true;
+        panBar.style.display = 'none';
+      }
+    } else if (isNarrow) {
+      if (panBar) {
+        panBar.hidden = false;
+        panBar.style.display = 'flex';
+      }
+      if (fitBtn) fitBtn.textContent = mobileFit ? 'Zoom 1.6×' : 'Fit Screen';
+      if (mobileFit) {
+        if (parent) {
+          parent.style.overflowX = 'hidden';
+          parent.style.touchAction = '';
+        }
+        canvas.style.width = '100%';
+        canvas.style.maxWidth = '100%';
+      } else {
+        cssW = Math.min(simW, Math.max(availW, 560));
+        cssH = Math.round(cssW * (simH / simW));
+        if (parent) {
+          parent.style.overflowX = 'auto';
+          parent.style.webkitOverflowScrolling = 'touch';
+          parent.style.touchAction = 'pan-x pan-y';
+        }
+        canvas.style.maxWidth = 'none';
+        canvas.style.width = `${cssW}px`;
+      }
+    } else {
+      if (parent) {
+        parent.style.overflowX = '';
+        parent.style.touchAction = '';
+      }
+      canvas.style.width = '100%';
+      canvas.style.maxWidth = '100%';
+      if (panBar) {
+        panBar.hidden = true;
+        panBar.style.display = 'none';
+      }
+    }
+
     canvas.style.height = `${cssH}px`;
-    canvas.width = Math.round(cssW * dpr);
-    canvas.height = Math.round(cssH * dpr);
-    ctx.setTransform((cssW * dpr) / simW, 0, 0, (cssH * dpr) / simH, 0, 0);
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    const scale = Math.min(canvas.width / simW, canvas.height / simH);
+    const ox = (canvas.width - simW * scale) / 2;
+    const oy = (canvas.height - simH * scale) / 2;
+    ctx.setTransform(scale, 0, 0, scale, ox, oy);
   }
+
+  fitBtn?.addEventListener('click', () => {
+    mobileFit = !mobileFit;
+    resize();
+  });
+
   resize();
   const ro = new ResizeObserver(resize);
-  if (canvas.parentElement) ro.observe(canvas.parentElement);
-  return { ctx, ro };
+  if (parent) ro.observe(parent);
+  const plate = parent?.closest('.figure-plate') || parent?.parentElement;
+  if (plate && plate !== parent) ro.observe(plate);
+  return { ctx, ro, resize };
 }
 
 function drawRoundedBox(ctx, x, y, w, h, r, fill, stroke, lineWidth = 1.4) {
@@ -200,14 +284,14 @@ export function mountHitDiscoveryLab(container) {
         <span class="badge badge-wt" data-hd="badge">10⁹–10¹¹ in 1 Microtube</span>
       </div>
 
-      <div class="figure-controls" data-hd="tabs">
+      <div class="figure-controls ctrl-strip-scroll" data-hd="tabs">
         ${HIT_MODES.map(
           (m) =>
             `<button type="button" class="ctrl-btn ${m.id === mode ? `active-${m.tone}` : ''}" data-hd-mode="${m.id}">${m.label}</button>`
         ).join('')}
       </div>
 
-      <div class="figure-controls" data-hd="subbar" style="background:#FDFCFA;"></div>
+      <div class="figure-controls ctrl-strip-scroll" data-hd="subbar" style="background:#FDFCFA;"></div>
 
       <div class="figure-body">
         <div class="tme-telemetry">
@@ -1144,14 +1228,14 @@ export function mountAntibodyDiscoveryLab(container) {
         <span class="badge badge-wt" data-ab="badge">In Vivo SHM + 1-Day NanoPens</span>
       </div>
 
-      <div class="figure-controls" data-ab="tabs">
+      <div class="figure-controls ctrl-strip-scroll" data-ab="tabs">
         ${AB_MODES.map(
           (m) =>
             `<button type="button" class="ctrl-btn ${m.id === mode ? `active-${m.tone}` : ''}" data-ab-mode="${m.id}">${m.label}</button>`
         ).join('')}
       </div>
 
-      <div class="figure-controls" data-ab="subbar" style="background:#FDFCFA;"></div>
+      <div class="figure-controls ctrl-strip-scroll" data-ab="subbar" style="background:#FDFCFA;"></div>
 
       <div class="figure-body">
         <div class="tme-telemetry">
@@ -2135,7 +2219,7 @@ export function mountFcBispecificLab(container) {
         <span class="badge badge-mut" data-fb="badge">~12.5% Purity</span>
       </div>
 
-      <div class="figure-controls" style="justify-content:space-between;">
+      <div class="figure-controls ctrl-strip-scroll" style="justify-content:space-between;">
         <div class="segmented" data-fb="topmode">
           <button type="button" class="ctrl-btn active" data-tm="pairing">Mode A · Bispecific Chain-Pairing (10 → 1)</button>
           <button type="button" class="ctrl-btn" data-tm="fc">Mode B · Fc Effector &amp; FcRn Sweeping</button>
@@ -2143,7 +2227,7 @@ export function mountFcBispecificLab(container) {
         <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">EU IgG1 Numbering Verified</span>
       </div>
 
-      <div class="figure-controls" data-fb="subbar" style="background:#FDFCFA;"></div>
+      <div class="figure-controls ctrl-strip-scroll" data-fb="subbar" style="background:#FDFCFA;"></div>
 
       <div class="figure-body">
         <div class="tme-telemetry">

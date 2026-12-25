@@ -119,7 +119,7 @@ export function mountImmuneCastCycle(container) {
       </div>
 
       <div class="tme-control-groups">
-        <div class="tme-group-row">
+        <div class="tme-group-row ctrl-strip-scroll">
           <span class="tme-group-label">Cycle Step (1→7)</span>
           ${steps
             .map(
@@ -128,7 +128,7 @@ export function mountImmuneCastCycle(container) {
             )
             .join('')}
         </div>
-        <div class="tme-group-row">
+        <div class="tme-group-row ctrl-strip-scroll">
           <span class="tme-group-label">Inspect Cast (10)</span>
           ${lineages
             .map(
@@ -142,7 +142,16 @@ export function mountImmuneCastCycle(container) {
       <div class="figure-body">
         <div class="status-banner" data-ic="step-banner" style="margin-top:0;margin-bottom:12px;"></div>
 
-        <div class="canvas-stage" style="border:1px solid var(--hairline);">
+        <div
+          data-ic="pan-bar"
+          hidden
+          style="display:none;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding:4px 8px;background:var(--paper);border:1px solid var(--hairline);border-radius:6px;font-family:var(--font-mono);font-size:0.66rem;color:var(--ink-muted);"
+        >
+          <span>↔ Swipe Tumor ↔ Lymph Node · Tap any cell</span>
+          <button type="button" class="ctrl-btn" data-ic="fit-toggle" style="padding:2px 8px;font-size:0.66rem;">Fit Screen</button>
+        </div>
+
+        <div class="canvas-stage" data-ic="stage" style="border:1px solid var(--hairline);">
           <canvas data-ic="canvas" width="${LOG_W}" height="${LOG_H}" aria-label="Animated 7-step cancer-immunity cycle showing 10 immune and stromal cell lineages"></canvas>
         </div>
 
@@ -155,26 +164,103 @@ export function mountImmuneCastCycle(container) {
     </div>
   `;
 
+  const stageEl = container.querySelector('[data-ic="stage"]');
+  const panBarEl = container.querySelector('[data-ic="pan-bar"]');
+  const fitToggleBtn = container.querySelector('[data-ic="fit-toggle"]');
   const canvas = container.querySelector('[data-ic="canvas"]');
   const ctx = canvas.getContext('2d');
   const playBtn = container.querySelector('[data-ic="play"]');
   const bannerEl = container.querySelector('[data-ic="step-banner"]');
   const cardEl = container.querySelector('[data-ic="lineage-card"]');
 
+  let mobileFit = false;
+  let isNarrowStage = false;
+  let isPinnedStage = false;
+
+  function scrollToCycleStep(stepNum) {
+    if (!stageEl || !isNarrowStage || mobileFit || isPinnedStage) return;
+    // Steps 1,5,6,7 center on Tumor Bed (left), Step 4 on Blood Vessel (center), Steps 2,3 on Lymph Node (right)
+    const targetLogX = stepNum === 2 || stepNum === 3 ? 740 : stepNum === 4 ? 460 : 185;
+    const targetX = (targetLogX / LOG_W) * cssW;
+    const viewW = stageEl.clientWidth || 340;
+    stageEl.scrollTo({ left: Math.max(0, targetX - viewW / 2), behavior: 'smooth' });
+  }
+
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas.parentElement.getBoundingClientRect();
-    cssW = Math.max(320, Math.round(rect.width));
-    cssH = Math.round(Math.min(410, Math.max(260, cssW * (LOG_H / LOG_W))));
+    const rect = stageEl.getBoundingClientRect();
+    if (rect.width < 20) return;
+    isPinnedStage = Boolean(container.closest('.is-mobile-pinned'));
+    const availW = Math.max(240, Math.round(rect.width));
+    isNarrowStage = availW < 540;
+
+    if (isPinnedStage) {
+      cssW = availW;
+      cssH = Math.min(195, Math.max(145, Math.round(cssW * (LOG_H / LOG_W))));
+      stageEl.style.overflowX = 'hidden';
+      canvas.style.width = '100%';
+      canvas.style.maxWidth = '100%';
+      if (panBarEl) {
+        panBarEl.hidden = true;
+        panBarEl.style.display = 'none';
+      }
+    } else if (isNarrowStage) {
+      if (panBarEl) {
+        panBarEl.hidden = false;
+        panBarEl.style.display = 'flex';
+      }
+      if (fitToggleBtn) {
+        fitToggleBtn.textContent = mobileFit ? 'Zoom 1.7×' : 'Fit Screen';
+      }
+      if (mobileFit) {
+        cssW = availW;
+        cssH = Math.round(cssW * (LOG_H / LOG_W));
+        stageEl.style.overflowX = 'hidden';
+        canvas.style.width = '100%';
+        canvas.style.maxWidth = '100%';
+      } else {
+        cssW = Math.max(availW, 600);
+        cssH = Math.round(cssW * (LOG_H / LOG_W));
+        stageEl.style.overflowX = 'auto';
+        stageEl.style.webkitOverflowScrolling = 'touch';
+        stageEl.style.touchAction = 'pan-x pan-y';
+        canvas.style.maxWidth = 'none';
+        canvas.style.width = `${cssW}px`;
+      }
+    } else {
+      cssW = availW;
+      cssH = Math.round(Math.min(410, Math.max(260, cssW * (LOG_H / LOG_W))));
+      stageEl.style.overflowX = '';
+      stageEl.style.touchAction = '';
+      canvas.style.width = '100%';
+      canvas.style.maxWidth = '100%';
+      if (panBarEl) {
+        panBarEl.hidden = true;
+        panBarEl.style.display = 'none';
+      }
+    }
+
     canvas.style.height = `${cssH}px`;
-    canvas.width = Math.round(cssW * dpr);
-    canvas.height = Math.round(cssH * dpr);
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    const dimsChanged = canvas.width !== targetW || canvas.height !== targetH;
+    if (dimsChanged) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (dimsChanged && typeof drawScene === 'function') drawScene();
   }
 
   resizeCanvas();
   const ro = new ResizeObserver(resizeCanvas);
-  ro.observe(canvas.parentElement);
+  ro.observe(stageEl);
+  ro.observe(container);
+
+  fitToggleBtn?.addEventListener('click', () => {
+    mobileFit = !mobileFit;
+    resizeCanvas();
+  });
 
   function renderStepBanner() {
     const st = steps[activeStep - 1] || steps[0];
@@ -242,6 +328,7 @@ export function mountImmuneCastCycle(container) {
       syncButtons();
       renderStepBanner();
       renderLineageCard();
+      scrollToCycleStep(activeStep);
     });
   });
 
@@ -258,7 +345,7 @@ export function mountImmuneCastCycle(container) {
     const lx = ((ev.clientX - rect.left) * LOG_W) / rect.width;
     const ly = ((ev.clientY - rect.top) * LOG_H) / rect.height;
     for (const sp of CELL_SPOTS) {
-      if (Math.hypot(lx - sp.x, ly - sp.y) <= sp.r + 6) return sp;
+      if (Math.hypot(lx - sp.x, ly - sp.y) <= sp.r + 8) return sp;
     }
     return null;
   }
@@ -281,7 +368,13 @@ export function mountImmuneCastCycle(container) {
   function drawScene() {
     ctx.save();
     ctx.clearRect(0, 0, cssW, cssH);
-    ctx.scale(cssW / LOG_W, cssH / LOG_H);
+    const scale = Math.min(cssW / LOG_W, cssH / LOG_H);
+    const ox = (cssW - LOG_W * scale) / 2;
+    const oy = (cssH - LOG_H * scale) / 2;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, cssW, cssH);
+    ctx.translate(ox, oy);
+    ctx.scale(scale, scale);
 
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, LOG_W, LOG_H);
@@ -565,14 +658,14 @@ export function mountProteomeDruggabilityMap(container) {
       </div>
 
       <div class="tme-control-groups">
-        <div class="tme-group-row">
+        <div class="tme-group-row ctrl-strip-scroll">
           <span class="tme-group-label">Filter by Modality</span>
           ${MODALITY_FILTERS.map(
             (m) =>
               `<button type="button" class="ctrl-btn ${m.id === activeFilter ? 'active-rx' : ''}" data-pm-filter="${m.id}">${esc(m.label)}</button>`
           ).join('')}
         </div>
-        <div class="tme-group-row">
+        <div class="tme-group-row ctrl-strip-scroll">
           <span class="tme-group-label">Protein Family (9)</span>
           ${HUMAN_PROTEOME_FAMILIES.map(
             (f) =>
@@ -598,21 +691,64 @@ export function mountProteomeDruggabilityMap(container) {
   const canvas = container.querySelector('[data-pm="canvas"]');
   const ctx = canvas.getContext('2d');
   const inspectorEl = container.querySelector('[data-pm="inspector"]');
+  let isMobileGrid = false;
+  let isPinnedGrid = false;
+  let mobileTiles = [];
+
+  function buildMobileTiles(w, pinned) {
+    const cols = pinned ? 3 : 2;
+    const pad = 8;
+    const gap = 7;
+    const topY = pinned ? 22 : 28;
+    const tileW = (w - pad * 2 - gap * (cols - 1)) / cols;
+    const tileH = pinned ? 54 : 68;
+    return TILES.map((t, idx) => {
+      const col = idx % cols;
+      const row = Math.floor(idx / cols);
+      // Last odd tile on 2-col layout spans full width cleanly!
+      const isLastFull = !pinned && cols === 2 && idx === TILES.length - 1;
+      return {
+        id: t.id,
+        x: pad + (isLastFull ? 0 : col * (tileW + gap)),
+        y: topY + row * (tileH + gap),
+        w: isLastFull ? w - pad * 2 : tileW,
+        h: tileH,
+      };
+    });
+  }
 
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.parentElement.getBoundingClientRect();
-    cssW = Math.max(320, Math.round(rect.width));
-    cssH = Math.round(Math.min(350, Math.max(230, cssW * (LOG_H / LOG_W))));
+    if (rect.width < 20) return;
+    isPinnedGrid = Boolean(container.closest('.is-mobile-pinned'));
+    cssW = Math.max(240, Math.round(rect.width));
+    isMobileGrid = cssW < 540 || isPinnedGrid;
+
+    if (isMobileGrid) {
+      mobileTiles = buildMobileTiles(cssW, isPinnedGrid);
+      const last = mobileTiles[mobileTiles.length - 1];
+      cssH = Math.round(last.y + last.h + 10);
+    } else {
+      cssH = Math.round(Math.min(340, Math.max(230, cssW * (LOG_H / LOG_W))));
+    }
+    canvas.style.width = '100%';
     canvas.style.height = `${cssH}px`;
-    canvas.width = Math.round(cssW * dpr);
-    canvas.height = Math.round(cssH * dpr);
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    const dimsChanged = canvas.width !== targetW || canvas.height !== targetH;
+    if (dimsChanged) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (dimsChanged && typeof drawScene === 'function') drawScene();
   }
 
   resizeCanvas();
   const ro = new ResizeObserver(resizeCanvas);
   ro.observe(canvas.parentElement);
+  ro.observe(container);
 
   function renderInspector() {
     const fam = famById[selectedId] || HUMAN_PROTEOME_FAMILIES[0];
@@ -635,7 +771,7 @@ export function mountProteomeDruggabilityMap(container) {
         ${fam.discoveryMethods.map((m) => `<span class="badge badge-wt">${esc(m)}</span>`).join('')}
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:10px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin-bottom:10px;">
         ${fam.modalities
           .map((mod) => {
             const cls =
@@ -701,6 +837,14 @@ export function mountProteomeDruggabilityMap(container) {
 
   function tileAt(ev) {
     const rect = canvas.getBoundingClientRect();
+    if (isMobileGrid) {
+      const mx = ev.clientX - rect.left;
+      const my = ev.clientY - rect.top;
+      for (const t of mobileTiles) {
+        if (mx >= t.x && mx <= t.x + t.w && my >= t.y && my <= t.y + t.h) return t;
+      }
+      return null;
+    }
     const lx = ((ev.clientX - rect.left) * LOG_W) / rect.width;
     const ly = ((ev.clientY - rect.top) * LOG_H) / rect.height;
     for (const t of TILES) {
@@ -727,7 +871,66 @@ export function mountProteomeDruggabilityMap(container) {
   function drawScene() {
     ctx.save();
     ctx.clearRect(0, 0, cssW, cssH);
-    ctx.scale(cssW / LOG_W, cssH / LOG_H);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    const filt = MODALITY_FILTERS.find((m) => m.id === activeFilter) || MODALITY_FILTERS[0];
+
+    if (isMobileGrid) {
+      // Native mobile 2-col (or 3-col pinned) reflowed proteome cards — zero squashing or tiny text
+      ctx.font = '700 8.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#71717A';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText('~20,000 HUMAN GENES · TAP ANY FAMILY', 10, isPinnedGrid ? 15 : 19);
+
+      mobileTiles.forEach((tile) => {
+        const fam = famById[tile.id];
+        const matches = filt.match(fam);
+        const isSel = tile.id === selectedId;
+        ctx.save();
+        ctx.globalAlpha = matches ? 1 : 0.22;
+
+        drawRoundedRect(ctx, tile.x, tile.y, tile.w, tile.h, 8);
+        ctx.fillStyle = isSel ? '#FAF9F6' : '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = isSel ? '#18181B' : '#D4D4D8';
+        ctx.lineWidth = isSel ? 2.2 : 1.1;
+        ctx.stroke();
+
+        drawRoundedRect(ctx, tile.x + 1, tile.y + 1, tile.w - 2, 5, 2.5);
+        ctx.fillStyle = fam.color;
+        ctx.fill();
+
+        ctx.fillStyle = fam.color;
+        ctx.font = `700 ${isPinnedGrid ? 12 : 14.5}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText(fam.countLabel, tile.x + 9, tile.y + (isPinnedGrid ? 10 : 11), tile.w - 16);
+
+        ctx.fillStyle = '#18181B';
+        ctx.font = `700 ${isPinnedGrid ? 9.5 : 10.8}px "Inter", sans-serif`;
+        ctx.fillText(fam.shortName, tile.x + 9, tile.y + (isPinnedGrid ? 26 : 31), tile.w - 16);
+
+        if (!isPinnedGrid) {
+          const highCount = fam.modalities.filter((m) => m.reach === 'high').length;
+          const emCount = fam.modalities.filter((m) => m.reach === 'emerging').length;
+          ctx.fillStyle = '#52525B';
+          ctx.font = '500 8.5px "JetBrains Mono", monospace';
+          ctx.fillText(`${highCount} proven · ${emCount} frontier`, tile.x + 9, tile.y + 49, tile.w - 16);
+        }
+        ctx.restore();
+      });
+
+      ctx.restore();
+      return;
+    }
+
+    const scale = Math.min(cssW / LOG_W, cssH / LOG_H);
+    const ox = (cssW - LOG_W * scale) / 2;
+    const oy = (cssH - LOG_H * scale) / 2;
+    ctx.translate(ox, oy);
+    ctx.scale(scale, scale);
 
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, LOG_W, LOG_H);
@@ -740,8 +943,6 @@ export function mountProteomeDruggabilityMap(container) {
     ctx.textAlign = 'right';
     ctx.fillStyle = '#0F766E';
     ctx.fillText('CLICK ANY FAMILY TILE TO INSPECT MODALITIES', LOG_W - 18, 24);
-
-    const filt = MODALITY_FILTERS.find((m) => m.id === activeFilter) || MODALITY_FILTERS[0];
 
     TILES.forEach((tile, idx) => {
       const fam = famById[tile.id];
@@ -803,7 +1004,7 @@ export function mountProteomeDruggabilityMap(container) {
       ctx.fillStyle = '#71717A';
       ctx.font = '500 8.3px "Inter", sans-serif';
       const methodsStr = fam.discoveryMethods.slice(0, 3).join(' · ');
-      ctx.fillText(methodsStr, tile.x + 12, tile.y + 82);
+      ctx.fillText(methodsStr, tile.x + 12, tile.y + 82, tile.w - 22);
 
       ctx.restore();
     });
@@ -867,7 +1068,7 @@ export function mountCellularDisposalLab(container) {
         </div>
       </div>
 
-      <div class="figure-controls">
+      <div class="figure-controls ctrl-strip-scroll">
         ${CELLULAR_DISPOSAL_SYSTEMS.map(
           (s) =>
             `<button type="button" class="ctrl-btn ${s.id === selectedId ? 'active' : ''}" data-cd-sys="${s.id}">${s.num}. ${esc(s.short)}</button>`
@@ -892,21 +1093,40 @@ export function mountCellularDisposalLab(container) {
   const ctx = canvas.getContext('2d');
   const playBtn = container.querySelector('[data-cd="play"]');
   const inspectorEl = container.querySelector('[data-cd="inspector"]');
+  let isSingleBayMobile = false;
 
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.parentElement.getBoundingClientRect();
-    cssW = Math.max(320, Math.round(rect.width));
-    cssH = Math.round(Math.min(390, Math.max(255, cssW * (LOG_H / LOG_W))));
+    if (rect.width < 20) return;
+    const isPinned = Boolean(container.closest('.is-mobile-pinned'));
+    cssW = Math.max(240, Math.round(rect.width));
+    isSingleBayMobile = cssW < 560;
+    if (isPinned) {
+      cssH = 200;
+    } else if (isSingleBayMobile) {
+      // Single bay (300 x 365 logical) fills phone width cleanly with crisp zoomed-in art!
+      cssH = Math.round(Math.min(390, Math.max(300, cssW * (LOG_H / 310))));
+    } else {
+      cssH = Math.round(Math.min(390, Math.max(255, cssW * (LOG_H / LOG_W))));
+    }
+    canvas.style.width = '100%';
     canvas.style.height = `${cssH}px`;
-    canvas.width = Math.round(cssW * dpr);
-    canvas.height = Math.round(cssH * dpr);
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    const dimsChanged = canvas.width !== targetW || canvas.height !== targetH;
+    if (dimsChanged) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (dimsChanged && typeof drawScene === 'function') drawScene();
   }
 
   resizeCanvas();
   const ro = new ResizeObserver(resizeCanvas);
   ro.observe(canvas.parentElement);
+  ro.observe(container);
 
   function renderInspector() {
     const s = sysById[selectedId] || CELLULAR_DISPOSAL_SYSTEMS[0];
@@ -924,7 +1144,7 @@ export function mountCellularDisposalLab(container) {
       <div class="pathway-hook-box" style="margin-top:0;margin-bottom:8px;">
         <strong>How Oncology Drugs Hijack or Target It:</strong> ${esc(s.hijackMechanism)}
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;">
         <div style="padding:8px 10px;background:#FFFFFF;border:1px solid var(--hairline);border-radius:6px;font-size:0.79rem;">
           <div class="mono" style="font-size:0.66rem;font-weight:700;text-transform:uppercase;color:var(--rx);margin-bottom:4px;">Real Clinical &amp; Frontier Examples</div>
           <ul style="margin:0;padding-left:15px;color:var(--ink-secondary);">
@@ -973,6 +1193,14 @@ export function mountCellularDisposalLab(container) {
   });
 
   canvas.addEventListener('click', (ev) => {
+    if (isSingleBayMobile) {
+      // Tap advances through the 3 cellular disposal systems on phone
+      const order = ['proteasome', 'lysosome', 'autophagy'];
+      selectedId = order[(order.indexOf(selectedId) + 1) % order.length];
+      syncButtons();
+      renderInspector();
+      return;
+    }
     const rect = canvas.getBoundingClientRect();
     const lx = ((ev.clientX - rect.left) * LOG_W) / rect.width;
     if (lx < 300) selectedId = 'proteasome';
@@ -1330,7 +1558,32 @@ export function mountCellularDisposalLab(container) {
   function drawScene() {
     ctx.save();
     ctx.clearRect(0, 0, cssW, cssH);
-    ctx.scale(cssW / LOG_W, cssH / LOG_H);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    if (isSingleBayMobile) {
+      const bayW = 300;
+      const scale = Math.min(cssW / bayW, cssH / LOG_H);
+      const ox = (cssW - bayW * scale) / 2;
+      const oy = (cssH - LOG_H * scale) / 2;
+      const bayOffset = selectedId === 'proteasome' ? 5 : selectedId === 'lysosome' ? 300 : 595;
+      ctx.translate(ox, oy);
+      ctx.scale(scale, scale);
+      ctx.translate(-bayOffset, 0);
+
+      if (selectedId === 'proteasome') drawBay1Proteasome(animClock);
+      else if (selectedId === 'lysosome') drawBay2Lysosome(animClock);
+      else drawBay3Autophagy(animClock);
+
+      ctx.restore();
+      return;
+    }
+
+    const scale = Math.min(cssW / LOG_W, cssH / LOG_H);
+    const ox = (cssW - LOG_W * scale) / 2;
+    const oy = (cssH - LOG_H * scale) / 2;
+    ctx.translate(ox, oy);
+    ctx.scale(scale, scale);
 
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, LOG_W, LOG_H);

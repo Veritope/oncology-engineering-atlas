@@ -94,7 +94,7 @@ export function mountCellCycleSimulator(container) {
         <span class="badge badge-wt" data-cc="state-badge">Normal Cycle</span>
       </div>
 
-      <div class="figure-controls" data-cc="controls">
+      <div class="figure-controls ctrl-strip-scroll" data-cc="controls">
         ${Object.entries(MODES)
           .map(
             ([key, m]) =>
@@ -143,17 +143,26 @@ export function mountCellCycleSimulator(container) {
   function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.parentElement.getBoundingClientRect();
-    const cssW = Math.max(300, Math.round(rect.width));
-    const cssH = Math.round(Math.min(420, Math.max(320, cssW * 0.78)));
+    if (rect.width < 20) return;
+    const isPinned = Boolean(container.closest('.is-mobile-pinned'));
+    const cssW = Math.max(240, Math.round(rect.width));
+    const cssH = isPinned
+      ? Math.min(210, Math.max(185, Math.round(cssW * 0.58)))
+      : Math.round(Math.min(420, Math.max(cssW < 400 ? 280 : 320, cssW * 0.82)));
     canvas.style.height = `${cssH}px`;
-    canvas.width = cssW * dpr;
-    canvas.height = cssH * dpr;
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   resizeCanvas();
   const ro = new ResizeObserver(resizeCanvas);
   ro.observe(canvas.parentElement);
+  ro.observe(container);
 
   function setMode(key) {
     activeMode = key;
@@ -223,9 +232,11 @@ export function mountCellCycleSimulator(container) {
     const H = canvas.height / dpr;
     ctx.clearRect(0, 0, W, H);
 
+    const compact = W < 400 || H < 250;
     const cx = W * 0.5;
-    const cy = H * 0.51;
-    const R = Math.min(W, H) * 0.34;
+    const cy = H * 0.52;
+    const R = Math.min(W * (compact ? 0.285 : 0.34), H * (compact ? 0.31 : 0.34));
+    const ringW = compact ? 18 : 24;
 
     // Draw 4 Phase Arcs: G1 (0..0.28), S (0.28..0.56), G2 (0.56..0.78), M (0.78..1.0)
     const phases = [
@@ -237,19 +248,22 @@ export function mountCellCycleSimulator(container) {
 
     const startOffset = -Math.PI / 2;
 
-    // Subtle G0 off-ramp arc positioned cleanly on upper-left margin away from M label
+    // Subtle G0 off-ramp arc kept safely inside left margin even on 320px screens
     ctx.save();
+    const g0R = Math.max(14, R * 0.22);
+    const g0X = Math.max(g0R + 18, cx - R * 1.24);
+    const g0Y = Math.max(g0R + 24, cy - R * 0.48);
     ctx.beginPath();
-    ctx.arc(cx - R * 1.28, cy - R * 0.45, R * 0.24, -0.3, Math.PI * 1.25);
+    ctx.arc(g0X, g0Y, g0R, -0.3, Math.PI * 1.25);
     ctx.strokeStyle = '#A1A1AA';
-    ctx.lineWidth = 1.8;
+    ctx.lineWidth = 1.6;
     ctx.setLineDash([4, 4]);
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = '#71717A';
-    ctx.font = '600 9.5px "JetBrains Mono", monospace';
+    ctx.font = `600 ${compact ? 8.5 : 9.5}px "JetBrains Mono", monospace`;
     ctx.textAlign = 'center';
-    ctx.fillText('G0 (Quiescent)', cx - R * 1.28, cy - R * 0.78);
+    ctx.fillText(compact ? 'G0 (Rest)' : 'G0 (Quiescent)', Math.max(34, g0X), Math.max(14, g0Y - g0R - 6));
     ctx.restore();
 
     for (const p of phases) {
@@ -258,35 +272,37 @@ export function mountCellCycleSimulator(container) {
       ctx.beginPath();
       ctx.arc(cx, cy, R, a0, a1);
       ctx.strokeStyle = p.color;
-      ctx.lineWidth = 24;
+      ctx.lineWidth = ringW;
       ctx.lineCap = 'butt';
       ctx.stroke();
 
       ctx.beginPath();
-      ctx.arc(cx, cy, R + 12, a0, a1);
+      ctx.arc(cx, cy, R + ringW / 2, a0, a1);
       ctx.strokeStyle = p.stroke;
       ctx.lineWidth = 2;
       ctx.stroke();
 
       const mid = (a0 + a1) / 2;
-      const lx = cx + Math.cos(mid) * (R + 30);
-      const ly = cy + Math.sin(mid) * (R + 30);
+      const labelDist = R + (compact ? 25 : 30);
+      const lx = Math.max(28, Math.min(W - 28, cx + Math.cos(mid) * labelDist));
+      const ly = Math.max(16, Math.min(H - 18, cy + Math.sin(mid) * labelDist));
       ctx.fillStyle = '#18181B';
-      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.font = `700 ${compact ? 11 : 12}px "JetBrains Mono", monospace`;
       ctx.textAlign = 'center';
       ctx.fillText(p.name, lx, ly);
       ctx.fillStyle = '#71717A';
-      ctx.font = '500 9.5px "Inter", sans-serif';
-      ctx.fillText(p.sub, lx, ly + 12);
+      ctx.font = `500 ${compact ? 8.5 : 9.5}px "Inter", sans-serif`;
+      ctx.fillText(p.sub, lx, ly + (compact ? 10.5 : 12));
     }
 
     // Draw Checkpoint Gates: G1/S Restriction Point (0.26) & G2/M Gate (0.76)
     const drawGate = (pos, label, sub, isBroken, isActiveBrake) => {
       const ang = startOffset + pos * Math.PI * 2;
-      const gx0 = cx + Math.cos(ang) * (R - 20);
-      const gy0 = cy + Math.sin(ang) * (R - 20);
-      const gx1 = cx + Math.cos(ang) * (R + 20);
-      const gy1 = cy + Math.sin(ang) * (R + 20);
+      const halfTick = compact ? 15 : 20;
+      const gx0 = cx + Math.cos(ang) * (R - halfTick);
+      const gy0 = cy + Math.sin(ang) * (R - halfTick);
+      const gx1 = cx + Math.cos(ang) * (R + halfTick);
+      const gy1 = cy + Math.sin(ang) * (R + halfTick);
 
       ctx.save();
       ctx.beginPath();
@@ -298,15 +314,20 @@ export function mountCellCycleSimulator(container) {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      const tx = cx + Math.cos(ang) * (R - 46);
-      const ty = cy + Math.sin(ang) * (R - 46);
+      // On compact screens, place gate labels cleanly outside the ring so they never crowd the center cell
+      const tx = compact
+        ? Math.max(38, Math.min(W - 38, cx + Math.cos(ang) * (R + 36)))
+        : cx + Math.cos(ang) * (R - 46);
+      const ty = compact
+        ? Math.max(18, Math.min(H - 18, cy + Math.sin(ang) * (R + 36)))
+        : cy + Math.sin(ang) * (R - 46);
       ctx.fillStyle = isBroken ? '#B91C1C' : isActiveBrake ? '#0F766E' : '#18181B';
-      ctx.font = '700 10px "JetBrains Mono", monospace';
+      ctx.font = `700 ${compact ? 8.5 : 10}px "JetBrains Mono", monospace`;
       ctx.textAlign = 'center';
-      ctx.fillText(label, tx, ty);
+      ctx.fillText(compact ? label.replace(' GATE', '') : label, tx, ty);
       ctx.fillStyle = '#52525B';
-      ctx.font = '500 9px "Inter", sans-serif';
-      ctx.fillText(isBroken ? 'BROKEN' : sub, tx, ty + 11);
+      ctx.font = `500 ${compact ? 8 : 9}px "Inter", sans-serif`;
+      ctx.fillText(isBroken ? 'BROKEN' : sub, tx, ty + (compact ? 10 : 11));
       ctx.restore();
     };
 
@@ -315,7 +336,7 @@ export function mountCellCycleSimulator(container) {
     const g2Broken = activeMode === 'wee1_inh';
     const g2Engaged = activeMode === 'tp53_mut';
 
-    drawGate(0.26, 'G1/S GATE', 'p53/p21 · RB1', g1Broken, g1Engaged);
+    drawGate(0.26, 'G1/S GATE', compact ? 'p53·RB1' : 'p53/p21 · RB1', g1Broken, g1Engaged);
     drawGate(0.76, 'G2/M GATE', 'ATR/WEE1', g2Broken, g2Engaged);
 
     // Center Cell Visualization (reflects live biological state)
@@ -329,9 +350,9 @@ export function mountCellCycleSimulator(container) {
       // Mitotic catastrophe fragments
       for (let i = 0; i < 8; i++) {
         const a = (i / 8) * Math.PI * 2 + ts * 0.002;
-        const d = 10 + 16 * catastropheFlash;
+        const d = (compact ? 7 : 10) + (compact ? 11 : 16) * catastropheFlash;
         ctx.beginPath();
-        ctx.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, 6.5, 0, Math.PI * 2);
+        ctx.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, compact ? 5 : 6.5, 0, Math.PI * 2);
         ctx.fillStyle = i % 2 === 0 ? 'rgba(185, 28, 28, 0.25)' : 'rgba(15, 118, 110, 0.25)';
         ctx.strokeStyle = '#B91C1C';
         ctx.lineWidth = 1.5;
@@ -339,13 +360,13 @@ export function mountCellCycleSimulator(container) {
         ctx.stroke();
       }
       ctx.fillStyle = '#B91C1C';
-      ctx.font = '700 10px "JetBrains Mono", monospace';
+      ctx.font = `700 ${compact ? 8.5 : 10}px "JetBrains Mono", monospace`;
       ctx.textAlign = 'center';
       ctx.fillText('MITOTIC', cx, cy - 3);
-      ctx.fillText('CATASTROPHE', cx, cy + 10);
+      ctx.fillText('CATASTROPHE', cx, cy + 9);
     } else if (isMitosis) {
       // Dividing cell pinching into two daughter nuclei
-      const sep = ((phase - 0.78) / 0.22) * 18;
+      const sep = ((phase - 0.78) / 0.22) * (compact ? 13 : 18);
       ctx.fillStyle = '#EFF6FF';
       ctx.strokeStyle = '#1D4ED8';
       ctx.lineWidth = 2;
@@ -355,7 +376,7 @@ export function mountCellCycleSimulator(container) {
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = '#1D4ED8';
-      ctx.font = '600 9.5px "JetBrains Mono", monospace';
+      ctx.font = `600 ${compact ? 8.5 : 9.5}px "JetBrains Mono", monospace`;
       ctx.textAlign = 'center';
       ctx.fillText('2n → 2×2n', cx, cy + cellR + 12);
     } else {
@@ -378,27 +399,27 @@ export function mountCellCycleSimulator(container) {
       ctx.strokeStyle = smoothMeters.dsb > 50 ? '#B91C1C' : '#1D4ED8';
       ctx.lineWidth = 1.8;
       ctx.beginPath();
-      ctx.moveTo(cx - 12, cy - 6);
-      ctx.lineTo(cx - 2, cy - 6);
+      ctx.moveTo(cx - 10, cy - 5);
+      ctx.lineTo(cx - 2, cy - 5);
       if (smoothMeters.dsb > 50) {
-        ctx.moveTo(cx + 4, cy - 6);
-        ctx.lineTo(cx + 14, cy - 6);
+        ctx.moveTo(cx + 3, cy - 5);
+        ctx.lineTo(cx + 11, cy - 5);
       } else {
-        ctx.lineTo(cx + 14, cy - 6);
+        ctx.lineTo(cx + 11, cy - 5);
       }
-      ctx.moveTo(cx - 12, cy + 5);
-      ctx.lineTo(cx + 14, cy + 5);
+      ctx.moveTo(cx - 10, cy + 4);
+      ctx.lineTo(cx + 11, cy + 4);
       ctx.stroke();
 
       ctx.fillStyle = '#18181B';
-      ctx.font = '600 9.5px "JetBrains Mono", monospace';
+      ctx.font = `600 ${compact ? 8.5 : 9.5}px "JetBrains Mono", monospace`;
       ctx.textAlign = 'center';
       const centerTag =
         isApoptosis ? 'G1 ARREST / PUMA' :
         activeMode === 'oncogenic' ? 'p14ARF → p53 STOP' :
         activeMode === 'tp53_mut' ? 'G2/M ADDICTED' :
         activeMode === 'rb1_mut' ? 'E2F RUNAWAY' : 'INTACT CELL';
-      ctx.fillText(centerTag, cx, cy + cellR + 14);
+      ctx.fillText(centerTag, cx, cy + cellR + (compact ? 12 : 14));
     }
     ctx.restore();
 
@@ -408,10 +429,10 @@ export function mountCellCycleSimulator(container) {
     const oy = cy + Math.sin(orbAng) * R;
 
     ctx.beginPath();
-    ctx.arc(ox, oy, 10, 0, Math.PI * 2);
+    ctx.arc(ox, oy, compact ? 8.5 : 10, 0, Math.PI * 2);
     ctx.fillStyle = '#FFFFFF';
     ctx.fill();
-    ctx.lineWidth = 3.5;
+    ctx.lineWidth = 3.2;
     ctx.strokeStyle =
       m.tone === 'mut' ? '#B91C1C' :
       m.tone === 'rx' ? '#0F766E' :
@@ -419,7 +440,7 @@ export function mountCellCycleSimulator(container) {
     ctx.stroke();
 
     ctx.beginPath();
-    ctx.arc(ox, oy, 4, 0, Math.PI * 2);
+    ctx.arc(ox, oy, compact ? 3.2 : 4, 0, Math.PI * 2);
     ctx.fillStyle = ctx.strokeStyle;
     ctx.fill();
 
@@ -429,6 +450,7 @@ export function mountCellCycleSimulator(container) {
   rafId = requestAnimationFrame(draw);
 
   return {
+    resize: resizeCanvas,
     destroy() {
       if (rafId) cancelAnimationFrame(rafId);
       ro.disconnect();
@@ -440,12 +462,15 @@ export function mountSyntheticLethalityWidget(container) {
   let pair = 'brca'; // 'brca' | 'mtap'
   let cellType = 'cancer'; // 'healthy' | 'cancer'
   let drugOn = true;
+  let isNarrow = (container.getBoundingClientRect().width || window.innerWidth || 800) < 480;
 
   const PAIRS = {
     brca: {
       title: 'DNA Repair Synthetic Lethality (BRCA1/2 + PARP)',
       bridgeA: 'Bridge A: BRCA1/2 (Homologous Recombination)',
+      bridgeAShort: 'Bridge A: BRCA1/2 (HR Repair)',
       bridgeB: 'Bridge B: PARP1/2 (Single-Strand Repair)',
+      bridgeBShort: 'Bridge B: PARP1/2 (Backup Repair)',
       drugLabel: 'PARP Inhibitor (Olaparib / Saruparib)',
       cancerLoss: 'Cancer lost BRCA1/2 → Bridge A collapsed',
       healthyNote: 'Healthy cells keep Bridge A (BRCA1/2) intact even when PARP is blocked—preserving a clean therapeutic window.',
@@ -455,7 +480,9 @@ export function mountSyntheticLethalityWidget(container) {
     mtap: {
       title: 'Metabolic Synthetic Lethality (MTAP + PRMT5)',
       bridgeA: 'Bridge A: MTAP Enzyme (Clears MTA Waste)',
+      bridgeAShort: 'Bridge A: MTAP (Clears MTA)',
       bridgeB: 'Bridge B: PRMT5 (Essential Methylation)',
+      bridgeBShort: 'Bridge B: PRMT5 (Methylation)',
       drugLabel: 'MTA-Cooperative PRMT5i (AMG 193 / BMS-986504)',
       cancerLoss: '9p21 co-deletion erased MTAP → MTA builds up 5–20×',
       healthyNote: 'Healthy bone marrow expresses MTAP, keeping MTA low so MTA-cooperative PRMT5 inhibitors cannot bind—sparing blood counts!',
@@ -476,6 +503,85 @@ export function mountSyntheticLethalityWidget(container) {
         ? p.cancerDead
         : p.cancerAlive;
 
+    const diagramSvg = isNarrow
+      ? `<svg viewBox="0 0 360 278" style="width:100%;height:auto;display:block;" role="img" aria-label="Two-bridge synthetic lethality diagram">
+          <!-- Top Cell State Card -->
+          <rect x="10" y="8" width="340" height="44" rx="8" fill="#F3F1EB" stroke="#D4D4D8" stroke-width="1.4" />
+          <text x="180" y="28" text-anchor="middle" font-family="Newsreader, serif" font-size="14.5" font-weight="600" fill="#18181B">${cellType === 'healthy' ? 'Healthy Cell' : 'Mutant Cancer Cell'}</text>
+          <text x="180" y="43" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#52525B">NEEDS ≥ 1 INTACT BRIDGE TO SURVIVE</text>
+
+          <!-- Bridge A -->
+          <text x="180" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="${bridgeAIntact ? '#1D4ED8' : '#B91C1C'}">${p.bridgeAShort}</text>
+          ${
+            bridgeAIntact
+              ? `<rect x="14" y="84" width="332" height="32" rx="6" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8" />
+                 <text x="180" y="104" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1D4ED8">INTACT — Carrying Essential Traffic ↓</text>`
+              : `<rect x="14" y="84" width="128" height="32" rx="6" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4 3" />
+                 <rect x="218" y="84" width="128" height="32" rx="6" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4 3" />
+                 <text x="180" y="104" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#B91C1C">COLLAPSED</text>`
+          }
+
+          <!-- Bridge B -->
+          <text x="180" y="144" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="${bridgeBIntact ? '#B45309' : '#0F766E'}">${p.bridgeBShort}</text>
+          ${
+            bridgeBIntact
+              ? `<rect x="14" y="152" width="332" height="32" rx="6" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8" />
+                 <text x="180" y="172" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#92400E">${
+                   pair === 'mtap' && drugOn && cellType === 'healthy'
+                     ? 'SPARED (Low MTA — Drug Inactive!)'
+                     : 'INTACT — Backup Pathway Active ↓'
+                 }</text>`
+              : `<rect x="14" y="152" width="122" height="32" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="4 3" />
+                 <rect x="224" y="152" width="122" height="32" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="4 3" />
+                 <text x="180" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#0F766E">DRUG BLOCKED</text>`
+          }
+
+          <!-- Bottom Verdict Card -->
+          <rect x="10" y="206" width="340" height="60" rx="8" fill="${cellSurvives ? '#EFF6FF' : '#F0FDFA'}" stroke="${cellSurvives ? '#BFDBFE' : '#99F6E4'}" stroke-width="1.6" />
+          <text x="180" y="233" text-anchor="middle" font-family="Newsreader, serif" font-size="16" font-weight="700" fill="${cellSurvives ? '#1D4ED8' : '#0F766E'}">${cellSurvives ? 'CELL SURVIVES' : 'SELECTIVELY ERADICATED'}</text>
+          <text x="180" y="252" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#52525B">${cellSurvives ? 'Essential traffic crosses ≥ 1 bridge safely' : '0 Bridges Remaining · Synthetic Lethal Kill'}</text>
+        </svg>`
+      : `<svg viewBox="0 0 760 220" style="width:100%;height:auto;display:block;" role="img" aria-label="Two-bridge synthetic lethality diagram">
+          <!-- Left & Right Cliffs -->
+          <rect x="16" y="34" width="144" height="156" rx="8" fill="#F3F1EB" stroke="#D4D4D8" stroke-width="1.5" />
+          <text x="88" y="96" text-anchor="middle" font-family="Newsreader, serif" font-size="16" font-weight="600" fill="#18181B">${cellType === 'healthy' ? 'Healthy Cell' : 'Cancer Cell'}</text>
+          <text x="88" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#52525B">Needs ≥ 1 Bridge</text>
+
+          <rect x="600" y="34" width="144" height="156" rx="8" fill="${cellSurvives ? '#EFF6FF' : '#F0FDFA'}" stroke="${cellSurvives ? '#BFDBFE' : '#99F6E4'}" stroke-width="1.5" />
+          <text x="672" y="96" text-anchor="middle" font-family="Newsreader, serif" font-size="16" font-weight="600" fill="${cellSurvives ? '#1D4ED8' : '#0F766E'}">${cellSurvives ? 'SURVIVES' : 'ERADICATED'}</text>
+          <text x="672" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#52525B">${cellSurvives ? 'Traffic crosses safely' : '0 Bridges · Lethal'}</text>
+
+          <!-- Bridge A (Top) -->
+          <g>
+            <text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${bridgeAIntact ? '#1D4ED8' : '#B91C1C'}">${p.bridgeA}</text>
+            ${
+              bridgeAIntact
+                ? `<rect x="160" y="48" width="440" height="24" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8" />
+                   <text x="380" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1D4ED8">INTACT — Carrying Essential Traffic →</text>`
+                : `<rect x="160" y="48" width="165" height="24" rx="4" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4 3" />
+                   <rect x="435" y="48" width="165" height="24" rx="4" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4 3" />
+                   <text x="380" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#B91C1C">COLLAPSED (MUTATED)</text>`
+            }
+          </g>
+
+          <!-- Bridge B (Bottom) -->
+          <g>
+            <text x="380" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${bridgeBIntact ? '#B45309' : '#0F766E'}">${p.bridgeB}</text>
+            ${
+              bridgeBIntact
+                ? `<rect x="160" y="142" width="440" height="24" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8" />
+                   <text x="380" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#92400E">${
+                     pair === 'mtap' && drugOn && cellType === 'healthy'
+                       ? 'SPARED (Low MTA in Healthy Marrow — Drug Inactive!)'
+                       : 'INTACT — Backup Pathway Active →'
+                   }</text>`
+                : `<rect x="160" y="142" width="150" height="24" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="4 3" />
+                   <rect x="450" y="142" width="150" height="24" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="4 3" />
+                   <text x="380" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0F766E">BLOCKED BY DRUG</text>`
+            }
+          </g>
+        </svg>`;
+
     container.innerHTML = `
       <div class="figure-plate">
         <div class="figure-head">
@@ -492,7 +598,7 @@ export function mountSyntheticLethalityWidget(container) {
           }</span>
         </div>
 
-        <div class="figure-controls">
+        <div class="figure-controls ctrl-strip-scroll">
           <div class="segmented">
             <button type="button" class="ctrl-btn ${pair === 'brca' ? 'active' : ''}" data-sl-pair="brca">BRCA1/2 + PARP</button>
             <button type="button" class="ctrl-btn ${pair === 'mtap' ? 'active' : ''}" data-sl-pair="mtap">MTAP + PRMT5 (MTA-Coop)</button>
@@ -507,46 +613,7 @@ export function mountSyntheticLethalityWidget(container) {
         </div>
 
         <div class="figure-body">
-          <svg viewBox="0 0 760 220" style="width:100%;height:auto;display:block;" role="img" aria-label="Two-bridge synthetic lethality diagram">
-            <!-- Left & Right Cliffs -->
-            <rect x="16" y="34" width="144" height="156" rx="8" fill="#F3F1EB" stroke="#D4D4D8" stroke-width="1.5" />
-            <text x="88" y="96" text-anchor="middle" font-family="Newsreader, serif" font-size="16" font-weight="600" fill="#18181B">${cellType === 'healthy' ? 'Healthy Cell' : 'Cancer Cell'}</text>
-            <text x="88" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#52525B">Needs ≥ 1 Bridge</text>
-
-            <rect x="600" y="34" width="144" height="156" rx="8" fill="${cellSurvives ? '#EFF6FF' : '#F0FDFA'}" stroke="${cellSurvives ? '#BFDBFE' : '#99F6E4'}" stroke-width="1.5" />
-            <text x="672" y="96" text-anchor="middle" font-family="Newsreader, serif" font-size="16" font-weight="600" fill="${cellSurvives ? '#1D4ED8' : '#0F766E'}">${cellSurvives ? 'SURVIVES' : 'ERADICATED'}</text>
-            <text x="672" y="118" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#52525B">${cellSurvives ? 'Traffic crosses safely' : '0 Bridges · Lethal'}</text>
-
-            <!-- Bridge A (Top) -->
-            <g>
-              <text x="380" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${bridgeAIntact ? '#1D4ED8' : '#B91C1C'}">${p.bridgeA}</text>
-              ${
-                bridgeAIntact
-                  ? `<rect x="160" y="48" width="440" height="24" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8" />
-                     <text x="380" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1D4ED8">INTACT — Carrying Essential Traffic →</text>`
-                  : `<rect x="160" y="48" width="165" height="24" rx="4" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4 3" />
-                     <rect x="435" y="48" width="165" height="24" rx="4" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4 3" />
-                     <text x="380" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#B91C1C">COLLAPSED (MUTATED)</text>`
-              }
-            </g>
-
-            <!-- Bridge B (Bottom) -->
-            <g>
-              <text x="380" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${bridgeBIntact ? '#B45309' : '#0F766E'}">${p.bridgeB}</text>
-              ${
-                bridgeBIntact
-                  ? `<rect x="160" y="142" width="440" height="24" rx="4" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8" />
-                     <text x="380" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#92400E">${
-                       pair === 'mtap' && drugOn && cellType === 'healthy'
-                         ? 'SPARED (Low MTA in Healthy Marrow — Drug Inactive!)'
-                         : 'INTACT — Backup Pathway Active →'
-                     }</text>`
-                  : `<rect x="160" y="142" width="150" height="24" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="4 3" />
-                     <rect x="450" y="142" width="150" height="24" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="4 3" />
-                     <text x="380" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0F766E">BLOCKED BY DRUG</text>`
-              }
-            </g>
-          </svg>
+          ${diagramSvg}
         </div>
 
         <div class="figure-caption">
@@ -573,6 +640,23 @@ export function mountSyntheticLethalityWidget(container) {
     });
   }
 
+  function handleResize() {
+    const w = container.getBoundingClientRect().width;
+    if (w < 20) return;
+    const nextNarrow = w < 480;
+    if (nextNarrow !== isNarrow) {
+      isNarrow = nextNarrow;
+      render();
+    }
+  }
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleResize) : null;
+  if (ro) ro.observe(container);
+
   render();
-  return { destroy() {} };
+  return {
+    resize: handleResize,
+    destroy() {
+      ro?.disconnect();
+    },
+  };
 }

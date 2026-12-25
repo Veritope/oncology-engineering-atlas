@@ -97,20 +97,92 @@ export function mountScaleExplorer(container) {
 
   const SIM_W = 780;
   const SIM_H = 270;
+  const stageEl = canvas.parentElement;
+  let mobileFit = false;
+  let panBar = null;
+  let fitBtn = null;
+
+  if (stageEl && stageEl.parentElement) {
+    panBar = document.createElement('div');
+    panBar.hidden = true;
+    panBar.style.cssText =
+      'display:none;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding:4px 8px;background:var(--paper);border:1px solid var(--hairline);border-radius:6px;font-family:var(--font-mono);font-size:0.66rem;color:var(--ink-muted);';
+    panBar.innerHTML =
+      '<span>↔ Swipe scale comparison</span><button type="button" class="ctrl-btn" style="padding:2px 8px;font-size:0.66rem;">Fit Screen</button>';
+    fitBtn = panBar.querySelector('button');
+    stageEl.parentElement.insertBefore(panBar, stageEl);
+  }
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas.parentElement.getBoundingClientRect();
-    const cssW = Math.max(320, Math.round(rect.width));
-    const cssH = Math.round(cssW * (SIM_H / SIM_W));
+    const rect = stageEl.getBoundingClientRect();
+    if (rect.width < 20) return;
+    const isPinned = Boolean(container.closest('.is-mobile-pinned'));
+    const availW = Math.max(240, Math.round(rect.width));
+    const isNarrow = availW < 540;
+
+    let cssW = availW;
+    let cssH = Math.round(cssW * (SIM_H / SIM_W));
+    if (isPinned) {
+      cssH = Math.min(185, Math.max(135, cssH));
+      stageEl.style.overflowX = 'hidden';
+      stageEl.style.touchAction = '';
+      canvas.style.width = '100%';
+      canvas.style.maxWidth = '100%';
+      if (panBar) {
+        panBar.hidden = true;
+        panBar.style.display = 'none';
+      }
+    } else if (isNarrow) {
+      if (panBar) {
+        panBar.hidden = false;
+        panBar.style.display = 'flex';
+      }
+      if (fitBtn) fitBtn.textContent = mobileFit ? 'Zoom 1.6×' : 'Fit Screen';
+      if (mobileFit) {
+        stageEl.style.overflowX = 'hidden';
+        stageEl.style.touchAction = '';
+        canvas.style.width = '100%';
+        canvas.style.maxWidth = '100%';
+      } else {
+        cssW = Math.min(SIM_W, Math.max(availW, 560));
+        cssH = Math.round(cssW * (SIM_H / SIM_W));
+        stageEl.style.overflowX = 'auto';
+        stageEl.style.webkitOverflowScrolling = 'touch';
+        stageEl.style.touchAction = 'pan-x pan-y';
+        canvas.style.maxWidth = 'none';
+        canvas.style.width = `${cssW}px`;
+      }
+    } else {
+      stageEl.style.overflowX = '';
+      stageEl.style.touchAction = '';
+      canvas.style.width = '100%';
+      canvas.style.maxWidth = '100%';
+      if (panBar) {
+        panBar.hidden = true;
+        panBar.style.display = 'none';
+      }
+    }
     canvas.style.height = `${cssH}px`;
-    canvas.width = cssW * dpr;
-    canvas.height = cssH * dpr;
-    ctx.setTransform((cssW * dpr) / SIM_W, 0, 0, (cssH * dpr) / SIM_H, 0, 0);
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    const scale = Math.min(canvas.width / SIM_W, canvas.height / SIM_H);
+    const ox = (canvas.width - SIM_W * scale) / 2;
+    const oy = (canvas.height - SIM_H * scale) / 2;
+    ctx.setTransform(scale, 0, 0, scale, ox, oy);
   }
+  fitBtn?.addEventListener('click', () => {
+    mobileFit = !mobileFit;
+    resize();
+  });
   resize();
   const ro = new ResizeObserver(resize);
-  ro.observe(canvas.parentElement);
+  ro.observe(stageEl);
+  ro.observe(container);
 
   function updateMeta() {
     const A = SCALE_OBJECTS.find((o) => o.id === leftId);
@@ -349,13 +421,13 @@ export function mountModalitiesStudio(container) {
         <span class="badge badge-rx" data-mod="badge">~1.5 nm · Tri-Complex</span>
       </div>
 
-      <div class="figure-controls" data-mod="tabs">
+      <div class="figure-controls ctrl-strip-scroll" data-mod="tabs">
         ${MODALITY_DEMOS.map(
           (m) => `<button type="button" class="ctrl-btn ${m.id === activeId ? 'active-rx' : ''}" data-mod-id="${m.id}">${m.label}</button>`
         ).join('')}
       </div>
 
-      <div class="figure-controls" data-mod="subbar" style="display:none;background:#FDFCFA;"></div>
+      <div class="figure-controls ctrl-strip-scroll" data-mod="subbar" style="display:none;background:#FDFCFA;"></div>
 
       <div class="figure-body">
         <div class="canvas-stage" style="border:1px solid var(--hairline);">
@@ -376,20 +448,92 @@ export function mountModalitiesStudio(container) {
 
   const SIM_W = 780;
   const SIM_H = 320;
+  const stageEl = canvas.parentElement;
+  let mobileFit = false;
+  let panBar = null;
+  let fitBtn = null;
+
+  if (stageEl && stageEl.parentElement) {
+    panBar = document.createElement('div');
+    panBar.hidden = true;
+    panBar.style.cssText =
+      'display:none;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding:4px 8px;background:var(--paper);border:1px solid var(--hairline);border-radius:6px;font-family:var(--font-mono);font-size:0.66rem;color:var(--ink-muted);';
+    panBar.innerHTML =
+      '<span>↔ Swipe modality studio</span><button type="button" class="ctrl-btn" style="padding:2px 8px;font-size:0.66rem;">Fit Screen</button>';
+    fitBtn = panBar.querySelector('button');
+    stageEl.parentElement.insertBefore(panBar, stageEl);
+  }
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas.parentElement.getBoundingClientRect();
-    const cssW = Math.max(320, Math.round(rect.width));
-    const cssH = Math.round(cssW * (SIM_H / SIM_W));
+    const rect = stageEl.getBoundingClientRect();
+    if (rect.width < 20) return;
+    const isPinned = Boolean(container.closest('.is-mobile-pinned'));
+    const availW = Math.max(240, Math.round(rect.width));
+    const isNarrow = availW < 540;
+
+    let cssW = availW;
+    let cssH = Math.round(cssW * (SIM_H / SIM_W));
+    if (isPinned) {
+      cssH = Math.min(195, Math.max(145, cssH));
+      stageEl.style.overflowX = 'hidden';
+      stageEl.style.touchAction = '';
+      canvas.style.width = '100%';
+      canvas.style.maxWidth = '100%';
+      if (panBar) {
+        panBar.hidden = true;
+        panBar.style.display = 'none';
+      }
+    } else if (isNarrow) {
+      if (panBar) {
+        panBar.hidden = false;
+        panBar.style.display = 'flex';
+      }
+      if (fitBtn) fitBtn.textContent = mobileFit ? 'Zoom 1.6×' : 'Fit Screen';
+      if (mobileFit) {
+        stageEl.style.overflowX = 'hidden';
+        stageEl.style.touchAction = '';
+        canvas.style.width = '100%';
+        canvas.style.maxWidth = '100%';
+      } else {
+        cssW = Math.min(SIM_W, Math.max(availW, 560));
+        cssH = Math.round(cssW * (SIM_H / SIM_W));
+        stageEl.style.overflowX = 'auto';
+        stageEl.style.webkitOverflowScrolling = 'touch';
+        stageEl.style.touchAction = 'pan-x pan-y';
+        canvas.style.maxWidth = 'none';
+        canvas.style.width = `${cssW}px`;
+      }
+    } else {
+      stageEl.style.overflowX = '';
+      stageEl.style.touchAction = '';
+      canvas.style.width = '100%';
+      canvas.style.maxWidth = '100%';
+      if (panBar) {
+        panBar.hidden = true;
+        panBar.style.display = 'none';
+      }
+    }
     canvas.style.height = `${cssH}px`;
-    canvas.width = cssW * dpr;
-    canvas.height = cssH * dpr;
-    ctx.setTransform((cssW * dpr) / SIM_W, 0, 0, (cssH * dpr) / SIM_H, 0, 0);
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    const scale = Math.min(canvas.width / SIM_W, canvas.height / SIM_H);
+    const ox = (canvas.width - SIM_W * scale) / 2;
+    const oy = (canvas.height - SIM_H * scale) / 2;
+    ctx.setTransform(scale, 0, 0, scale, ox, oy);
   }
+  fitBtn?.addEventListener('click', () => {
+    mobileFit = !mobileFit;
+    resize();
+  });
   resize();
   const ro = new ResizeObserver(resize);
-  ro.observe(canvas.parentElement);
+  ro.observe(stageEl);
+  ro.observe(container);
 
   function renderSubbar() {
     const meta = MODALITY_DEMOS.find((m) => m.id === activeId);
@@ -1078,7 +1222,7 @@ export function mountPkPhysicsWidget(container) {
           <span class="badge badge-${p.tone}">${p.badge}</span>
         </div>
 
-        <div class="figure-controls">
+        <div class="figure-controls ctrl-strip-scroll">
           <button type="button" class="ctrl-btn ${profile === 'daily_ok' ? 'active-rx' : ''}" data-pk="daily_ok">Clean Daily Corridor</button>
           <button type="button" class="ctrl-btn ${profile === 'daily_low' ? 'active-brake' : ''}" data-pk="daily_low">Low Trough (Cmin Miss)</button>
           <button type="button" class="ctrl-btn ${profile === 'intermittent' ? 'active-wt' : ''}" data-pk="intermittent">Intermittent Schedule</button>
@@ -1086,7 +1230,8 @@ export function mountPkPhysicsWidget(container) {
         </div>
 
         <div class="figure-body">
-          <svg viewBox="0 0 760 245" style="width:100%;height:auto;display:block;" role="img" aria-label="Pharmacokinetic concentration versus time corridor">
+          <div class="pathway-svg-wrap" style="border:none;padding:0;-webkit-overflow-scrolling:touch;">
+            <svg viewBox="0 0 760 245" style="width:100%;min-width:min(100%,460px);height:auto;display:block;" role="img" aria-label="Pharmacokinetic concentration versus time corridor">
             <!-- Corridor Bands -->
             <rect x="64" y="24" width="660" height="44" fill="#FEF2F2" />
             <rect x="64" y="68" width="660" height="72" fill="#F0FDFA" />
@@ -1115,7 +1260,8 @@ export function mountPkPhysicsWidget(container) {
                    <text x="155" y="196" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#B91C1C">Unmasked &lt;60 kDa drug flushes fast</text>`
                 : ''
             }
-          </svg>
+            </svg>
+          </div>
         </div>
 
         <div class="figure-caption">

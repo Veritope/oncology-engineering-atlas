@@ -3,7 +3,10 @@
 This repository deploys directly to GitHub Pages (`https://veritope.github.io/oncology-engineering-atlas/`) as pure static HTML / CSS / ES Modules + locally bundled verified RCSB PDB structures (`structures/*.pdb`). Zero build step required.
 
 ## Directory & Disjoint Ownership Map
-- `SCHEMA.md`, `README.md`, `index.html`, `css/textbook.css`, `js/app.js`, `js/viewer3d.js`, `js/animations/immune_tme.js`, `js/animations/visual_extras.js` — **`scrolly-ui-architect`** (v4 scrollytelling split layout, collapsible sidebar, 3-level reading depth engine, extra visual plates)
+- `SCHEMA.md`, `README.md`, `index.html`, `css/textbook.css`, `js/app.js`, `js/dig_deeper.js` — **`mobile-shell-and-dig`** (v6 mobile-first responsive shell, sticky `📌 Pin while reading` dock, thumb-zone mobile bottom bar, and site-wide Dig Deeper engine + Bottom Sheet / Right Drawer)
+- `js/data/dig_deeper_biology.js` — **`dig-deeper-bio`** (~120 hardcore biology, immunology, structural biology & pharmacology Dig Deeper entries)
+- `js/data/dig_deeper_drugs_trials.js` — **`dig-deeper-drugs`** (~120 hardcore mutations, drugs, clinical trials & modality Dig Deeper entries)
+- `js/viewer3d.js`, `js/animations/*.js` — **`mobile-anim-polish`** (mobile touch-scroll 3Dmol guard, compact narrow-viewport canvas/SVG ergonomics, and single-row swipeable control strips)
 - `js/data/levels_foundations.js` — **`narratives-foundations`** (`ELI5` & `High School` scrollytelling narratives for all 9 Foundations chapters)
 - `js/data/levels_drivers_1_to_12.js` — **`narratives-drivers-a`** (`ELI5` & `High School` scrollytelling narratives for Drivers 1–12)
 - `js/data/levels_drivers_13_to_25.js` — **`narratives-drivers-b`** (`ELI5` & `High School` scrollytelling narratives for Drivers 13–25)
@@ -18,7 +21,7 @@ This repository deploys directly to GitHub Pages (`https://veritope.github.io/on
 - `js/data/ch_translation_cmc.js` + `js/animations/translation_cmc.js` — **`translation-cmc-author`** (Ch. 7)
 - `js/data/ch_pharmacology_resistance.js` + `js/animations/pharmacology_resistance.js` — **`pharm-resistance-author`** (Ch. 8)
 - `js/data/all_drivers.js`, `js/animations/{cell_cycle,scale_modalities,driver_mechanisms,pathway_network,organ_map}.js` — **`foundations-and-ui`** (v1)
-- Read-only scientific & visual verification — **`ux-fact-auditor`** / **`fact-auditor`** / **`fact-auditor-2`** (Carbon)
+- Read-only scientific & visual verification — **`mobile-qa-verifier`** / **`rigor-auditor`** / **`ux-fact-auditor`** (Carbon)
 
 ## Part I · Foundations Curriculum (9 Chapters, 35 Total Atlas Routes)
 1. **Ch. 1 (`#foundations/cell-cycle`)** — Cell Cycle, Checkpoints & Cancer Genetics (`foundations.js`, `cell_cycle.js`)
@@ -129,6 +132,12 @@ Exports `FOUNDATION_CHAPTERS`, `TUMOR_TYPES`, `IMMUNE_ESCAPE_TRICKS`, `MODALITIE
 Export `export const DRIVERS_1_TO_8 = [ ... ];` (and `DRIVERS_9_TO_17`, `DRIVERS_18_TO_25`).
 Each driver object MUST include ALL fields:
 `id`, `rank`, `symbol`, `proteinName`, `familyAndPathwayContext`, `roleType`, `roleLabel`, `subcellularLocation`, `molecularWeightKda`, `oligomerState`, `physicalSizeNm`, `druggabilityRating`, `oneLineHook`, `overview`, `normalLifecycle` (`{ summary, steps: [{ title, actor, detail }] }`), `mutantLifecycle` (`{ hotspotMutations: [{ variant, class, freqNote, effect }], summary, steps: [{ title, actor, detail }] }`), `structuralChallenge` (`{ shapeAnalogy, pocketDetails, defaultStructureKey, additionalStructureKeys }`), `cancers` (`[{ organId, cancerName, prevalencePct, note }]`), `pathwaysThreeDegrees` (`{ firstDegree: [{ id, label, relation, direction, detail }], secondDegree: [{ id, label, parentIds, direction, detail }], thirdDegree: [{ id, label, parentIds, direction, therapeuticHook, detail }] }`), `immuneEscapeTricks` (`[{ trickId, strength, mechanism }]`), `biotechBattlefield` (`[{ modality, drugName, company, era, status, mechanism, clinicalOutcome, whySucceededOrFailed, sideEffects, refs }]`), `animationArchetype`, `keyReferences` (`[{ citation, id }]`).
+
+### `js/data/dig_deeper_biology.js` & `js/data/dig_deeper_drugs_trials.js` (Consumed by `js/dig_deeper.js`)
+Export `export const DIG_DEEPER_BIOLOGY = [ ... ];` and `export const DIG_DEEPER_DRUGS = [ ... ];`.
+Each entry carries:
+`{ id, term, aliases[], caseSensitive?, category, specs, plainSummary, hardcoreMechanism, clinicalEngineering, relatedRoutes: [{ hash, label }], refs[] }`.
+`js/dig_deeper.js` merges both arrays defensively via longest-match-first tokenization, links only unambiguous first appearances (`<= 10` per beat/section, skipping tags/links/headings/existing buttons), and powers the Bottom Sheet (`<= 960px`) / Right Drawer (`> 960px`) with recursive breadcrumb drilling and searchable Glossary mode.
 
 ## Zero-Hallucination, Terminology & Anti-Oversimplification Policy
 1. **ZERO fabricated PDB IDs, residue numbers, ligand codes, PMIDs, NCT numbers, or trial results.** Every PDB structure MUST be downloaded live from `files.rcsb.org` and inspected with Python to confirm chain IDs, ligand `resn`, resolution, and residue numbers exist in the file. Every clinical trial / drug status / side effect MUST be verified against live EuropePMC / PubMed / ClinicalTrials.gov v2 / FDA or `Veritope/veritope/company/wiki/oncology-drug-engineering-playbook.md`.

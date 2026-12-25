@@ -30,19 +30,104 @@ const PALETTE = {
 };
 
 function bindCanvas(canvas, ctx, simW, simH) {
+  const parent = canvas.parentElement;
+  let mobileFit = false;
+  let panBar = null;
+  let fitBtn = null;
+
+  if (parent && parent.parentElement) {
+    panBar = document.createElement('div');
+    panBar.hidden = true;
+    panBar.style.cssText =
+      'display:none;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding:4px 8px;background:var(--paper);border:1px solid var(--hairline);border-radius:6px;font-family:var(--font-mono);font-size:0.66rem;color:var(--ink-muted);';
+    panBar.innerHTML =
+      '<span>↔ Swipe diagram left/right</span><button type="button" class="ctrl-btn" style="padding:2px 8px;font-size:0.66rem;">Fit Screen</button>';
+    fitBtn = panBar.querySelector('button');
+    parent.parentElement.insertBefore(panBar, parent);
+  }
+
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas.parentElement.getBoundingClientRect();
-    const cssW = Math.max(300, Math.round(rect.width));
-    const cssH = Math.round(cssW * (simH / simW));
+    const rect = parent ? parent.getBoundingClientRect() : { width: simW };
+    if (parent && rect.width < 20) return;
+    const isPinned = Boolean(parent && parent.closest('.is-mobile-pinned'));
+    const availW = Math.max(240, Math.round(rect.width || simW));
+    const isNarrow = availW < 540;
+
+    let cssW = availW;
+    let cssH = Math.round(cssW * (simH / simW));
+    if (isPinned) {
+      cssH = Math.min(200, Math.max(145, cssH));
+      if (parent) {
+        parent.style.overflowX = 'hidden';
+        parent.style.touchAction = '';
+      }
+      canvas.style.width = '100%';
+      canvas.style.maxWidth = '100%';
+      if (panBar) {
+        panBar.hidden = true;
+        panBar.style.display = 'none';
+      }
+    } else if (isNarrow) {
+      if (panBar) {
+        panBar.hidden = false;
+        panBar.style.display = 'flex';
+      }
+      if (fitBtn) fitBtn.textContent = mobileFit ? 'Zoom 1.6×' : 'Fit Screen';
+      if (mobileFit) {
+        if (parent) {
+          parent.style.overflowX = 'hidden';
+          parent.style.touchAction = '';
+        }
+        canvas.style.width = '100%';
+        canvas.style.maxWidth = '100%';
+      } else {
+        cssW = Math.min(simW, Math.max(availW, 560));
+        cssH = Math.round(cssW * (simH / simW));
+        if (parent) {
+          parent.style.overflowX = 'auto';
+          parent.style.webkitOverflowScrolling = 'touch';
+          parent.style.touchAction = 'pan-x pan-y';
+        }
+        canvas.style.maxWidth = 'none';
+        canvas.style.width = `${cssW}px`;
+      }
+    } else {
+      if (parent) {
+        parent.style.overflowX = '';
+        parent.style.touchAction = '';
+      }
+      canvas.style.width = '100%';
+      canvas.style.maxWidth = '100%';
+      if (panBar) {
+        panBar.hidden = true;
+        panBar.style.display = 'none';
+      }
+    }
+
     canvas.style.height = `${cssH}px`;
-    canvas.width = cssW * dpr;
-    canvas.height = cssH * dpr;
-    ctx.setTransform((cssW * dpr) / simW, 0, 0, (cssH * dpr) / simH, 0, 0);
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    const scale = Math.min(canvas.width / simW, canvas.height / simH);
+    const ox = (canvas.width - simW * scale) / 2;
+    const oy = (canvas.height - simH * scale) / 2;
+    ctx.setTransform(scale, 0, 0, scale, ox, oy);
   }
+
+  fitBtn?.addEventListener('click', () => {
+    mobileFit = !mobileFit;
+    resize();
+  });
+
   resize();
   const ro = new ResizeObserver(resize);
-  ro.observe(canvas.parentElement);
+  if (parent) ro.observe(parent);
+  const plate = parent?.closest('.figure-plate') || parent?.parentElement;
+  if (plate && plate !== parent) ro.observe(plate);
   return ro;
 }
 
@@ -158,14 +243,14 @@ export function mountCarTWorkbench(container) {
       </div>
 
       <div class="tme-control-groups">
-        <div class="tme-group-row">
+        <div class="tme-group-row ctrl-strip-scroll">
           <span class="tme-group-label">Architecture</span>
           ${CART_MODES.map(
             (m) =>
               `<button type="button" class="ctrl-btn ${m.id === mode ? 'active' : ''}" data-cart-mode="${m.id}">${m.label}</button>`
           ).join('')}
         </div>
-        <div class="tme-group-row" data-cart="subbar"></div>
+        <div class="tme-group-row ctrl-strip-scroll" data-cart="subbar"></div>
       </div>
 
       <div class="figure-body">
@@ -1074,14 +1159,14 @@ export function mountTceEngineeringLab(container) {
       </div>
 
       <div class="tme-control-groups">
-        <div class="tme-group-row">
+        <div class="tme-group-row ctrl-strip-scroll">
           <span class="tme-group-label">TCE Platform</span>
           ${TCE_MODES.map(
             (m) =>
               `<button type="button" class="ctrl-btn ${m.id === mode ? 'active' : ''}" data-tce-mode="${m.id}">${m.label}</button>`
           ).join('')}
         </div>
-        <div class="tme-group-row" data-tce="subbar" style="display:none;"></div>
+        <div class="tme-group-row ctrl-strip-scroll" data-tce="subbar" style="display:none;"></div>
       </div>
 
       <div class="figure-body">
@@ -1615,14 +1700,14 @@ export function mountFrontierModalitiesStudio(container) {
       </div>
 
       <div class="tme-control-groups">
-        <div class="tme-group-row">
+        <div class="tme-group-row ctrl-strip-scroll">
           <span class="tme-group-label">Modality Tab</span>
           ${STUDIO_TABS.map(
             (s) =>
               `<button type="button" class="ctrl-btn ${s.id === tab ? 'active' : ''}" data-fs-tab="${s.id}">${s.short}</button>`
           ).join('')}
         </div>
-        <div class="tme-group-row" data-fs="subbar"></div>
+        <div class="tme-group-row ctrl-strip-scroll" data-fs="subbar"></div>
       </div>
 
       <div class="figure-body">

@@ -128,6 +128,9 @@ export function mountPathwayNetwork(container, driver) {
   let selectedId = d3[0]?.id ?? d2[0]?.id ?? d1[0]?.id ?? '__root__';
   let dominoStep = null; // null (inspect single chain) | 0 | 1 | 2 | 3
   let dominoPlaying = false;
+  let mobileView = 'cards'; // 'cards' | 'svg' (used only when isNarrow)
+  let isNarrow = (container.getBoundingClientRect().width || window.innerWidth || 800) < 500;
+  let isPinned = Boolean(container.closest('.is-mobile-pinned'));
   let rafId = null;
   let stepClock = 0;
   let pulsePhase = 0;
@@ -260,9 +263,53 @@ export function mountPathwayNetwork(container, driver) {
     },
   ];
 
+  function buildMobileCardsHtml(activeNodes) {
+    const tierMeta = [
+      { col: 0, title: '0 · DRIVER HUB', accent: '#B91C1C', list: cols[0] },
+      { col: 1, title: '1ST DEGREE · DIRECT PARTNERS', accent: '#1D4ED8', list: cols[1] },
+      { col: 2, title: '2ND DEGREE · SIGNALING CASCADE', accent: '#B45309', list: cols[2] },
+      { col: 3, title: '3RD DEGREE · THERAPEUTIC HOOKS', accent: '#0F766E', list: cols[3] },
+    ];
+    return `
+      <div class="pathway-mobile-cards" style="display:flex;flex-direction:column;gap:6px;">
+        ${tierMeta
+          .map((tier, idx) => {
+            const isFront = dominoStep !== null && tier.col === dominoStep;
+            const isReached = dominoStep === null || tier.col <= dominoStep;
+            return `
+              <div style="border:1px solid ${isFront ? tier.accent : 'var(--hairline)'};border-left:3px solid ${tier.accent};border-radius:8px;padding:${isPinned ? '6px 8px' : '8px 10px'};background:${isFront ? '#F0FDFA' : '#FFFFFF'};opacity:${isReached ? '1' : '0.45'};transition:opacity 160ms ease,border-color 160ms ease;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
+                  <span class="mono" style="font-size:0.65rem;font-weight:700;letter-spacing:0.04em;color:${isFront ? '#0F766E' : 'var(--ink-muted)'};">${tier.title}</span>
+                  ${isFront ? `<span class="mono" style="font-size:0.62rem;font-weight:700;color:#0F766E;background:#CCFBF1;padding:1px 6px;border-radius:999px;">ACTIVE WAVE</span>` : ''}
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  ${tier.list
+                    .map((n) => {
+                      const on = activeNodes.has(n.id);
+                      const isSel = dominoStep === null && n.id === selectedId;
+                      const isHook = n.col === 3 && n.therapeuticHook;
+                      const borderCol = isSel || isFront ? (isHook ? '#0F766E' : '#1D4ED8') : on ? directionColor(n.direction) : '#E4E4E7';
+                      const bgCol = isSel || isFront ? (isHook ? '#F0FDFA' : '#EFF6FF') : on ? '#FFFFFF' : '#FAF9F6';
+                      return `<button type="button" data-pw-node="${n.id}" style="appearance:none;text-align:left;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:7px;border:${isSel || isFront ? '2px' : '1px'} solid ${borderCol};background:${bgCol};color:${on ? '#18181B' : '#71717A'};font-family:${n.col === 0 ? 'var(--font-mono)' : 'var(--font-sans)'};font-size:0.76rem;font-weight:${isSel || isFront || n.col === 0 ? '700' : '500'};line-height:1.25;max-width:100%;touch-action:manipulation;">
+                        ${isHook ? '<span style="width:7px;height:7px;border-radius:50%;background:#0F766E;flex:0 0 7px;"></span>' : ''}
+                        <span>${formatInline(n.label)}</span>
+                      </button>`;
+                    })
+                    .join('')}
+                </div>
+              </div>
+              ${idx < tierMeta.length - 1 ? `<div style="text-align:center;line-height:1;font-size:0.78rem;color:${dominoStep !== null && idx < dominoStep ? '#0F766E' : '#A1A1AA'};user-select:none;">↓</div>` : ''}
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+  }
+
   function render() {
     const { activeNodes, activeEdges } = getActiveState();
     const sel = nodeMap.get(selectedId) || rootNode;
+    const showMobileCards = isNarrow && mobileView === 'cards';
 
     const colHeaders = [
       { x: colX[0], text: '0 · DRIVER HUB', col: 0 },
@@ -365,11 +412,34 @@ export function mountPathwayNetwork(container, driver) {
         ? '2nd Degree · Signaling & Checkpoints'
         : '3rd Degree · Metabolic / TME / Therapeutic Localization';
 
-    const familyCtx = driver?.familyAndPathwayContext
-      ? `<div class="pathway-context-note"><strong>Whole-Cell Context:</strong> ${formatInline(driver.familyAndPathwayContext)}</div>`
-      : '';
+    const familyCtx =
+      driver?.familyAndPathwayContext && !isPinned
+        ? `<div class="pathway-context-note"><strong>Whole-Cell Context:</strong> ${formatInline(driver.familyAndPathwayContext)}</div>`
+        : '';
 
     const dominoInfo = dominoStep !== null ? DOMINO_CAPTIONS[dominoStep] : null;
+
+    const graphMarkup = showMobileCards
+      ? buildMobileCardsHtml(activeNodes)
+      : `
+          ${isNarrow ? `<div class="mono" style="font-size:0.65rem;color:var(--ink-muted);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;"><span>↔ Swipe graph left/right · Tap any node</span></div>` : ''}
+          <div class="pathway-svg-wrap" style="-webkit-overflow-scrolling:touch;">
+            <svg viewBox="0 0 ${SVG_W} ${SVG_H}" style="width:100%;${isNarrow ? 'min-width:720px;' : ''}height:auto;display:block;" role="img" aria-label="Three degrees of separation pathway graph for ${driver?.symbol ?? ''}">
+              <defs>
+                <marker id="arrow-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#18181B" />
+                </marker>
+                <marker id="arrow-off" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D4D4D8" />
+                </marker>
+              </defs>
+              ${colHeaders}
+              ${edgeSvg}
+              <g data-pw-pulses>${pulseSvg}</g>
+              ${nodeSvg}
+            </svg>
+          </div>
+        `;
 
     container.innerHTML = `
       <div class="figure-plate">
@@ -378,13 +448,23 @@ export function mountPathwayNetwork(container, driver) {
             <div class="figure-label">3-DEGREES-OF-SEPARATION NETWORK EXPLORER</div>
             <div class="figure-title">Causal Cascade &amp; Downstream Therapeutic Hooks — ${driver?.symbol ?? ''}</div>
           </div>
-          <button type="button" class="ctrl-btn ${dominoPlaying ? 'active-rx' : ''}" data-pw-play>
-            ${dominoPlaying ? '⏸ Pause Domino' : '▶ Play Domino Effect'}
-          </button>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            ${
+              isNarrow
+                ? `<div class="segmented" role="group" aria-label="Mobile pathway view mode">
+                     <button type="button" class="ctrl-btn ${mobileView === 'cards' ? 'active' : ''}" data-pw-view="cards">Domino Cards</button>
+                     <button type="button" class="ctrl-btn ${mobileView === 'svg' ? 'active' : ''}" data-pw-view="svg">Full SVG</button>
+                   </div>`
+                : ''
+            }
+            <button type="button" class="ctrl-btn ${dominoPlaying ? 'active-rx' : ''}" data-pw-play>
+              ${dominoPlaying ? '⏸ Pause Domino' : '▶ Play Domino Effect'}
+            </button>
+          </div>
         </div>
 
-        <div class="figure-controls pathway-domino-bar" role="group" aria-label="Time-unfolded cascade steps">
-          <span class="mono" style="font-size:0.68rem;text-transform:uppercase;color:var(--ink-muted);margin-right:2px;">Unfold Over Time:</span>
+        <div class="figure-controls pathway-domino-bar ctrl-strip-scroll" role="group" aria-label="Time-unfolded cascade steps">
+          <span class="mono" style="font-size:0.68rem;text-transform:uppercase;color:var(--ink-muted);margin-right:2px;white-space:nowrap;">Unfold:</span>
           <button type="button" class="ctrl-btn ${dominoStep === null ? 'active' : ''}" data-pw-step="inspect">Inspect Node</button>
           <button type="button" class="ctrl-btn ${dominoStep === 0 ? 'active-mut' : ''}" data-pw-step="0">0 · Driver</button>
           <button type="button" class="ctrl-btn ${dominoStep === 1 ? 'active-wt' : ''}" data-pw-step="1">1 · Direct</button>
@@ -395,22 +475,7 @@ export function mountPathwayNetwork(container, driver) {
         <div class="figure-body">
           ${familyCtx}
           <div class="pathway-grid">
-            <div class="pathway-svg-wrap">
-              <svg viewBox="0 0 ${SVG_W} ${SVG_H}" style="width:100%;height:auto;display:block;" role="img" aria-label="Three degrees of separation pathway graph for ${driver?.symbol ?? ''}">
-                <defs>
-                  <marker id="arrow-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#18181B" />
-                  </marker>
-                  <marker id="arrow-off" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D4D4D8" />
-                  </marker>
-                </defs>
-                ${colHeaders}
-                ${edgeSvg}
-                <g data-pw-pulses>${pulseSvg}</g>
-                ${nodeSvg}
-              </svg>
-            </div>
+            ${graphMarkup}
 
             <div class="pathway-inspector">
               ${
@@ -421,7 +486,7 @@ export function mountPathwayNetwork(container, driver) {
                      </div>
                      <p style="margin:0;color:var(--ink-secondary);line-height:1.55;">${formatInline(dominoInfo.text)}</p>`
                   : `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
-                       <strong style="font-size:0.98rem;color:var(--ink);">${sel.label}</strong>
+                       <strong style="font-size:0.98rem;color:var(--ink);">${formatInline(sel.label)}</strong>
                        <span class="badge">${degLabel}${sel.direction ? ` · ${sel.direction}` : ''}</span>
                      </div>
                      <p style="margin:0;color:var(--ink-secondary);line-height:1.55;">${formatInline(sel.detail || 'Select a node to inspect its mechanistic role in the cascade.')}</p>`
@@ -438,7 +503,7 @@ export function mountPathwayNetwork(container, driver) {
         </div>
 
         <div class="figure-caption">
-          <strong>Why 3 degrees matter inside a whole cell:</strong> No driver acts in isolation—each sits among ~10,000 active proteins and parallel signaling circuits. Click <em>Play Domino Effect</em> to unfold the cascade step-by-step over time, or click any node to trace its druggable 3rd-degree hooks (marked with teal dots).
+          <strong>Why 3 degrees matter inside a whole cell:</strong> No driver acts in isolation—each sits among ~10,000 active proteins and parallel signaling circuits. Tap <em>Play Domino Effect</em> to unfold the cascade step-by-step over time, or tap any node to trace its druggable 3rd-degree hooks (marked with teal dots).
         </div>
       </div>
     `;
@@ -452,6 +517,13 @@ export function mountPathwayNetwork(container, driver) {
         dominoStep = 0;
       }
       render();
+    });
+
+    container.querySelectorAll('[data-pw-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mobileView = btn.dataset.pwView;
+        render();
+      });
     });
 
     container.querySelectorAll('[data-pw-step]').forEach((btn) => {
@@ -474,10 +546,27 @@ export function mountPathwayNetwork(container, driver) {
     });
   }
 
+  function handleResize() {
+    const w = container.getBoundingClientRect().width;
+    if (w < 20) return;
+    const nextNarrow = w < 500;
+    const nextPinned = Boolean(container.closest('.is-mobile-pinned'));
+    if (nextNarrow !== isNarrow || nextPinned !== isPinned) {
+      isNarrow = nextNarrow;
+      isPinned = nextPinned;
+      render();
+    }
+  }
+
+  const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleResize) : null;
+  if (ro) ro.observe(container);
+
   render();
   startLoop();
   return {
+    resize: handleResize,
     destroy() {
+      ro?.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
       rafId = null;
     },

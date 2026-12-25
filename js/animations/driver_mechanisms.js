@@ -196,7 +196,7 @@ export function mountDriverMechanism(container, driver) {
         <button type="button" class="ctrl-btn" data-dm="play">⏸ Pause</button>
       </div>
 
-      <div class="figure-controls">
+      <div class="figure-controls ctrl-strip-scroll">
         <div class="segmented" role="group" aria-label="Lifecycle biological state">
           <button type="button" class="ctrl-btn active-wt" data-dm-mode="wt">Wild-Type (Healthy)</button>
           <button type="button" class="ctrl-btn" data-dm-mode="mut">Mutant (Cancer)</button>
@@ -208,6 +208,11 @@ export function mountDriverMechanism(container, driver) {
         <div class="canvas-stage" style="border:1px solid var(--hairline);">
           <canvas data-dm="canvas" width="780" height="338" aria-label="Animated molecular mechanism for ${driver?.symbol ?? ''}"></canvas>
         </div>
+        <div
+          data-dm="mobile-ctx"
+          hidden
+          style="margin-top:8px;padding:7px 10px;background:#FAF9F6;border:1px solid var(--hairline);border-radius:6px;font-family:var(--font-mono);font-size:0.68rem;line-height:1.45;color:var(--ink-secondary);word-break:break-word;"
+        ></div>
         <div class="step-timeline" data-dm="steps"></div>
       </div>
 
@@ -220,23 +225,67 @@ export function mountDriverMechanism(container, driver) {
   const stepsEl = container.querySelector('[data-dm="steps"]');
   const summaryEl = container.querySelector('[data-dm="summary"]');
   const playBtn = container.querySelector('[data-dm="play"]');
+  const mobileCtxEl = container.querySelector('[data-dm="mobile-ctx"]');
 
   const SIM_W = 780;
   const SIM_H = 338;
+  const NARROW_SIM_H = 294;
+  let isNarrow = false;
+  let isPinned = false;
+  let activeSimH = SIM_H;
+
+  function renderMobileContextStrip() {
+    if (!mobileCtxEl) return;
+    if (!isNarrow || isPinned) {
+      mobileCtxEl.hidden = true;
+      return;
+    }
+    const pCtx = PARALLEL_CONTEXT_BY_DRIVER_ID[driver?.id] || {
+      active: `${driver?.symbol || 'DRIVER'} CIRCUIT`,
+      parallel: 'MAPK · PI3K/AKT · WNT · HIPPO · CHECKPOINTS',
+    };
+    const dotCol = mode === 'wt' ? '#1D4ED8' : mode === 'mut' ? '#B91C1C' : '#0F766E';
+    mobileCtxEl.hidden = false;
+    mobileCtxEl.innerHTML = `<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${dotCol};margin-right:6px;vertical-align:middle;"></span><strong style="color:var(--ink);">ACTIVE:</strong> ${formatInline(pCtx.active)}<br/><span style="color:var(--ink-muted);">PARALLEL (~10k proteins): ${formatInline(pCtx.parallel)}</span>`;
+  }
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.parentElement.getBoundingClientRect();
-    const cssW = Math.max(320, Math.round(rect.width));
-    const cssH = Math.round(cssW * (SIM_H / SIM_W));
+    if (rect.width < 20) return;
+    isPinned = Boolean(container.closest('.is-mobile-pinned'));
+    const availW = Math.max(240, Math.round(rect.width));
+    isNarrow = availW < 480;
+    activeSimH = isNarrow || isPinned ? NARROW_SIM_H : SIM_H;
+
+    let cssW = availW;
+    let cssH = Math.round(cssW * (activeSimH / SIM_W));
+    if (isPinned) {
+      cssH = Math.min(185, Math.max(145, cssH));
+    } else if (isNarrow) {
+      cssH = Math.max(185, cssH);
+    }
+
+    canvas.style.width = '100%';
     canvas.style.height = `${cssH}px`;
-    canvas.width = cssW * dpr;
-    canvas.height = cssH * dpr;
-    ctx.setTransform((cssW * dpr) / SIM_W, 0, 0, (cssH * dpr) / SIM_H, 0, 0);
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+
+    // Uniform centered scale so circles never distort into ovals
+    const scale = Math.min(canvas.width / SIM_W, canvas.height / activeSimH);
+    const ox = (canvas.width - SIM_W * scale) / 2;
+    const oy = (canvas.height - activeSimH * scale) / 2;
+    ctx.setTransform(scale, 0, 0, scale, ox, oy);
+    renderMobileContextStrip();
   }
   resize();
   const ro = new ResizeObserver(resize);
   ro.observe(canvas.parentElement);
+  ro.observe(container);
 
   function formatInline(str) {
     return String(str ?? '')
@@ -291,6 +340,7 @@ export function mountDriverMechanism(container, driver) {
         }
       });
       renderStepsUI();
+      renderMobileContextStrip();
     });
   });
 
@@ -300,6 +350,7 @@ export function mountDriverMechanism(container, driver) {
   });
 
   renderStepsUI();
+  renderMobileContextStrip();
 
   // Drawing Helpers
   function pill(x, y, w, h, fill, stroke, label, textCol = '#18181B', fontSize = 11) {
@@ -314,7 +365,7 @@ export function mountDriverMechanism(container, driver) {
       ctx.fillStyle = textCol;
       ctx.font = `700 ${fontSize}px "JetBrains Mono", monospace`;
       ctx.textAlign = 'center';
-      ctx.fillText(label, x, y + fontSize * 0.35);
+      ctx.fillText(label, x, y + fontSize * 0.35, w - 12);
     }
   }
 
@@ -741,13 +792,14 @@ export function mountDriverMechanism(container, driver) {
   }
 
   function drawParallelContextStrip() {
+    if (isNarrow || isPinned) return;
     const pCtx = PARALLEL_CONTEXT_BY_DRIVER_ID[driver?.id] || {
       active: `${driver?.symbol || 'DRIVER'} CIRCUIT`,
       parallel: 'MAPK · PI3K/AKT · WNT · HIPPO · CHECKPOINTS',
     };
     ctx.save();
     ctx.beginPath();
-    ctx.roundRect(14, 298, SIM_W - 28, 30, 6);
+    ctx.roundRect(14, 294, SIM_W - 28, 36, 6);
     ctx.fillStyle = '#FAF9F6';
     ctx.strokeStyle = '#E4E4E7';
     ctx.lineWidth = 1.2;
@@ -756,20 +808,35 @@ export function mountDriverMechanism(container, driver) {
 
     // Small glowing active-circuit dot
     ctx.beginPath();
-    ctx.arc(28, 313, 3.8, 0, Math.PI * 2);
+    ctx.arc(28, 312, 3.8, 0, Math.PI * 2);
     ctx.fillStyle = mode === 'wt' ? '#1D4ED8' : mode === 'mut' ? '#B91C1C' : '#0F766E';
     ctx.fill();
 
     ctx.textAlign = 'left';
+    const maxLineW = SIM_W - 56;
     ctx.font = '700 8.2px "JetBrains Mono", monospace';
-    ctx.fillStyle = '#18181B';
     const prefix = `ACTIVE: ${pCtx.active}`;
-    ctx.fillText(prefix, 38, 316);
-
     const prefixW = ctx.measureText(prefix).width;
     ctx.font = '500 8px "JetBrains Mono", monospace';
-    ctx.fillStyle = '#52525B';
-    ctx.fillText(`  ·  PARALLEL RUNNING: ${pCtx.parallel} (~10,000 PROTEINS)`, 38 + prefixW, 316);
+    const suffix = `  ·  PARALLEL: ${pCtx.parallel} (~10k PROTEINS)`;
+    const suffixW = ctx.measureText(suffix).width;
+
+    if (prefixW + suffixW <= maxLineW) {
+      ctx.font = '700 8.2px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#18181B';
+      ctx.fillText(prefix, 38, 315);
+      ctx.font = '500 8px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#52525B';
+      ctx.fillText(suffix, 38 + prefixW, 315);
+    } else {
+      // Clean two-line wrap so zero characters ever clip
+      ctx.font = '700 8.2px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#18181B';
+      ctx.fillText(prefix, 38, 308, maxLineW);
+      ctx.font = '500 7.8px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#52525B';
+      ctx.fillText(`PARALLEL RUNNING: ${pCtx.parallel} (~10,000 PROTEINS)`, 38, 322, maxLineW);
+    }
     ctx.restore();
   }
 
@@ -788,9 +855,11 @@ export function mountDriverMechanism(container, driver) {
     }
 
     const p = (Math.sin(t * 1.6 - Math.PI / 2) + 1) / 2;
-    ctx.clearRect(0, 0, SIM_W, SIM_H);
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(0, 0, SIM_W, SIM_H);
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
     drawHeaderBand();
     renderArchetype(p);
     drawParallelContextStrip();
@@ -801,6 +870,7 @@ export function mountDriverMechanism(container, driver) {
   rafId = requestAnimationFrame(tick);
 
   return {
+    resize,
     destroy() {
       if (rafId) cancelAnimationFrame(rafId);
       ro.disconnect();

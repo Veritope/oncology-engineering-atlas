@@ -43,21 +43,105 @@ function escapeHtml(str) {
 
 function setupHiDpiCanvas(canvas, simW, simH, onResize) {
   const ctx = canvas.getContext('2d');
+  const parent = canvas.parentElement;
+  let mobileFit = false;
+  let panBar = null;
+  let fitBtn = null;
+
+  if (parent && parent.parentElement) {
+    panBar = document.createElement('div');
+    panBar.hidden = true;
+    panBar.style.cssText =
+      'display:none;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding:4px 8px;background:var(--paper);border:1px solid var(--hairline);border-radius:6px;font-family:var(--font-mono);font-size:0.66rem;color:var(--ink-muted);';
+    panBar.innerHTML =
+      '<span>↔ Swipe diagram left/right</span><button type="button" class="ctrl-btn" style="padding:2px 8px;font-size:0.66rem;">Fit Screen</button>';
+    fitBtn = panBar.querySelector('button');
+    parent.parentElement.insertBefore(panBar, parent);
+  }
+
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const parent = canvas.parentElement;
     const rect = parent ? parent.getBoundingClientRect() : { width: simW };
-    const cssW = Math.max(300, Math.round(rect.width || simW));
-    const cssH = Math.round(cssW * (simH / simW));
+    if (parent && rect.width < 20) return;
+    const isPinned = Boolean(parent && parent.closest('.is-mobile-pinned'));
+    const availW = Math.max(240, Math.round(rect.width || simW));
+    const isNarrow = availW < 540;
+
+    let cssW = availW;
+    let cssH = Math.round(cssW * (simH / simW));
+    if (isPinned) {
+      cssH = Math.min(200, Math.max(145, cssH));
+      if (parent) {
+        parent.style.overflowX = 'hidden';
+        parent.style.touchAction = '';
+      }
+      canvas.style.width = '100%';
+      canvas.style.maxWidth = '100%';
+      if (panBar) {
+        panBar.hidden = true;
+        panBar.style.display = 'none';
+      }
+    } else if (isNarrow) {
+      if (panBar) {
+        panBar.hidden = false;
+        panBar.style.display = 'flex';
+      }
+      if (fitBtn) fitBtn.textContent = mobileFit ? 'Zoom 1.6×' : 'Fit Screen';
+      if (mobileFit) {
+        if (parent) {
+          parent.style.overflowX = 'hidden';
+          parent.style.touchAction = '';
+        }
+        canvas.style.width = '100%';
+        canvas.style.maxWidth = '100%';
+      } else {
+        cssW = Math.min(simW, Math.max(availW, 560));
+        cssH = Math.round(cssW * (simH / simW));
+        if (parent) {
+          parent.style.overflowX = 'auto';
+          parent.style.webkitOverflowScrolling = 'touch';
+          parent.style.touchAction = 'pan-x pan-y';
+        }
+        canvas.style.maxWidth = 'none';
+        canvas.style.width = `${cssW}px`;
+      }
+    } else {
+      if (parent) {
+        parent.style.overflowX = '';
+        parent.style.touchAction = '';
+      }
+      canvas.style.width = '100%';
+      canvas.style.maxWidth = '100%';
+      if (panBar) {
+        panBar.hidden = true;
+        panBar.style.display = 'none';
+      }
+    }
+
     canvas.style.height = `${cssH}px`;
-    canvas.width = Math.round(cssW * dpr);
-    canvas.height = Math.round(cssH * dpr);
-    ctx.setTransform((cssW * dpr) / simW, 0, 0, (cssH * dpr) / simH, 0, 0);
+    const targetW = Math.round(cssW * dpr);
+    const targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    const scale = Math.min(canvas.width / simW, canvas.height / simH);
+    const ox = (canvas.width - simW * scale) / 2;
+    const oy = (canvas.height - simH * scale) / 2;
+    ctx.setTransform(scale, 0, 0, scale, ox, oy);
     if (typeof onResize === 'function') onResize();
   }
+
+  fitBtn?.addEventListener('click', () => {
+    mobileFit = !mobileFit;
+    resize();
+  });
+
   resize();
   const ro = new ResizeObserver(resize);
-  if (canvas.parentElement) ro.observe(canvas.parentElement);
+  if (parent) ro.observe(parent);
+  const plate = parent?.closest('.figure-plate') || parent?.parentElement;
+  if (plate && plate !== parent) ro.observe(plate);
   return { ctx, ro, resize };
 }
 
@@ -630,7 +714,7 @@ export function mountTranslationalGauntletLab(container) {
       </div>
 
       <div class="tme-control-groups">
-        <div class="tme-group-row" role="group" aria-label="Select test modality">
+        <div class="tme-group-row ctrl-strip-scroll" role="group" aria-label="Select test modality">
           <span class="tme-group-label">Test Modality</span>
           ${Object.values(GAUNTLET_MODALITIES)
             .map(
@@ -639,7 +723,7 @@ export function mountTranslationalGauntletLab(container) {
             )
             .join('')}
         </div>
-        <div class="tme-group-row" role="group" aria-label="Select preclinical stage">
+        <div class="tme-group-row ctrl-strip-scroll" role="group" aria-label="Select preclinical stage">
           <span class="tme-group-label">Gauntlet Stage</span>
           ${GAUNTLET_STAGES.map(
             (s, idx) =>
@@ -1564,14 +1648,14 @@ export function mountCmcManufacturingLab(container) {
       </div>
 
       <div class="tme-control-groups">
-        <div class="tme-group-row" role="tablist" aria-label="Select manufacturing modality">
+        <div class="tme-group-row ctrl-strip-scroll" role="tablist" aria-label="Select manufacturing modality">
           <span class="tme-group-label">Factory Mode</span>
           ${CMC_TABS.map(
             (t) =>
               `<button type="button" role="tab" class="ctrl-btn ${t.id === activeTab ? 'active-rx' : ''}" data-cmc-tab="${t.id}">${t.num}. ${escapeHtml(t.short)}</button>`
           ).join('')}
         </div>
-        <div class="tme-group-row" data-cmc="subcontrols"></div>
+        <div class="tme-group-row ctrl-strip-scroll" data-cmc="subcontrols"></div>
       </div>
 
       <div class="figure-body">
