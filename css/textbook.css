@@ -2522,8 +2522,20 @@ table.editorial-table tbody tr.clickable-row:hover {
   color: var(--rx);
 }
 
-.sidebar-glossary-count:empty {
+.sidebar-glossary-count:empty,
+.topbar-glossary-count:empty {
   display: none;
+}
+
+.topbar-glossary-count {
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--plate);
+  border: 1px solid var(--rx-border);
+  color: var(--rx);
+  line-height: 1.45;
 }
 
 body.mobile-drawer-open,
@@ -2541,7 +2553,7 @@ body.visuals-sheet-open {
   color: inherit;
   background: transparent;
   border: none;
-  border-bottom: 1.5px dotted rgba(15, 118, 110, 0.58);
+  border-bottom: 1.25px dotted rgba(15, 118, 110, 0.48);
   padding: 0;
   margin: 0;
   border-radius: 2px;
@@ -2558,6 +2570,16 @@ body.visuals-sheet-open {
   background: rgba(15, 118, 110, 0.11);
   border-bottom-color: var(--rx);
   outline: none;
+}
+
+code .dig-term {
+  border-bottom-color: rgba(15, 118, 110, 0.45);
+}
+
+code .dig-term:hover,
+code .dig-term:focus-visible {
+  background: rgba(15, 118, 110, 0.14);
+  border-bottom-color: var(--rx);
 }
 
 .dig-reading-hint {
@@ -3038,11 +3060,38 @@ body.visuals-sheet-open {
   overflow: hidden;
 }
 
+.dig-search-banner {
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rx-border);
+  background: #F7FEFC;
+  color: #115E59;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
 .dig-empty-note {
   text-align: center;
   color: var(--ink-muted);
   font-size: 0.8rem;
   padding: 24px 12px;
+}
+
+.dig-clear-search-btn {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rx-border);
+  background: var(--rx-soft);
+  color: var(--rx);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dig-clear-search-btn:hover {
+  background: #CCFBF1;
+  border-color: var(--rx);
 }
 
 /* ==========================================================================

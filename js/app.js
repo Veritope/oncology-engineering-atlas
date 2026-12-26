@@ -53,6 +53,7 @@ import {
 import {
   loadDigDeeperData,
   annotateDigDeeperHtml,
+  annotateDigDeeperElement,
   resetPageDigTerms,
   renderDigDeeperHintHtml,
   wireDigDeeperHints,
@@ -885,12 +886,39 @@ function mountInteractiveIntoPane(paneEl, spec) {
         ${spec.badge ? `<span class="badge badge-rx">${escapeHtml(spec.badge)}</span>` : ''}
       </div>
       <div class="figure-body"></div>
-      ${spec.caption ? `<div class="figure-caption"><strong>Interactive Lab:</strong> ${formatRichInline(spec.caption)}</div>` : ''}
+      ${
+        spec.caption
+          ? `<div class="figure-caption"><strong>Interactive Lab:</strong> ${annotateDigDeeperHtml(formatRichInline(spec.caption), new Set())}</div>`
+          : ''
+      }
     `;
     plate.querySelector('.figure-body').appendChild(probe);
     paneEl.innerHTML = '';
     paneEl.appendChild(plate);
   }
+
+  // Annotate all mounted figure captions (and re-annotate dynamically stepped captions like driver lifecycle steps)
+  const captionEls = Array.from(paneEl.querySelectorAll('.figure-caption'));
+  if (captionEls.length) {
+    let annotating = false;
+    const runCaptionAnnotation = (el) => {
+      if (annotating) return;
+      annotating = true;
+      try {
+        delete el.dataset.digAnnotated;
+        annotateDigDeeperElement(el, { recordOnPage: true });
+      } finally {
+        annotating = false;
+      }
+    };
+    captionEls.forEach((capEl) => {
+      runCaptionAnnotation(capEl);
+      const capObs = new MutationObserver(() => runCaptionAnnotation(capEl));
+      capObs.observe(capEl, { childList: true, characterData: true, subtree: true });
+      activeCleanups.push({ destroy: () => capObs.disconnect() });
+    });
+  }
+
   return handle;
 }
 
@@ -1278,7 +1306,7 @@ function mountScrollyPage(config) {
     resetPageDigTerms();
 
     const content = config.getLevelContent(level);
-    leadSlotEl.innerHTML = annotateDigDeeperHtml(content.leadHtml || '', new Set(), { maxTerms: 4 });
+    leadSlotEl.innerHTML = annotateDigDeeperHtml(content.leadHtml || '', new Set());
 
     const ownedInlineSlots = new Set();
     const beatsHtml = (content.beats || [])
@@ -1292,8 +1320,8 @@ function mountScrollyPage(config) {
           ? canonicalVis === activeVisualId && idx === activeBeatIdx
           : idx === 0;
 
-        // Per-beat anti-crowding Dig Deeper annotation (first appearance only, <= 10 per beat)
-        const annotatedBody = annotateDigDeeperHtml(beat.bodyHtml || '', new Set(), { maxTerms: 10 });
+        // Per-paragraph / per-item / per-row Dig Deeper annotation (zero artificial choke cap)
+        const annotatedBody = annotateDigDeeperHtml(beat.bodyHtml || '', new Set());
 
         return `
           <article class="story-beat ${config.compactBeats ? 'is-compact-beat' : ''} ${isAct ? 'is-active' : ''}"
@@ -1312,10 +1340,10 @@ function mountScrollyPage(config) {
       })
       .join('');
 
-    const annotatedBridgeIn = annotateDigDeeperHtml(content.bridgeInHtml || '', new Set(), { maxTerms: 4 });
-    const annotatedTakeaways = annotateDigDeeperHtml(content.takeawaysHtml || '', new Set(), { maxTerms: 6 });
-    const annotatedBridgeOut = annotateDigDeeperHtml(content.bridgeOutHtml || '', new Set(), { maxTerms: 4 });
-    const annotatedPhdDrawer = annotateDigDeeperHtml(content.phdDrawerHtml || '', new Set(), { maxTerms: 10 });
+    const annotatedBridgeIn = annotateDigDeeperHtml(content.bridgeInHtml || '', new Set());
+    const annotatedTakeaways = annotateDigDeeperHtml(content.takeawaysHtml || '', new Set());
+    const annotatedBridgeOut = annotateDigDeeperHtml(content.bridgeOutHtml || '', new Set());
+    const annotatedPhdDrawer = annotateDigDeeperHtml(content.phdDrawerHtml || '', new Set());
 
     proseEl.innerHTML = `
       ${renderDigDeeperHintHtml()}
@@ -1418,7 +1446,7 @@ function renderHome() {
         const cancerLabel = topCancer ? `${topCancer.cancerName} (~${topCancer.prevalencePct}%)` : 'Multi-lineage';
         const leadDrug =
           (d.biotechBattlefield ?? []).find((b) => b.status === 'FDA Approved') || (d.biotechBattlefield ?? [])[0];
-        return `<tr class="clickable-row" data-go-driver="${d.id}">
+        const rowHtml = `<tr class="clickable-row" data-go-driver="${d.id}">
           <td class="mono" style="color:var(--ink-muted);">${String(d.rank).padStart(2, '0')}</td>
           <td><a href="#driver/${d.id}" style="font-family:var(--font-mono);font-weight:700;color:var(--ink);text-decoration:none;">${escapeHtml(d.symbol)}</a><div style="font-size:0.76rem;color:var(--ink-muted);">${escapeHtml(d.proteinName || '')}</div></td>
           <td><span class="badge badge-${escapeHtml(d.roleType || 'wt')}">${escapeHtml(roleLabelShort(d.roleType))}</span></td>
@@ -1426,6 +1454,7 @@ function renderHome() {
           <td style="font-size:0.82rem;">${escapeHtml(cancerLabel)}</td>
           <td style="font-size:0.82rem;">${leadDrug ? `<strong>${escapeHtml(leadDrug.drugName)}</strong> <span class="badge ${statusBadgeClass(leadDrug.status)}" style="margin-left:4px;">${escapeHtml(leadDrug.status)}</span>` : escapeHtml(d.druggabilityRating || 'In progress')}</td>
         </tr>`;
+        return annotateDigDeeperHtml(rowHtml, new Set());
       })
       .join('');
 
@@ -1441,7 +1470,11 @@ function renderHome() {
     }
   }
 
-  const homeLeadHtml = annotateDigDeeperHtml(escapeHtml(HOME_LEADS[currentLevel] || HOME_LEADS.hs), new Set(), { maxTerms: 6 });
+  const homeLeadHtml = annotateDigDeeperHtml(escapeHtml(HOME_LEADS[currentLevel] || HOME_LEADS.hs), new Set());
+  const homePart2IntroHtml = annotateDigDeeperHtml(
+    '<p>Every human cell expresses ~10,000 proteins from ~20,000 genes wired into dozens of parallel signaling, checkpoint, DNA-repair, and metabolic networks. Although roughly 300–500 genes can act as recurrent cancer drivers, these 25 spotlight hubs span the highest-prevalence solid and hematologic malignancies and teach the core drug-engineering archetypes. Select any gene to inspect its protein family context, organ map, live lifecycle simulator, 3D crystal structure, time-unfolded 3-degree causal network, and 20-year clinical battlefield.</p>',
+    new Set()
+  );
 
   pageContentEl.innerHTML = `
     <section class="hero-block">
@@ -1471,7 +1504,7 @@ function renderHome() {
 
     <h2 class="section-heading" id="home-part-2">Part II · 25 Spotlight Cancer Drivers (Out of ~300–500 Known Drivers)</h2>
     <div class="prose">
-      <p>Every human cell expresses ~10,000 proteins from ~20,000 genes wired into dozens of parallel signaling, checkpoint, DNA-repair, and metabolic networks. Although roughly 300–500 genes can act as recurrent cancer drivers, these 25 spotlight hubs span the highest-prevalence solid and hematologic malignancies and teach the core drug-engineering archetypes. Select any gene to inspect its protein family context, organ map, live lifecycle simulator, 3D crystal structure, time-unfolded 3-degree causal network, and 20-year clinical battlefield.</p>
+      ${homePart2IntroHtml}
     </div>
 
     <div class="filter-bar" role="group" aria-label="Filter drivers by mechanism">
@@ -1532,7 +1565,7 @@ function renderHome() {
     const leadEl = pageContentEl.querySelector('[data-home="lead"]');
     const depthEl = pageContentEl.querySelector('[data-home="depth-val"]');
     if (leadEl) {
-      leadEl.innerHTML = annotateDigDeeperHtml(escapeHtml(HOME_LEADS[lvl] || HOME_LEADS.hs), new Set(), { maxTerms: 6 });
+      leadEl.innerHTML = annotateDigDeeperHtml(escapeHtml(HOME_LEADS[lvl] || HOME_LEADS.hs), new Set());
     }
     if (depthEl) depthEl.textContent = `${levelDisplayName(lvl)} (Switch Anytime)`;
   };
@@ -2310,7 +2343,6 @@ function renderFoundationPhysicsWalls() {
     function renderRows() {
       const tbody = proseEl.querySelector('[data-pw="tbody"]');
       if (!tbody) return;
-      const seenTable = new Set();
       tbody.innerHTML = INDUSTRY_BATTLEFIELD.filter((r) => statusFilter === 'all' || r.status === statusFilter)
         .map((r) => {
           const rowHtml = `<tr>
@@ -2320,7 +2352,7 @@ function renderFoundationPhysicsWalls() {
           <td style="font-size:0.82rem;">${escapeHtml(r.outcome)}</td>
           <td style="font-size:0.82rem;color:var(--ink-secondary);">${escapeHtml(r.lesson)}</td>
         </tr>`;
-          return annotateDigDeeperHtml(rowHtml, seenTable, { maxTerms: 12 });
+          return annotateDigDeeperHtml(rowHtml, new Set());
         })
         .join('');
     }
@@ -2530,7 +2562,6 @@ function renderDriverPage(driverId) {
         tbody.innerHTML = `<tr><td colspan="5" class="mono" style="color:var(--ink-muted);text-align:center;">No entries in this status filter.</td></tr>`;
         return;
       }
-      const seenTable = new Set();
       tbody.innerHTML = list
         .map((b) => {
           const rHtml = (b.refs ?? []).map(linkifyRef).join(' · ');
@@ -2551,7 +2582,7 @@ function renderDriverPage(driverId) {
             </td>
             <td style="font-size:0.75rem;">${rHtml || '—'}</td>
           </tr>`;
-          return annotateDigDeeperHtml(rowHtml, seenTable, { maxTerms: 12 });
+          return annotateDigDeeperHtml(rowHtml, new Set());
         })
         .join('');
     }
@@ -2569,7 +2600,7 @@ function renderDriverPage(driverId) {
   const familyContextHtml = driver.familyAndPathwayContext
     ? `<div class="family-context-bar" data-driver-family-context>
          <span class="family-context-label">Protein Family &amp; Parallel-Pathway Context</span>
-         <span class="family-context-text">${annotateDigDeeperHtml(formatRichInline(driver.familyAndPathwayContext), new Set(), { maxTerms: 4 })}</span>
+         <span class="family-context-text">${annotateDigDeeperHtml(formatRichInline(driver.familyAndPathwayContext), new Set())}</span>
        </div>`
     : '';
 
@@ -2790,8 +2821,27 @@ async function bootstrap() {
     },
   });
   const [, digMeta] = await Promise.all([loadLevelsModules(), loadDigDeeperData()]);
-  if (sidebarGlossaryCountEl && digMeta?.count > 0) {
-    sidebarGlossaryCountEl.textContent = String(digMeta.count);
+  if (digMeta?.count > 0) {
+    const countStr = String(digMeta.count);
+    if (sidebarGlossaryCountEl) {
+      sidebarGlossaryCountEl.textContent = countStr;
+    }
+    if (topbarGlossaryBtn) {
+      topbarGlossaryBtn.title = `Open Dig Deeper Hardcore Glossary (${countStr} cards)`;
+      let countBadge = topbarGlossaryBtn.querySelector('.topbar-glossary-count');
+      if (!countBadge) {
+        countBadge = document.createElement('span');
+        countBadge.className = 'topbar-glossary-count mono';
+        topbarGlossaryBtn.appendChild(countBadge);
+      }
+      countBadge.textContent = countStr;
+    }
+    if (mbarGlossaryBtn) {
+      mbarGlossaryBtn.title = `Dig Deeper Hardcore Glossary (${countStr} cards)`;
+      mbarGlossaryBtn.setAttribute('aria-label', `Dig Deeper Glossary (${countStr} cards)`);
+      const lbl = mbarGlossaryBtn.querySelector('.mbar-label');
+      if (lbl) lbl.textContent = `Glossary (${countStr})`;
+    }
   }
   window.addEventListener('hashchange', route);
   route();

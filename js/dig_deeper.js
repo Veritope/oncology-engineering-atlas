@@ -1,18 +1,21 @@
-// Oncology Engineering Atlas — Site-Wide "Dig Deeper" Hardcore Knowledge Engine
-// Defensively merges DIG_DEEPER_BIOLOGY + DIG_DEEPER_DRUGS into an uncluttered
-// in-text tap-to-drill engine and a responsive Bottom Sheet (mobile) / Right Drawer (desktop).
+// Oncology Engineering Atlas — Site-Wide "Dig Deeper" Hardcore Knowledge Engine (v7)
+// Defensively merges all 5 Dig Deeper modules (~700+ hardcore entries) into an
+// uncluttered per-paragraph tap-to-drill & desktop double-click engine with a
+// responsive Bottom Sheet (mobile) / Right Drawer (desktop).
 
 const HINT_STORAGE_KEY = 'atlas-dig-hint-dismissed';
 
 // Common English words that must NEVER be auto-linked case-insensitively
 const GENERIC_ENGLISH_BLOCKLIST = new Set([
   'a', 'an', 'as', 'at', 'be', 'by', 'do', 'go', 'if', 'in', 'is', 'it', 'no', 'of', 'on', 'or', 'so', 'to', 'up', 'us', 'we',
-  'act', 'age', 'aim', 'air', 'all', 'and', 'any', 'are', 'arm', 'art', 'bad', 'bar', 'bit', 'box', 'but', 'can', 'cap', 'car',
-  'cut', 'day', 'did', 'end', 'era', 'far', 'few', 'fit', 'fix', 'for', 'gap', 'gas', 'get', 'had', 'has', 'her', 'him', 'his',
-  'hit', 'how', 'jam', 'key', 'kit', 'let', 'low', 'man', 'map', 'max', 'may', 'men', 'met', 'new', 'not', 'now', 'off', 'old',
-  'one', 'our', 'out', 'own', 'pad', 'pan', 'pay', 'per', 'pin', 'put', 'ran', 'raw', 'red', 'ret', 'run', 'sat', 'saw', 'say',
-  'see', 'set', 'she', 'six', 'sum', 'tag', 'ten', 'the', 'tip', 'too', 'top', 'try', 'two', 'use', 'via', 'was', 'way', 'who',
-  'why', 'win', 'won', 'yes', 'yet', 'you',
+  'act', 'ada', 'add', 'age', 'aid', 'aim', 'air', 'ali', 'all', 'alt', 'and', 'any', 'api', 'arc', 'are', 'arm', 'art', 'ast',
+  'bad', 'bar', 'bat', 'bet', 'big', 'bit', 'box', 'bud', 'bug', 'but', 'can', 'cap', 'car', 'cat', 'cls', 'cut', 'dar', 'day',
+  'did', 'dig', 'dog', 'dot', 'dub', 'end', 'era', 'far', 'fat', 'few', 'fit', 'fix', 'for', 'gap', 'gas', 'get', 'got', 'had',
+  'has', 'hat', 'her', 'him', 'his', 'hit', 'hot', 'how', 'ind', 'ira', 'jam', 'key', 'kit', 'let', 'log', 'lot', 'low', 'man',
+  'map', 'mat', 'max', 'may', 'men', 'met', 'new', 'not', 'now', 'off', 'old', 'one', 'our', 'out', 'own', 'pad', 'pan', 'pat',
+  'pay', 'peg', 'per', 'pin', 'pit', 'pot', 'put', 'ran', 'rat', 'raw', 'red', 'ret', 'run', 'sar', 'sat', 'saw', 'say', 'see',
+  'set', 'she', 'sit', 'six', 'sum', 'tag', 'tam', 'ten', 'the', 'tip', 'too', 'top', 'try', 'two', 'use', 'via', 'was', 'way',
+  'who', 'why', 'win', 'won', 'yes', 'yet', 'you',
   'acid', 'base', 'bind', 'cell', 'core', 'data', 'dose', 'drug', 'fold', 'gain', 'gene', 'half', 'head', 'heat', 'high',
   'hook', 'kill', 'line', 'link', 'live', 'lock', 'long', 'loop', 'loss', 'mark', 'mass', 'mice', 'mode', 'more', 'most',
   'name', 'near', 'next', 'node', 'open', 'oral', 'pair', 'part', 'path', 'peak', 'pill', 'plan', 'pool', 'port', 'pump',
@@ -21,13 +24,54 @@ const GENERIC_ENGLISH_BLOCKLIST = new Set([
   'text', 'time', 'tool', 'trap', 'tree', 'true', 'tube', 'turn', 'type', 'unit', 'very', 'view', 'wall', 'warm', 'wave',
   'weak', 'wide', 'wild', 'wire', 'work', 'year', 'zero',
   'cells', 'drugs', 'genes', 'rates', 'doses', 'tumor', 'tumors', 'cancer', 'cancers', 'protein', 'proteins', 'target', 'targets',
+  'blood', 'brain', 'liver', 'heart', 'colon', 'breast', 'lung', 'bone', 'body', 'stage', 'stages', 'phase', 'phases',
+  'trial', 'trials', 'mouse', 'human', 'humans', 'tissue', 'tissues', 'organ', 'organs', 'signal', 'signals',
+  'pathway', 'pathways', 'switch', 'switches', 'bridge', 'bridges', 'walls', 'brake', 'brakes', 'local', 'system', 'systems',
+  'model', 'models', 'level', 'levels', 'class', 'classes', 'family', 'families', 'group', 'groups', 'state', 'states',
+  'shape', 'scale', 'speed', 'force', 'power', 'light', 'water', 'repair', 'growth', 'stress', 'damage', 'escape',
+  'immune', 'normal', 'active', 'silent', 'stable', 'simple', 'single', 'double', 'triple', 'random', 'direct', 'global',
+  'living', 'broken', 'safety', 'pocket', 'pockets', 'surface', 'membrane', 'nucleus', 'clinical', 'therapy', 'therapies',
+  'medicine', 'medicines', 'patient', 'patients', 'treatment', 'treatments', 'response', 'responses', 'survival',
+  'resistance', 'toxicity', 'toxicities', 'mutation', 'mutations', 'mutant', 'mutants', 'driver', 'drivers',
+  'receptor', 'receptors', 'inhibitor', 'inhibitors', 'antibody', 'antibodies', 'molecule', 'molecules',
+  'peptide', 'peptides', 'complex', 'complexes', 'enzyme', 'enzymes', 'binder', 'binders', 'blocker', 'blockers',
+  'marker', 'markers', 'factory', 'factories', 'disease', 'diseases', 'lineage', 'lineages', 'clone', 'clones',
+  'branch', 'branches', 'trunk', 'trunks', 'pills', 'study', 'studies', 'design', 'method', 'assay', 'assays',
+  'screen', 'screens', 'panel', 'matrix', 'atlas', 'chart', 'table', 'figure', 'chapter', 'section',
+]);
+
+// Function words ignored on accidental desktop double-click (never triggers empty search noise)
+const DBLCLICK_STOPWORDS = new Set([
+  'a', 'an', 'and', 'are', 'as', 'at', 'be', 'because', 'been', 'before', 'being', 'between', 'both', 'but', 'by',
+  'can', 'could', 'did', 'do', 'does', 'done', 'during', 'each', 'even', 'every', 'for', 'from', 'had', 'has', 'have',
+  'having', 'he', 'her', 'here', 'hers', 'him', 'his', 'how', 'however', 'if', 'in', 'instead', 'into', 'is', 'it',
+  'its', 'just', 'like', 'make', 'many', 'may', 'more', 'most', 'much', 'must', 'neither', 'no', 'nor', 'not', 'now',
+  'of', 'off', 'often', 'on', 'once', 'one', 'only', 'onto', 'or', 'other', 'our', 'out', 'over', 'own', 'rather',
+  'same', 'she', 'should', 'since', 'so', 'some', 'still', 'such', 'than', 'that', 'the', 'their', 'them', 'then',
+  'there', 'these', 'they', 'this', 'those', 'though', 'through', 'thus', 'to', 'too', 'two', 'under', 'until', 'up',
+  'us', 'very', 'was', 'way', 'we', 'well', 'were', 'what', 'when', 'where', 'whereas', 'which', 'while', 'who', 'whom',
+  'whose', 'why', 'will', 'with', 'within', 'without', 'would', 'yet', 'you', 'your',
 ]);
 
 // Safe all-caps / mixed-case acronyms whose plural + 's' is also unambiguous in prose
 const AUTO_PLURAL_ALLOW = new Set([
   'PROTAC', 'LYTAC', 'AbTAC', 'ADC', 'TCE', 'BiTE', 'ImmTAC', 'CAR-T', 'TCR-T',
-  'Treg', 'MDSC', 'CAF', 'DEL', 'VHH', 'LNP', 'ASD', 'mAb', 'TKI', 'SERD', 'PARPi',
+  'Treg', 'MDSC', 'CAF', 'TAM', 'DC', 'DEL', 'VHH', 'LNP', 'ASD', 'mAb', 'TKI', 'SERD', 'PARPi',
+  'RTK', 'NRTK', 'GPCR', 'TF', 'DUB', 'HDAC', 'MMP', 'TIMP', 'PDO', 'PDX', 'CDX',
+  'DSB', 'SSB', 'CTL', 'ISAC', 'TRUCK', 'TRACTr', 'nnAA', 'ADA', 'irAE', 'CQA', 'DTP',
 ]);
+
+// Countable scientific noun endings eligible for safe automatic +s pluralization (>= 5 chars)
+const COUNTABLE_SCIENTIFIC_SUFFIX_RE =
+  /(?:oma|cyte|blast|phage|phil|some|mere|clone|gene|zyme|kine|stat|tide|cide|oid|ase|mutation|translocation|deletion|amplification|fusion|interaction|lesion|alteration|aberration|variation|infusion|injection|reaction|receptor|inhibitor|suppressor|effector|regulator|transporter|remodeler|degrader|linker|binder|blocker|marker|driver|persister|checkpoint|organoid|subclone|protease|kinase|phosphatase|macrophage|lymphocyte|cytokine|chemokine|pericyte|megakaryocyte|hepatocyte|cardiomyocyte|podocyte|pneumocyte|enterocyte|erythrocyte|cholangiocyte|neutrophil|fibroblast|ribosome|proteasome|lysosome|endosome|autophagosome|telomere|neoantigen|antigen|mitogen|oncometabolite|metabolite|variant|mutant|ligand|substrate|electrophile|warhead|payload|scaffold|fragment|peptide|protein|enzyme|channel|domain|bromodomain|motif|pocket|bridge|pathway|circuit|network|cascade|model|assay|trial|cohort|primate|xenograft|bioreactor|particle|vesicle|lipid|conjugate|prodrug|analog|mimetic|agonist|antagonist|modulator|corrector|stabilizer|engager|depleter|vaccine|virus|vector|codon|exon|intron|allele|chromosome|histone|nucleosome|microtubule|junction|barrier|membrane|organelle|granule|tubule|crypt|vessel|capillary|tumor|event|syndrome|cancer|depot|regimen|window|attribute|endpoint|biomarker|signature|compound|molecule|macrocycle|helicon|biologic|chaperone|cathepsin|integrin|cadherin|serpin|chelator|cell|neuron|break|fork|point)$/i;
+
+// Countable -y -> -ies scientific nouns
+const COUNTABLE_Y_NOUN_RE =
+  /(?:antibody|nanobody|minibody|diabody|therapy|malignancy|toxicity|modality|factory|library|cavity|artery|colony|biopsy|strategy|dependency|vulnerability|deficiency|retinopathy|neuropathy|affinity|specificity|liability|property|moiety)$/i;
+
+// Countable -ies -> -y reverse singularization
+const COUNTABLE_IES_NOUN_RE =
+  /(?:antibodies|nanobodies|minibodies|diabodies|therapies|malignancies|toxicities|modalities|factories|libraries|cavities|arteries|colonies|biopsies|strategies|dependencies|vulnerabilities|deficiencies|retinopathies|neuropathies|affinities|specificities|liabilities|properties|moieties)$/i;
 
 // HTML tags inside which we must NEVER inject .dig-term buttons
 const SKIP_TAG_NAMES = new Set([
@@ -35,10 +79,20 @@ const SKIP_TAG_NAMES = new Set([
   'kbd', 'script', 'style', 'svg', 'option', 'select', 'textarea', 'input', 'title',
 ]);
 
+// Void HTML tags that never close
+const VOID_TAG_NAMES = new Set([
+  'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr',
+]);
+
+// Block boundaries that reset per-paragraph / per-row / per-card deduplication
+const BLOCK_RESET_TAGS = new Set([
+  'p', 'li', 'tr', 'article', 'section', 'blockquote', 'dd', 'figcaption',
+]);
+
 let loaded = false;
 let entriesById = new Map();
 let allEntries = [];
-let aliasLookup = new Map(); // lowerAlias -> [{ alias, id, caseSensitive }]
+let aliasLookup = new Map(); // normalized lowerAlias -> [{ alias, id, caseSensitive }]
 let masterRegex = null;
 let pageTermIds = new Set();
 
@@ -47,7 +101,6 @@ let sheetMounted = false;
 let sheetBackdropEl = null;
 let sheetEl = null;
 let sheetContentEl = null;
-let sheetTitleEl = null;
 let onNavigateRouteCb = null;
 let sheetOpen = false;
 let currentMode = 'term'; // 'term' | 'browse'
@@ -55,7 +108,8 @@ let currentTermId = null;
 let browseTab = 'page'; // 'page' | 'all'
 let browseQuery = '';
 let browseCategory = 'all';
-let historyStack = []; // [{ mode, id, label }]
+let browseOriginHint = ''; // optional banner when opened from desktop dblclick
+let historyStack = []; // [{ mode, id, label, browseQuery?, browseTab? }]
 let lastFocusedEl = null;
 
 function escapeHtml(str) {
@@ -72,8 +126,26 @@ function formatInlineLite(str) {
     .replace(/`([^`]+)`/g, '<code>$1</code>');
 }
 
+function normalizeAliasKey(str) {
+  return String(str ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/[–‑]/g, '-')
+    .replace(/’/g, "'");
+}
+
+function normalizeCaseText(str) {
+  return String(str ?? '')
+    .trim()
+    .replace(/[–‑]/g, '-')
+    .replace(/’/g, "'");
+}
+
 function escapeRegExp(str) {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[-–]/g, '[-–]');
+  return str
+    .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    .replace(/[-–‑]/g, '[-–‑]')
+    .replace(/['’]/g, "['’]");
 }
 
 function linkifyDigRef(refStr) {
@@ -103,7 +175,7 @@ function linkifyDigRef(refStr) {
 function shouldEnforceCaseSensitivity(alias, entryCaseSensitive) {
   if (entryCaseSensitive === true) return true;
   if (alias.length <= 4) {
-    // Short tokens (e.g. AR, OS, ER, MET, KIT, RET, MYC, ALK, DEL, CAF, CRS, MTD, DLT, ORR, PFS, ILD, VHH, RCM, ASD, CHO, MTA, MRD, TME, ADC, TCE, B2M, ATM, ATR, MAX, RB1)
+    // Short tokens (e.g. AR, OS, ER, MET, KIT, RET, MYC, ALK, RAS, WNT, JAK, STAT, SMAD, PK, PD, CR, PR, IV, SC)
     // must match exact case so they never collide with everyday prose words.
     if (/^[A-Z0-9α-ωΑ-ΩβγδΨμ+/_-]+$/.test(alias)) return true;
     if (GENERIC_ENGLISH_BLOCKLIST.has(alias.toLowerCase())) return true;
@@ -118,24 +190,148 @@ function isSafeAlias(alias, caseSensitive) {
   if (trimmed.length === 2 && !caseSensitive) return false;
   const lower = trimmed.toLowerCase();
   if (GENERIC_ENGLISH_BLOCKLIST.has(lower)) {
-    // Allow ONLY if case-sensitive AND has at least one uppercase letter or non-alpha symbol (e.g. "MET", "KIT", "RET", "OS", "AR", "MAX", "DEL")
+    // Allow ONLY if case-sensitive AND has at least one uppercase letter or non-alpha symbol (e.g. "MET", "KIT", "RET", "OS", "AR", "MAX", "DEL", "TAM", "BET", "DUB")
     if (!caseSensitive) return false;
     if (trimmed === lower) return false;
   }
   return true;
 }
 
+/**
+ * Generates safe plural & singular morphological variants for multi-char (>= 5)
+ * scientific nouns and noun phrases while respecting GENERIC_ENGLISH_BLOCKLIST.
+ */
+function generateMorphVariants(alias, caseSensitive) {
+  const variants = [];
+  const trimmed = String(alias || '').trim();
+  if (!trimmed) return variants;
+
+  // 1. Safe explicit acronym plurals (PROTACs, ADCs, TCEs, Tregs, RTKs, MMPs, etc.)
+  if (AUTO_PLURAL_ALLOW.has(trimmed)) {
+    variants.push({ text: `${trimmed}s`, caseSensitive: true });
+    return variants;
+  }
+
+  if (trimmed.length < 5) return variants;
+
+  // Only generate English noun inflections when the final word is lowercase-ending (>= 4 chars)
+  const wordMatch = trimmed.match(/^(.*?)([A-Za-z][a-z]{3,})$/);
+  if (!wordMatch) return variants;
+
+  const prefix = wordMatch[1];
+  const lastWord = wordMatch[2];
+  const lastLower = lastWord.toLowerCase();
+  const hasPrefix = prefix.trim().length > 0;
+
+  // Irregular scientific plurals & singulars
+  if (lastLower === 'metastasis') {
+    variants.push({ text: `${prefix}${lastWord.slice(0, -3)}ses`, caseSensitive: false });
+    return variants;
+  }
+  if (lastLower === 'metastases') {
+    variants.push({ text: `${prefix}${lastWord.slice(0, -3)}sis`, caseSensitive: false });
+    return variants;
+  }
+  if (lastLower === 'hypothesis') {
+    variants.push({ text: `${prefix}${lastWord.slice(0, -3)}ses`, caseSensitive: false });
+    return variants;
+  }
+  if (lastLower === 'mouse' && hasPrefix) {
+    variants.push({ text: `${prefix}${lastWord[0] === 'M' ? 'Mice' : 'mice'}`, caseSensitive: false });
+    return variants;
+  }
+  if (lastLower === 'matrix' && hasPrefix) {
+    variants.push({ text: `${prefix}${lastWord.slice(0, -2)}ices`, caseSensitive: false });
+    return variants;
+  }
+  if (lastLower === 'index' && hasPrefix) {
+    variants.push({ text: `${prefix}${lastWord.slice(0, -2)}ices`, caseSensitive: false });
+    return variants;
+  }
+  if (lastLower === 'micronucleus') {
+    variants.push({ text: `${prefix}${lastWord.slice(0, -2)}i`, caseSensitive: false });
+    return variants;
+  }
+  if (lastLower === 'micronuclei') {
+    variants.push({ text: `${prefix}${lastWord.slice(0, -1)}us`, caseSensitive: false });
+    return variants;
+  }
+
+  // Already plural -ies -> -y singular
+  if (COUNTABLE_IES_NOUN_RE.test(lastLower)) {
+    variants.push({ text: `${prefix}${lastWord.slice(0, -3)}y`, caseSensitive });
+    return variants;
+  }
+
+  // Countable -y -> -ies plural
+  if (COUNTABLE_Y_NOUN_RE.test(lastLower)) {
+    variants.push({ text: `${prefix}${lastWord.slice(0, -1)}ies`, caseSensitive });
+    return variants;
+  }
+
+  // Countable -ch / -sh / -x -> +es (only for multi-word scientific phrases or specific nouns)
+  if (/(?:complex|branch|switch|batch|rash)$/i.test(lastLower) && hasPrefix) {
+    variants.push({ text: `${prefix}${lastWord}es`, caseSensitive });
+    return variants;
+  }
+
+  // Already plural ending in -s -> try safe singular if stem matches countable scientific suffix
+  if (lastLower.endsWith('s') && !lastLower.endsWith('ss') && !lastLower.endsWith('is') && !lastLower.endsWith('us')) {
+    const stem = lastWord.slice(0, -1);
+    if (stem.length >= 4 && COUNTABLE_SCIENTIFIC_SUFFIX_RE.test(stem.toLowerCase())) {
+      const singularCandidate = `${prefix}${stem}`;
+      if (singularCandidate.length >= 5) {
+        variants.push({ text: singularCandidate, caseSensitive });
+      }
+    }
+    return variants;
+  }
+
+  // Countable scientific noun -> +s plural
+  if (COUNTABLE_SCIENTIFIC_SUFFIX_RE.test(lastLower)) {
+    variants.push({ text: `${prefix}${lastWord}s`, caseSensitive });
+  }
+
+  return variants;
+}
+
+function resolveCandidateFromMap(matchedText, lookupMap) {
+  const key = normalizeAliasKey(matchedText);
+  const candidates = lookupMap.get(key);
+  if (!candidates || !candidates.length) return null;
+
+  const normMatched = normalizeCaseText(matchedText);
+  // Prefer exact-case match first
+  for (const c of candidates) {
+    if (normalizeCaseText(c.alias) === normMatched) {
+      return c;
+    }
+  }
+  // Otherwise allow first case-insensitive candidate
+  for (const c of candidates) {
+    if (!c.caseSensitive) return c;
+  }
+  return null;
+}
+
+function resolveCandidateEntry(matchedText) {
+  return resolveCandidateFromMap(matchedText, aliasLookup);
+}
+
 function buildMatcherIndex() {
   aliasLookup = new Map();
-  const uniquePatternMap = new Map(); // normalized pattern key -> canonical alias string
+  const uniquePatternMap = new Map(); // normalized key -> canonical alias string
 
-  const registerAlias = (rawAlias, entryId, entryCaseSensitive) => {
+  const registerAlias = (rawAlias, entryId, entryCaseSensitive, { isAutoVariant = false } = {}) => {
     const alias = String(rawAlias || '').trim();
-    if (!alias) return;
+    if (!alias) return false;
     const caseSensitive = shouldEnforceCaseSensitivity(alias, entryCaseSensitive);
-    if (!isSafeAlias(alias, caseSensitive)) return;
+    if (!isSafeAlias(alias, caseSensitive)) return false;
 
-    const key = alias.toLowerCase().replace(/–/g, '-');
+    const key = normalizeAliasKey(alias);
+    // Explicit aliases from data modules always take priority over auto-generated variants
+    if (isAutoVariant && aliasLookup.has(key)) return false;
+
     if (!aliasLookup.has(key)) aliasLookup.set(key, []);
     const list = aliasLookup.get(key);
     if (!list.some((item) => item.id === entryId && item.alias === alias)) {
@@ -144,28 +340,62 @@ function buildMatcherIndex() {
     if (!uniquePatternMap.has(key)) {
       uniquePatternMap.set(key, alias);
     }
+    return true;
   };
 
+  // Pass 1: Register all explicit aliases from all 5 loaded data modules
+  for (const entry of allEntries) {
+    const aliases = Array.isArray(entry.aliases) && entry.aliases.length ? entry.aliases : [entry.term];
+    for (const raw of aliases) {
+      registerAlias(raw, entry.id, entry.caseSensitive, { isAutoVariant: false });
+    }
+  }
+
+  // Safe fallback bridge for YAP (in Hippo/YAP-TEAD) if not already claimed by any module
+  if (entriesById.has('yap1-taz') && !aliasLookup.has('yap')) {
+    registerAlias('YAP', 'yap1-taz', true, { isAutoVariant: true });
+  }
+
+  // Pass 2: Register safe morphological plurals & singulars without overriding explicit aliases
   for (const entry of allEntries) {
     const aliases = Array.isArray(entry.aliases) && entry.aliases.length ? entry.aliases : [entry.term];
     for (const raw of aliases) {
       const a = String(raw || '').trim();
-      registerAlias(a, entry.id, entry.caseSensitive);
-      if (AUTO_PLURAL_ALLOW.has(a)) {
-        registerAlias(`${a}s`, entry.id, true);
+      const baseCS = shouldEnforceCaseSensitivity(a, entry.caseSensitive);
+      const variants = generateMorphVariants(a, baseCS);
+      for (const v of variants) {
+        registerAlias(v.text, entry.id, v.caseSensitive, { isAutoVariant: true });
       }
     }
   }
 
+  // Pass 3: Filter compound slash aliases (e.g. "WNT/β-catenin", "JAK/STAT", "MAPK/ERK", "PK/PD")
+  // out of masterRegex ONLY when every slash-separated segment already maps independently to
+  // distinct entries — so each individual scientific term inside `<code>` chips & prose is tappable!
+  // Atomic slashed terms (e.g. BRCA1/2, MEK1/2, MMP-2/9/14, G1/S, YAP1/TAZ, TCF/LEF) stay intact.
+  const regexAliases = [];
+  for (const alias of uniquePatternMap.values()) {
+    if (alias.includes('/')) {
+      const segments = alias.split('/').map((s) => s.trim()).filter(Boolean);
+      if (segments.length >= 2) {
+        const resolvedIds = segments.map((seg) => resolveCandidateFromMap(seg, aliasLookup)?.id || null);
+        if (resolvedIds.every(Boolean) && new Set(resolvedIds).size >= 2) {
+          continue;
+        }
+      }
+    }
+    regexAliases.push(alias);
+  }
+
   // Sort longest aliases first so multi-word phrases & specific variants win over substrings
-  const sortedAliases = Array.from(uniquePatternMap.values()).sort((a, b) => b.length - a.length);
+  const sortedAliases = regexAliases.sort((a, b) => b.length - a.length || a.localeCompare(b));
   if (!sortedAliases.length) {
     masterRegex = null;
     return;
   }
 
   const alternation = sortedAliases.map(escapeRegExp).join('|');
-  // Unicode-aware letter/digit boundary so terms with hyphens, Greek letters, or '+' match cleanly
+  // Unicode-aware letter/digit boundary so hyphenated, Greek, '+', and slash-separated terms match cleanly
   masterRegex = new RegExp(
     `(?<![A-Za-z0-9_\\u0370-\\u03FF])(?:${alternation})(?![A-Za-z0-9_\\u0370-\\u03FF])`,
     'gi'
@@ -173,17 +403,20 @@ function buildMatcherIndex() {
 }
 
 /**
- * Defensively loads DIG_DEEPER_BIOLOGY and DIG_DEEPER_DRUGS data modules.
- * Safe to call repeatedly; returns counts once merged.
+ * Defensively loads all 5 Dig Deeper data modules (~700+ hardcore entries).
+ * Safe to call repeatedly; returns per-module and total counts once merged.
  */
 export async function loadDigDeeperData() {
   if (loaded) {
     return { count: allEntries.length };
   }
 
-  const [bioRes, drugRes] = await Promise.allSettled([
+  const [bioRes, drugRes, pathRes, targetRes, pharmRes] = await Promise.allSettled([
     import('./data/dig_deeper_biology.js'),
     import('./data/dig_deeper_drugs_trials.js'),
+    import('./data/dig_deeper_pathways_cancer.js'),
+    import('./data/dig_deeper_targets_immune.js'),
+    import('./data/dig_deeper_pharma_tox.js'),
   ]);
 
   const bioList =
@@ -194,9 +427,21 @@ export async function loadDigDeeperData() {
     drugRes.status === 'fulfilled' && Array.isArray(drugRes.value?.DIG_DEEPER_DRUGS)
       ? drugRes.value.DIG_DEEPER_DRUGS
       : [];
+  const pathList =
+    pathRes.status === 'fulfilled' && Array.isArray(pathRes.value?.DIG_DEEPER_PATHWAYS_CANCER)
+      ? pathRes.value.DIG_DEEPER_PATHWAYS_CANCER
+      : [];
+  const targetList =
+    targetRes.status === 'fulfilled' && Array.isArray(targetRes.value?.DIG_DEEPER_TARGETS_IMMUNE)
+      ? targetRes.value.DIG_DEEPER_TARGETS_IMMUNE
+      : [];
+  const pharmList =
+    pharmRes.status === 'fulfilled' && Array.isArray(pharmRes.value?.DIG_DEEPER_PHARMA_TOX)
+      ? pharmRes.value.DIG_DEEPER_PHARMA_TOX
+      : [];
 
   entriesById = new Map();
-  for (const item of [...bioList, ...drugList]) {
+  for (const item of [...bioList, ...drugList, ...pathList, ...targetList, ...pharmList]) {
     if (!item || !item.id || !item.term) continue;
     if (!entriesById.has(item.id)) {
       entriesById.set(item.id, item);
@@ -213,6 +458,9 @@ export async function loadDigDeeperData() {
     count: allEntries.length,
     bioCount: bioList.length,
     drugCount: drugList.length,
+    pathwaysCount: pathList.length,
+    targetsCount: targetList.length,
+    pharmaCount: pharmList.length,
   };
 }
 
@@ -232,39 +480,26 @@ export function getPageDigTermIds() {
   return Array.from(pageTermIds);
 }
 
-function resolveCandidateEntry(matchedText) {
-  const key = matchedText.toLowerCase().replace(/–/g, '-');
-  const candidates = aliasLookup.get(key);
-  if (!candidates || !candidates.length) return null;
-
-  // Prefer exact-case match first
-  for (const c of candidates) {
-    if (c.alias.replace(/–/g, '-') === matchedText.replace(/–/g, '-')) {
-      return c;
-    }
-  }
-  // Otherwise allow first case-insensitive candidate
-  for (const c of candidates) {
-    if (!c.caseSensitive) return c;
-  }
-  return null;
-}
-
 /**
  * Annotates an HTML string with subtle dotted `.dig-term` buttons.
- * - Never corrupts HTML tags, attributes, <a> links, <button>, headings, or existing .dig-term elements.
- * - Tracks `seenSet` per beat/section so each term is underlined only on first appearance.
- * - Caps linked terms at `maxTerms` (default 10) per beat/section to keep prose airy & serene.
+ * - Never corrupts HTML tags, attributes, HTML entities, <a> links, <button>, headings, or existing .dig-term elements.
+ * - Default `maxTerms = Infinity` (zero artificial choke cap starving later paragraphs).
+ * - Default `perBlock = true`: resets seen-set per paragraph (`<p>`), list item (`<li>`), table row (`<tr>`),
+ *   or card (`<article>`), so every distinct scientific term is cleanly underlined ONCE right where you read.
  */
 export function annotateDigDeeperHtml(htmlString, seenSet = new Set(), options = {}) {
   const html = String(htmlString ?? '');
   if (!html || !masterRegex || !allEntries.length) return html;
 
-  const maxTerms = Number.isFinite(options.maxTerms) ? options.maxTerms : 10;
+  const maxTerms = options.maxTerms !== undefined ? options.maxTerms : Infinity;
   const excludeIds = options.excludeIds instanceof Set ? options.excludeIds : null;
   const recordOnPage = options.recordOnPage !== false;
+  const perBlock = options.perBlock !== false;
 
-  if (seenSet.size >= maxTerms) return html;
+  let activeSeen = seenSet instanceof Set ? seenSet : new Set();
+  let totalLinked = 0;
+
+  if (totalLinked >= maxTerms) return html;
 
   // Tokenize into HTML tags vs text nodes
   const tokens = html.split(/(<[^>]+>)/g);
@@ -284,35 +519,110 @@ export function annotateDigDeeperHtml(htmlString, seenSet = new Set(), options =
         if (skipStack.length && skipStack[skipStack.length - 1] === tagName) {
           skipStack.pop();
         }
-      } else if (!isSelfClosing && tagName) {
+        if (perBlock && skipStack.length === 0 && BLOCK_RESET_TAGS.has(tagName)) {
+          activeSeen = new Set();
+        }
+      } else if (!isSelfClosing && tagName && !VOID_TAG_NAMES.has(tagName)) {
         const hasSkipClass = /\bclass\s*=\s*["'][^"']*\b(dig-term|no-dig|badge)\b/i.test(tok);
-        if (SKIP_TAG_NAMES.has(tagName) || hasSkipClass) {
+        if (
+          SKIP_TAG_NAMES.has(tagName) ||
+          hasSkipClass ||
+          (skipStack.length > 0 && skipStack[skipStack.length - 1] === tagName)
+        ) {
           skipStack.push(tagName);
+        } else if (perBlock && skipStack.length === 0 && BLOCK_RESET_TAGS.has(tagName)) {
+          activeSeen = new Set();
         }
       }
       continue;
     }
 
     if (skipStack.length > 0) continue;
-    if (seenSet.size >= maxTerms) continue;
-    // Skip pure whitespace or HTML entities only
+    if (totalLinked >= maxTerms) continue;
     if (!/[A-Za-z0-9\u0370-\u03FF]/.test(tok)) continue;
 
-    masterRegex.lastIndex = 0;
-    tokens[i] = tok.replace(masterRegex, (match) => {
-      if (seenSet.size >= maxTerms) return match;
-      const cand = resolveCandidateEntry(match);
-      if (!cand) return match;
-      if (excludeIds && excludeIds.has(cand.id)) return match;
-      if (seenSet.has(cand.id)) return match;
+    // Split text node around HTML entities so we never match inside &amp;, &lt;, etc.
+    const parts = tok.split(/(&(?:[a-zA-Z0-9]+|#\d+|#x[0-9a-fA-F]+);)/g);
+    let changed = false;
 
-      seenSet.add(cand.id);
-      if (recordOnPage) pageTermIds.add(cand.id);
-      return `<button type="button" class="dig-term" data-dig-id="${escapeHtml(cand.id)}" aria-haspopup="dialog">${match}</button>`;
-    });
+    for (let p = 0; p < parts.length; p += 1) {
+      const seg = parts[p];
+      if (!seg || (seg.startsWith('&') && seg.endsWith(';'))) continue;
+      if (totalLinked >= maxTerms) break;
+      if (!/[A-Za-z0-9\u0370-\u03FF]/.test(seg)) continue;
+
+      masterRegex.lastIndex = 0;
+      const replaced = seg.replace(masterRegex, (match) => {
+        if (totalLinked >= maxTerms) return match;
+        const cand = resolveCandidateEntry(match);
+        if (!cand) return match;
+        if (excludeIds && excludeIds.has(cand.id)) return match;
+        if (activeSeen.has(cand.id)) return match;
+
+        activeSeen.add(cand.id);
+        totalLinked += 1;
+        if (recordOnPage) pageTermIds.add(cand.id);
+        return `<button type="button" class="dig-term" data-dig-id="${escapeHtml(cand.id)}" aria-haspopup="dialog">${match}</button>`;
+      });
+
+      if (replaced !== seg) {
+        parts[p] = replaced;
+        changed = true;
+      }
+    }
+
+    if (changed) {
+      tokens[i] = parts.join('');
+    }
   }
 
   return tokens.join('');
+}
+
+/**
+ * Safely annotates text nodes inside mounted `.figure-caption` elements without
+ * destroying existing child references or event listeners.
+ */
+export function annotateDigDeeperElement(rootEl, options = {}) {
+  if (!rootEl || !masterRegex || !allEntries.length) return;
+  const targets = rootEl.matches?.('.figure-caption')
+    ? [rootEl]
+    : Array.from(rootEl.querySelectorAll('.figure-caption'));
+
+  for (const el of targets) {
+    if (el.dataset.digAnnotated === '1') continue;
+    const seen = new Set();
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !/[A-Za-z0-9\u0370-\u03FF]/.test(node.nodeValue)) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        const parent = node.parentElement;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        if (parent.closest('a, button, .dig-term, .no-dig, .badge, kbd, script, style, svg')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+
+    const textNodes = [];
+    let cur = walker.nextNode();
+    while (cur) {
+      textNodes.push(cur);
+      cur = walker.nextNode();
+    }
+
+    for (const tn of textNodes) {
+      const escaped = escapeHtml(tn.nodeValue);
+      const annotated = annotateDigDeeperHtml(escaped, seen, { ...options, perBlock: false });
+      if (annotated !== escaped) {
+        const frag = document.createRange().createContextualFragment(annotated);
+        tn.parentNode?.replaceChild(frag, tn);
+      }
+    }
+    el.dataset.digAnnotated = '1';
+  }
 }
 
 // ============================================================================
@@ -332,7 +642,7 @@ export function renderDigDeeperHintHtml() {
   return `
     <div class="dig-reading-hint" data-dig-hint role="note">
       <span class="dig-hint-dot" aria-hidden="true"></span>
-      <span class="dig-hint-text">Tap any <span class="dig-hint-sample">dotted term</span> to dig deeper into its hardcore biochemistry &amp; clinical data.</span>
+      <span class="dig-hint-text">Tap any <span class="dig-hint-sample">dotted term</span> (or double-click any word) to dig deeper into ${escapeHtml(allEntries.length)} hardcore biochemistry, target &amp; clinical cards.</span>
       <button type="button" class="dig-hint-dismiss" data-dig-hint-close aria-label="Dismiss reading tip" title="Dismiss">✕</button>
     </div>
   `;
@@ -392,20 +702,16 @@ function renderTermDetailHtml(entry) {
   const prevItem = historyStack.length ? historyStack[historyStack.length - 1] : null;
   const selfExclude = new Set([entry.id]);
 
-  // Allow nested drilling across plainSummary, hardcoreMechanism, and clinicalEngineering!
-  const sheetSeen = new Set();
-  const plainHtml = annotateDigDeeperHtml(formatInlineLite(entry.plainSummary || ''), sheetSeen, {
-    maxTerms: 6,
+  // Allow full nested drilling across plainSummary, hardcoreMechanism, and clinicalEngineering!
+  const plainHtml = annotateDigDeeperHtml(formatInlineLite(entry.plainSummary || ''), new Set(), {
     excludeIds: selfExclude,
     recordOnPage: false,
   });
-  const hardcoreHtml = annotateDigDeeperHtml(formatInlineLite(entry.hardcoreMechanism || ''), sheetSeen, {
-    maxTerms: 14,
+  const hardcoreHtml = annotateDigDeeperHtml(formatInlineLite(entry.hardcoreMechanism || ''), new Set(), {
     excludeIds: selfExclude,
     recordOnPage: false,
   });
-  const clinicalHtml = annotateDigDeeperHtml(formatInlineLite(entry.clinicalEngineering || ''), sheetSeen, {
-    maxTerms: 18,
+  const clinicalHtml = annotateDigDeeperHtml(formatInlineLite(entry.clinicalEngineering || ''), new Set(), {
     excludeIds: selfExclude,
     recordOnPage: false,
   });
@@ -492,6 +798,19 @@ function renderTermDetailHtml(entry) {
   `;
 }
 
+function scoreEntryForQuery(entry, qNorm) {
+  const termLow = normalizeAliasKey(entry.term);
+  const aliasesLow = (entry.aliases || []).map(normalizeAliasKey);
+  if (termLow === qNorm || aliasesLow.includes(qNorm)) return 100;
+  if (termLow.startsWith(qNorm) || aliasesLow.some((a) => a.startsWith(qNorm))) return 75;
+  if (termLow.includes(qNorm) || aliasesLow.some((a) => a.includes(qNorm))) return 55;
+  const metaHay = `${entry.category || ''} ${entry.specs || ''}`.toLowerCase();
+  if (metaHay.includes(qNorm)) return 30;
+  const bodyHay = `${entry.plainSummary || ''} ${entry.hardcoreMechanism || ''} ${entry.clinicalEngineering || ''}`.toLowerCase();
+  if (bodyHay.includes(qNorm)) return 12;
+  return 0;
+}
+
 function getBrowseFilteredEntries() {
   const pageIds = pageTermIds;
   let base =
@@ -503,47 +822,60 @@ function getBrowseFilteredEntries() {
     base = base.filter((e) => (e.category || '') === browseCategory);
   }
 
-  const q = browseQuery.trim().toLowerCase();
-  if (q) {
-    base = base.filter((e) => {
-      const hay = [
-        e.term,
-        e.category,
-        e.specs,
-        ...(e.aliases || []),
-        e.plainSummary,
-      ]
-        .filter(Boolean)
-        .join(' ')
-        .toLowerCase();
-      return hay.includes(q);
-    });
+  const qNorm = normalizeAliasKey(browseQuery);
+  if (qNorm) {
+    const scored = [];
+    for (const e of base) {
+      const score = scoreEntryForQuery(e, qNorm);
+      if (score > 0) scored.push({ entry: e, score });
+    }
+    scored.sort((a, b) => b.score - a.score || String(a.entry.term).localeCompare(String(b.entry.term), 'en', { sensitivity: 'base' }));
+    return scored.map((s) => s.entry);
   }
   return base;
 }
 
 function renderBrowseListHtml() {
   const list = getBrowseFilteredEntries();
+  const originBanner =
+    browseOriginHint && browseQuery.trim()
+      ? `<div class="dig-search-banner mono">
+           <span>Deep-drill lookup for “<strong>${escapeHtml(browseQuery.trim())}</strong>” · ${list.length} matching ${list.length === 1 ? 'card' : 'cards'}</span>
+         </div>`
+      : '';
+
   if (!list.length) {
-    return `<p class="dig-empty-note mono">No matching hardcore entries for "${escapeHtml(browseQuery)}".</p>`;
+    return `${originBanner}
+      <div class="dig-empty-note mono">
+        <p style="margin:0 0 10px;">No exact match for “${escapeHtml(browseQuery)}” in ${allEntries.length} hardcore cards.</p>
+        ${
+          browseQuery.trim()
+            ? `<button type="button" class="dig-clear-search-btn" data-dig-clear-search>Clear filter &amp; browse all ${allEntries.length} cards</button>`
+            : ''
+        }
+      </div>`;
   }
-  return list
-    .map(
-      (e) => `
-      <button type="button" class="dig-browse-card" data-dig-pick="${escapeHtml(e.id)}">
-        <div class="dig-browse-card-top">
-          <span class="dig-browse-term">${escapeHtml(e.term)}</span>
-          <span class="dig-browse-cat mono">${escapeHtml(e.category || '')}</span>
-        </div>
-        <div class="dig-browse-summary">${escapeHtml(e.plainSummary || e.specs || '')}</div>
-      </button>
-    `
-    )
-    .join('');
+  return (
+    originBanner +
+    list
+      .map(
+        (e) => `
+        <button type="button" class="dig-browse-card" data-dig-pick="${escapeHtml(e.id)}">
+          <div class="dig-browse-card-top">
+            <span class="dig-browse-term">${escapeHtml(e.term)}</span>
+            <span class="dig-browse-cat mono">${escapeHtml(e.category || '')}</span>
+          </div>
+          <div class="dig-browse-summary">${escapeHtml(e.plainSummary || e.specs || '')}</div>
+        </button>
+      `
+      )
+      .join('')
+  );
 }
 
 function renderBrowseShellHtml() {
   const pageCount = pageTermIds.size;
+  const prevItem = historyStack.length ? historyStack[historyStack.length - 1] : null;
   const topCategories = (() => {
     const counts = new Map();
     for (const e of allEntries) {
@@ -559,7 +891,11 @@ function renderBrowseShellHtml() {
   return `
     <div class="dig-sheet-top">
       <div class="dig-sheet-top-left">
-        <span class="dig-cat-pill mono">DIG DEEPER · HARDCORE ENCYCLOPEDIA</span>
+        ${
+          prevItem
+            ? `<button type="button" class="dig-back-btn" data-dig-back>← Back to ${escapeHtml(prevItem.label)}</button>`
+            : `<span class="dig-cat-pill mono">DIG DEEPER · HARDCORE ENCYCLOPEDIA</span>`
+        }
       </div>
       <div class="dig-sheet-top-actions">
         <button type="button" class="dig-close-btn" data-dig-close aria-label="Close Glossary">✕</button>
@@ -573,7 +909,7 @@ function renderBrowseShellHtml() {
           type="search"
           class="dig-browse-search"
           id="dig-browse-search"
-          placeholder="Search ${allEntries.length} genes, drugs, mutations, trials…"
+          placeholder="Search ${allEntries.length} pathways, genes, drugs, toxicities, trials…"
           value="${escapeHtml(browseQuery)}"
           autocomplete="off"
           spellcheck="false"
@@ -641,6 +977,8 @@ function wireSheetContentEvents() {
     if (prev.mode === 'browse') {
       currentMode = 'browse';
       currentTermId = null;
+      if (prev.browseQuery !== undefined) browseQuery = prev.browseQuery;
+      if (prev.browseTab !== undefined) browseTab = prev.browseTab;
       renderSheetContent();
     } else {
       currentMode = 'term';
@@ -656,6 +994,7 @@ function wireSheetContentEvents() {
     }
     currentMode = 'browse';
     browseTab = 'all';
+    browseOriginHint = '';
     renderSheetContent();
   });
 
@@ -678,6 +1017,7 @@ function wireSheetContentEvents() {
   if (searchInput) {
     searchInput.addEventListener('input', () => {
       browseQuery = searchInput.value;
+      browseOriginHint = '';
       const listEl = sheetContentEl.querySelector('#dig-browse-list');
       if (listEl) {
         listEl.innerHTML = renderBrowseListHtml();
@@ -711,11 +1051,25 @@ function wireBrowsePickers(container) {
     btn.addEventListener('click', () => {
       const id = btn.dataset.digPick;
       if (!id || !entriesById.has(id)) return;
-      historyStack.push({ mode: 'browse', id: null, label: 'Glossary' });
+      historyStack.push({
+        mode: 'browse',
+        id: null,
+        label: browseQuery.trim() ? `“${browseQuery.trim()}”` : 'Glossary',
+        browseQuery,
+        browseTab,
+      });
       currentMode = 'term';
       currentTermId = id;
       renderSheetContent();
     });
+  });
+
+  container.querySelector('[data-dig-clear-search]')?.addEventListener('click', () => {
+    browseQuery = '';
+    browseOriginHint = '';
+    browseCategory = 'all';
+    browseTab = 'all';
+    renderSheetContent();
   });
 }
 
@@ -777,6 +1131,7 @@ export function openDigDeeperTerm(id, { pushHistory = false } = {}) {
 
   currentMode = 'term';
   currentTermId = id;
+  browseOriginHint = '';
   renderSheetContent();
   showSheet();
   return true;
@@ -789,9 +1144,115 @@ export function openDigDeeperGlossary(initialTab = 'page') {
   currentTermId = null;
   browseQuery = '';
   browseCategory = 'all';
+  browseOriginHint = '';
   browseTab = initialTab === 'page' && pageTermIds.size > 0 ? 'page' : 'all';
   renderSheetContent();
   showSheet();
+}
+
+export function openDigDeeperSearch(query = '', { pushHistory = false, fromDoubleClick = false } = {}) {
+  if (!sheetMounted) initDigDeeperSheet();
+  if (pushHistory && sheetOpen && currentMode === 'term' && currentTermId) {
+    const prev = entriesById.get(currentTermId);
+    if (prev) {
+      historyStack.push({ mode: 'term', id: prev.id, label: prev.term });
+    }
+  } else if (!pushHistory) {
+    historyStack = [];
+  }
+  currentMode = 'browse';
+  currentTermId = null;
+  browseQuery = String(query || '').trim();
+  browseCategory = 'all';
+  browseTab = 'all';
+  browseOriginHint = fromDoubleClick ? 'dblclick' : '';
+  renderSheetContent();
+  showSheet();
+}
+
+// ============================================================================
+// Desktop Double-Click Deep-Drill Resolver ("Double-Click Into Anything")
+// ============================================================================
+
+function cleanSelectionToken(raw) {
+  return String(raw || '')
+    .trim()
+    .replace(/^[\s.,;:!?()[\]{}"'“”‘’`~–—/]+|[\s.,;:!?()[\]{}"'“”‘’`~–—/]+$/g, '');
+}
+
+function extractExpandedTokenAtSelection(sel, fallbackWord) {
+  try {
+    if (!sel || !sel.rangeCount) return fallbackWord;
+    const range = sel.getRangeAt(0);
+    const node = range.startContainer;
+    if (!node || node.nodeType !== Node.TEXT_NODE) return fallbackWord;
+    const text = node.textContent || '';
+    let start = range.startOffset;
+    let end = range.endOffset;
+    const isTokenChar = (ch) => /[A-Za-z0-9_\u0370-\u03FF\-–‑.+']/.test(ch);
+    while (start > 0 && isTokenChar(text[start - 1])) start -= 1;
+    while (end < text.length && isTokenChar(text[end])) end += 1;
+    const expanded = cleanSelectionToken(text.slice(start, end));
+    return expanded && expanded.length <= 48 ? expanded : fallbackWord;
+  } catch (_e) {
+    return fallbackWord;
+  }
+}
+
+function resolveDirectDblClickEntry(word, expandedToken) {
+  const probes = [];
+  if (expandedToken && expandedToken !== word) probes.push(expandedToken);
+  probes.push(word);
+
+  // 1. Exact alias lookup (respecting case-sensitivity rules for short tokens)
+  for (const probe of probes) {
+    const cand = resolveCandidateEntry(probe);
+    if (cand && entriesById.has(cand.id)) {
+      return entriesById.get(cand.id);
+    }
+  }
+
+  // 2. Exact match on entry.term or alias (case-insensitive for >= 4-char tokens)
+  for (const probe of probes) {
+    const norm = normalizeAliasKey(probe);
+    if (norm.length < 4) continue;
+    for (const entry of allEntries) {
+      if (normalizeAliasKey(entry.term) === norm) return entry;
+      if ((entry.aliases || []).some((a) => normalizeAliasKey(a) === norm)) return entry;
+    }
+  }
+
+  // 3. Stem / singular-plural match (e.g. double-clicking a plural or singular form)
+  for (const probe of probes) {
+    const norm = normalizeAliasKey(probe);
+    if (norm.length < 4) continue;
+    const stems = new Set();
+    if (norm.endsWith('ies') && norm.length >= 5) stems.add(`${norm.slice(0, -3)}y`);
+    if (norm.endsWith('ses') && norm.length >= 5) stems.add(`${norm.slice(0, -3)}sis`);
+    if (norm.endsWith('es') && norm.length >= 5) stems.add(norm.slice(0, -2));
+    if (norm.endsWith('s') && norm.length >= 5) stems.add(norm.slice(0, -1));
+    stems.add(`${norm}s`);
+    for (const stem of stems) {
+      const candidates = aliasLookup.get(stem);
+      if (candidates && candidates.length) {
+        const match = candidates.find((c) => !c.caseSensitive) || candidates[0];
+        if (match && entriesById.has(match.id)) return entriesById.get(match.id);
+      }
+    }
+  }
+
+  // 4. Single unambiguous term/alias substring match for >= 5-char scientific words
+  const wordNorm = normalizeAliasKey(word);
+  if (wordNorm.length >= 5 && !DBLCLICK_STOPWORDS.has(wordNorm)) {
+    const hits = allEntries.filter(
+      (e) =>
+        normalizeAliasKey(e.term).includes(wordNorm) ||
+        (e.aliases || []).some((a) => normalizeAliasKey(a).includes(wordNorm))
+    );
+    if (hits.length === 1) return hits[0];
+  }
+
+  return null;
 }
 
 function wireSwipeToClose() {
@@ -844,7 +1305,9 @@ function wireSwipeToClose() {
 }
 
 /**
- * Mounts the Dig Deeper sheet/drawer DOM and registers global delegation for `.dig-term` clicks.
+ * Mounts the Dig Deeper sheet/drawer DOM and registers global delegation for:
+ * 1. Single-tap / single-click on any `.dig-term` (in prose or nested inside the sheet)
+ * 2. Desktop double-click on ANY word/phrase inside `.reading-container` or `.dig-sheet-scroll`
  */
 export function initDigDeeperSheet({ onNavigateRoute } = {}) {
   if (typeof onNavigateRoute === 'function') {
@@ -859,7 +1322,7 @@ export function initDigDeeperSheet({ onNavigateRoute } = {}) {
 
   // Global event delegation for tapping any `.dig-term` anywhere in the page OR nested inside the sheet
   document.addEventListener('click', (e) => {
-    const termBtn = e.target.closest('.dig-term[data-dig-id]');
+    const termBtn = e.target.closest?.('.dig-term[data-dig-id]');
     if (!termBtn) return;
     e.preventDefault();
     e.stopPropagation();
@@ -867,5 +1330,44 @@ export function initDigDeeperSheet({ onNavigateRoute } = {}) {
     if (!id) return;
     const insideSheet = Boolean(sheetEl && sheetEl.contains(termBtn));
     openDigDeeperTerm(id, { pushHistory: insideSheet });
+  });
+
+  // Desktop double-click on ANY word/phrase inside `.reading-container` (or nested inside sheet)
+  document.addEventListener('dblclick', (e) => {
+    if (!allEntries.length) return;
+    const target = e.target;
+    if (!target || typeof target.closest !== 'function') return;
+    const inReading = Boolean(target.closest('.reading-container'));
+    const inSheet = Boolean(sheetEl && sheetEl.contains(target) && target.closest('.dig-sheet-scroll'));
+    if (!inReading && !inSheet) return;
+    if (
+      target.closest(
+        '.dig-term, a, button, input, textarea, select, option, canvas, svg, .viewer3d-wrap, .figure-controls, .ctrl-btn, summary, kbd, [data-no-dblclick]'
+      )
+    ) {
+      return;
+    }
+
+    const sel = window.getSelection?.();
+    const rawSel = String(sel?.toString() || '').trim();
+    const cleanWord = cleanSelectionToken(rawSel);
+    if (!cleanWord || cleanWord.length < 2) return;
+
+    const expandedToken = extractExpandedTokenAtSelection(sel, cleanWord);
+    const directEntry = resolveDirectDblClickEntry(cleanWord, expandedToken);
+    if (directEntry) {
+      openDigDeeperTerm(directEntry.id, { pushHistory: inSheet });
+      return;
+    }
+
+    if (DBLCLICK_STOPWORDS.has(cleanWord.toLowerCase())) return;
+    const expandedNorm = normalizeAliasKey(expandedToken);
+    const hasExpandedHit =
+      expandedToken &&
+      expandedToken !== cleanWord &&
+      expandedToken.length <= 42 &&
+      allEntries.some((entry) => scoreEntryForQuery(entry, expandedNorm) > 0);
+    const query = hasExpandedHit ? expandedToken : cleanWord;
+    openDigDeeperSearch(query, { pushHistory: inSheet, fromDoubleClick: true });
   });
 }
