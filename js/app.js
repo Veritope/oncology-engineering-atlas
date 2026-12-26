@@ -61,7 +61,7 @@ import {
   openDigDeeperGlossary,
   closeDigDeeperSheet,
   isDigDeeperOpen,
-} from './dig_deeper.js';
+} from './dig_deeper.js?v=7.1';
 
 // ============================================================================
 // DOM References & Global State

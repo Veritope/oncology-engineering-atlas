@@ -953,12 +953,14 @@ function renderSheetContent() {
     } else {
       sheetContentEl.innerHTML = renderTermDetailHtml(entry);
       wireSheetContentEvents();
+      resetSheetScrollTop();
       return;
     }
   }
 
   sheetContentEl.innerHTML = renderBrowseShellHtml();
   wireSheetContentEvents();
+  resetSheetScrollTop();
 }
 
 function wireSheetContentEvents() {
@@ -1073,20 +1075,58 @@ function wireBrowsePickers(container) {
   });
 }
 
+function syncMobileSheetViewport() {
+  if (!sheetEl) return;
+  if (window.innerWidth > 960) {
+    sheetEl.style.removeProperty('--dig-vv-height');
+    sheetEl.style.removeProperty('--dig-vv-top');
+    sheetEl.style.removeProperty('--dig-safe-top');
+    return;
+  }
+  const vv = window.visualViewport;
+  const visH = vv && vv.height > 120 ? vv.height : window.innerHeight;
+  const vvTop = vv && typeof vv.offsetTop === 'number' ? Math.max(0, vv.offsetTop) : 0;
+  const topClearance = visH < 480 ? 24 : 56;
+  sheetEl.style.setProperty('--dig-vv-height', `${Math.round(visH)}px`);
+  sheetEl.style.setProperty('--dig-vv-top', `${Math.round(vvTop)}px`);
+  sheetEl.style.setProperty('--dig-safe-top', `calc(env(safe-area-inset-top, 0px) + ${topClearance}px)`);
+}
+
+function resetSheetScrollTop() {
+  const scrollEl = sheetContentEl?.querySelector('.dig-sheet-scroll');
+  if (scrollEl) {
+    scrollEl.scrollTop = 0;
+  }
+}
+
 function showSheet() {
   if (!sheetBackdropEl || !sheetEl) return;
   if (!sheetOpen) {
     lastFocusedEl = document.activeElement;
   }
   sheetOpen = true;
+  syncMobileSheetViewport();
   sheetBackdropEl.hidden = false;
   sheetEl.hidden = false;
   sheetEl.style.transform = '';
   document.body.classList.add('dig-sheet-open');
+  resetSheetScrollTop();
+  // Force layout flush so WebKit/iOS Safari reliably runs the slide-up transition from translateY(100%)
+  void sheetEl.offsetHeight;
   requestAnimationFrame(() => {
+    if (!sheetOpen) return;
+    syncMobileSheetViewport();
     sheetBackdropEl.classList.add('is-open');
     sheetEl.classList.add('is-open');
+    resetSheetScrollTop();
   });
+  // Re-sync after mobile Safari / Chrome address-bar transitions settle
+  setTimeout(() => {
+    if (sheetOpen) syncMobileSheetViewport();
+  }, 80);
+  setTimeout(() => {
+    if (sheetOpen) syncMobileSheetViewport();
+  }, 280);
 }
 
 export function closeDigDeeperSheet() {
@@ -1265,6 +1305,7 @@ function wireSwipeToClose() {
     'touchstart',
     (e) => {
       if (window.innerWidth > 960) return;
+      if (e.target.closest('button, a, input, select, textarea')) return;
       const handle = e.target.closest('[data-dig-drag-handle], .dig-sheet-top');
       if (!handle) return;
       startY = e.touches[0].clientY;
@@ -1319,6 +1360,16 @@ export function initDigDeeperSheet({ onNavigateRoute } = {}) {
   ensureSheetDom();
   sheetBackdropEl.addEventListener('click', closeDigDeeperSheet);
   wireSwipeToClose();
+
+  const onViewportChange = () => {
+    if (sheetOpen) syncMobileSheetViewport();
+  };
+  window.addEventListener('resize', onViewportChange, { passive: true });
+  window.addEventListener('orientationchange', onViewportChange, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', onViewportChange, { passive: true });
+    window.visualViewport.addEventListener('scroll', onViewportChange, { passive: true });
+  }
 
   // Global event delegation for tapping any `.dig-term` anywhere in the page OR nested inside the sheet
   document.addEventListener('click', (e) => {
