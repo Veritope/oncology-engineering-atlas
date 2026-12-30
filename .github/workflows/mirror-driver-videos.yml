@@ -1,0 +1,62 @@
+name: Mirror Driver Videos to GitHub Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Target GitHub Release tag"
+        required: true
+        default: "driver-videos-v1"
+      r2_base_url:
+        description: "Public Cloudflare R2 CDN base URL"
+        required: true
+        default: "https://pub-6588033cc217495aae9040f1881696ec.r2.dev"
+      force:
+        description: "Re-upload assets that already exist on the release"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  mirror-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Mirror all 25 driver MP4s from R2 CDN to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          R2_BASE: ${{ inputs.r2_base_url }}
+          FORCE_UPLOAD: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          SLUGS=(
+            01_tp53 02_kras 03_apc 04_ctnnb1 05_pik3ca
+            06_egfr 07_myc 08_braf 09_rb1 10_pten
+            11_brca1_2 12_fgfr3 13_erbb2 14_alk_ros1_ret 15_smad4
+            16_cdkn2a_mtap 17_stk11 18_keap1_nfe2l2 19_esr1 20_ar
+            21_bcr_abl 22_nf2_yap_tead 23_kit_pdgfra 24_idh1_2 25_ntrk
+          )
+
+          EXISTING=$(gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' || true)
+
+          for slug in "${SLUGS[@]}"; do
+            fname="${slug}.mp4"
+            if [[ "$FORCE_UPLOAD" != "true" ]] && grep -qx "$fname" <<< "$EXISTING"; then
+              echo "[SKIP] $fname already present on $RELEASE_TAG"
+              continue
+            fi
+            echo "[FETCH] $R2_BASE/$fname"
+            curl -fsSL "$R2_BASE/$fname" -o "/tmp/$fname"
+            echo "[UPLOAD] $fname -> $RELEASE_TAG"
+            gh release upload "$RELEASE_TAG" "/tmp/$fname" --clobber
+            rm -f "/tmp/$fname"
+          done
+
+          COUNT=$(gh release view "$RELEASE_TAG" --json assets --jq '.assets | length')
+          echo "Verified GitHub Release $RELEASE_TAG asset count: $COUNT / 25"
+          test "$COUNT" -eq 25

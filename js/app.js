@@ -62,6 +62,12 @@ import {
   closeDigDeeperSheet,
   isDigDeeperOpen,
 } from './dig_deeper.js?v=7.1';
+import { getDriverVideo, VIDEO_SERIES_STATS } from './data/driver_videos.js?v=7.2';
+import {
+  renderDriverDocumentaryCardHtml,
+  wireDriverDocumentaryCard,
+  mountVideoSeriesPage,
+} from './video_player.js?v=7.2';
 
 // ============================================================================
 // DOM References & Global State
@@ -604,10 +610,18 @@ function renderSidebar(activeHash, query = '') {
   const foundationsFiltered = ALL_FOUNDATIONS.filter((c) => !q || foundationSearchBlob(c).includes(q));
   const driversFiltered = ORDERED_DRIVERS.filter((d) => !q || driverSearchBlob(d).includes(q));
 
+  const showVideosItem = !q || '25 driver video series narrated documentary films movies mp4'.includes(q);
   const homeHtml = !q
     ? `<a href="#home" class="nav-item ${activeHash === '#home' ? 'active' : ''}">
          <span class="nav-num">§</span>
          <span>Monograph Overview</span>
+       </a>`
+    : '';
+  const videosNavHtml = showVideosItem
+    ? `<a href="#videos" class="nav-item nav-video-item ${activeHash === '#videos' || activeHash.startsWith('#videos/') ? 'active' : ''}">
+         <span class="nav-num">▶</span>
+         <span>25 Driver Video Series</span>
+         <span class="nav-video-count mono">${VIDEO_SERIES_STATS.totalCount}</span>
        </a>`
     : '';
 
@@ -641,11 +655,11 @@ function renderSidebar(activeHash, query = '') {
     : '';
 
   const emptyNote =
-    !foundHtml && !driversHtml
+    !foundHtml && !driversHtml && !videosNavHtml
       ? `<p class="mono" style="padding:14px 10px;font-size:0.78rem;color:var(--ink-muted);">No matching chapter, gene, or drug.</p>`
       : '';
 
-  sidebarNavEl.innerHTML = homeHtml + foundHtml + driversHtml + emptyNote;
+  sidebarNavEl.innerHTML = homeHtml + videosNavHtml + foundHtml + driversHtml + emptyNote;
   sidebarNavEl.querySelectorAll('a.nav-item').forEach((a) => {
     a.addEventListener('click', closeMobileSidebar);
   });
@@ -1507,6 +1521,16 @@ function renderHome() {
       ${homePart2IntroHtml}
     </div>
 
+    <a href="#videos" class="home-video-banner">
+      <div class="home-video-banner-icon mono" aria-hidden="true">▶</div>
+      <div class="home-video-banner-copy">
+        <div class="home-video-banner-kicker mono">1080P NARRATED DOCUMENTARY SERIES · 25 FILMS · 200 CHAPTERS</div>
+        <div class="home-video-banner-title">Watch All 25 Driver Documentaries (~9 min each)</div>
+        <div class="home-video-banner-sub">Stream any driver film directly with 8-Act clickable chapter markers—or watch embedded inside each chapter page below.</div>
+      </div>
+      <span class="home-video-banner-cta mono">Open Series →</span>
+    </a>
+
     <div class="filter-bar" role="group" aria-label="Filter drivers by mechanism">
       <button type="button" class="ctrl-btn active" data-home-filter="all">All 25 Drivers</button>
       <button type="button" class="ctrl-btn" data-home-filter="gas_pedal">Growth Accelerators (Oncogenes)</button>
@@ -1532,6 +1556,13 @@ function renderHome() {
   `;
 
   activeMobileVisualsItems = [
+    {
+      kicker: '25 Films · 1080p',
+      label: '25 Driver Narrated Video Series',
+      onJump: () => {
+        window.location.hash = '#videos';
+      },
+    },
     {
       kicker: 'Part I · 9 Chapters',
       label: 'Foundations of Cancer & Drug Engineering',
@@ -2604,6 +2635,16 @@ function renderDriverPage(driverId) {
        </div>`
     : '';
 
+  const driverVideo = getDriverVideo(driver.id);
+  const documentaryCardHtml = driverVideo
+    ? renderDriverDocumentaryCardHtml(driverVideo, driver, {
+        collapsible: true,
+        startExpanded: true,
+        showAllFilmsLink: true,
+        showReadChapterLink: false,
+      })
+    : '';
+
   const subheadHtml = `
     ${familyContextHtml}
     <div class="meta-strip" style="margin-bottom:0;">
@@ -2613,6 +2654,7 @@ function renderDriverPage(driverId) {
       <div class="meta-cell"><span class="meta-label">Physical Size</span><span class="meta-value mono">${driver.physicalSizeNm ? `~${driver.physicalSizeNm} nm` : '—'}</span></div>
       <div class="meta-cell"><span class="meta-label">2026 Druggability</span><span class="meta-value">${escapeHtml(driver.druggabilityRating || '—')}</span></div>
     </div>
+    ${documentaryCardHtml}
   `;
 
   mountScrollyPage({
@@ -2662,6 +2704,53 @@ function renderDriverPage(driverId) {
     },
     wireProseExtras: (proseEl) => wireDriverBattlefieldTable(proseEl),
   });
+
+  if (driverVideo) {
+    const docHandle = wireDriverDocumentaryCard(pageContentEl, driverVideo);
+    activeCleanups.push(docHandle);
+    activeMobileVisualsItems.unshift({
+      kicker: `1080p Film · ${driverVideo.durationLabel || '~9:00'}`,
+      label: `${driver.symbol} Narrated Documentary`,
+      onJump: () => {
+        document.getElementById('driver-documentary-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      },
+    });
+  }
+}
+
+// ============================================================================
+// 25-Driver Narrated Video Documentary Series Page (#videos)
+// ============================================================================
+
+function renderVideoSeriesPage(initialDriverId = null) {
+  pageContentEl.classList.remove('is-scrolly-page');
+  chapterFooterEl.classList.remove('is-scrolly-page');
+  document.title = '25 Driver Video Series — Oncology Engineering Atlas';
+  setBreadcrumb('25 Driver Narrated Video Series', '25 Driver Videos');
+  resetPageDigTerms();
+
+  const handle = mountVideoSeriesPage(pageContentEl, {
+    driversById: DRIVERS_BY_ID,
+    orderedDrivers: ORDERED_DRIVERS,
+    roleLabelShort,
+    initialDriverId,
+  });
+  activeCleanups.push(handle);
+
+  activeMobileVisualsItems = [
+    {
+      kicker: 'Cinema Player',
+      label: 'Featured Documentary Player',
+      onJump: () => document.getElementById('videos-featured-slot')?.scrollIntoView({ behavior: 'smooth', block: 'start' }),
+    },
+    ...ORDERED_DRIVERS.slice(0, 6).map((d) => ({
+      kicker: `#${String(d.rank).padStart(2, '0')} Chapter`,
+      label: `${d.symbol} — ${d.proteinName}`,
+      onJump: () => {
+        window.location.hash = `#driver/${d.id}`;
+      },
+    })),
+  ];
 }
 
 // ============================================================================
@@ -2669,9 +2758,16 @@ function renderDriverPage(driverId) {
 // ============================================================================
 
 function renderPager(activeHash) {
-  const idx = PAGE_SEQUENCE.findIndex((p) => p.hash === activeHash);
-  const prev = idx > 0 ? PAGE_SEQUENCE[idx - 1] : null;
-  const next = idx >= 0 && idx < PAGE_SEQUENCE.length - 1 ? PAGE_SEQUENCE[idx + 1] : null;
+  let prev = null;
+  let next = null;
+  if (activeHash === '#videos' || activeHash.startsWith('#videos/')) {
+    prev = { hash: '#home', title: 'Atlas Overview & Directory' };
+    next = { hash: '#driver/tp53', title: '#1 TP53' };
+  } else {
+    const idx = PAGE_SEQUENCE.findIndex((p) => p.hash === activeHash);
+    prev = idx > 0 ? PAGE_SEQUENCE[idx - 1] : null;
+    next = idx >= 0 && idx < PAGE_SEQUENCE.length - 1 ? PAGE_SEQUENCE[idx + 1] : null;
+  }
 
   chapterFooterEl.innerHTML = `
     ${
@@ -2730,8 +2826,15 @@ function route() {
   syncSidebarUI();
   syncLevelSwitcherUI();
 
+  const topbarVideosLink = document.getElementById('topbar-videos-link');
+  topbarVideosLink?.classList.toggle('is-active', activeHash === '#videos' || activeHash.startsWith('#videos/'));
+
   if (activeHash === '#home') {
     renderHome();
+  } else if (activeHash === '#videos') {
+    renderVideoSeriesPage(null);
+  } else if (activeHash.startsWith('#videos/')) {
+    renderVideoSeriesPage(activeHash.slice('#videos/'.length));
   } else if (activeHash === '#foundations/cell-cycle') {
     renderFoundationCellCycle();
   } else if (activeHash === '#foundations/immune-escape') {
